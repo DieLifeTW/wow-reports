@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-01T03:30:00+08:00",
   "raid": [
     {
       "id": "2026-12-11-raid-night",
@@ -73,6 +73,158 @@
         23
       ],
       "wclUrl": "https://tw.warcraftlogs.com/reports/XRyDcPfQAnC68wjx"
+    },
+    {
+      "id": "2026-12-04-raid-night",
+      "date": "2026-12-04",
+      "raid": "劇毒深淵 & 克希斯的解放",
+      "boss": "7 擊殺 / 5 滅（共 12 場）",
+      "title": "2026-12-04-劇毒深淵 & 克希斯的解放",
+      "difficulty": "英雄 / 普通",
+      "uploader": "DieLife",
+      "roster": "14 人團隊",
+      "pulls": "12 場（7 殺 / 5 滅）",
+      "kills": [
+        {
+          "boss": "『纏魂者』尼札利",
+          "difficulty": "英雄",
+          "pulls": 1,
+          "tabKey": "nekzali-heroic"
+        },
+        {
+          "boss": "盤蛇祭壇",
+          "difficulty": "英雄",
+          "pulls": 2,
+          "tabKey": "coiled-altar-heroic"
+        },
+        {
+          "boss": "烏拉特克",
+          "difficulty": "英雄",
+          "pulls": 2,
+          "tabKey": "ulatek-heroic"
+        },
+        {
+          "boss": "克希斯",
+          "difficulty": "英雄",
+          "pulls": 2,
+          "tabKey": "kithix-heroic"
+        },
+        {
+          "boss": "『纏魂者』尼札利",
+          "difficulty": "普通",
+          "pulls": 1,
+          "tabKey": "nekzali-normal"
+        },
+        {
+          "boss": "盤蛇祭壇",
+          "difficulty": "普通",
+          "pulls": 1,
+          "tabKey": "coiled-altar-normal"
+        },
+        {
+          "boss": "烏拉特克",
+          "difficulty": "普通",
+          "pulls": 3,
+          "tabKey": "ulatek-normal"
+        }
+      ],
+      "wipes": [
+        {
+          "boss": "盤蛇祭壇",
+          "difficulty": "英雄",
+          "count": 1,
+          "tabKey": "coiled-altar-heroic"
+        },
+        {
+          "boss": "烏拉特克",
+          "difficulty": "英雄",
+          "count": 1,
+          "tabKey": "ulatek-heroic"
+        },
+        {
+          "boss": "克希斯",
+          "difficulty": "英雄",
+          "count": 1,
+          "tabKey": "kithix-heroic"
+        },
+        {
+          "boss": "烏拉特克",
+          "difficulty": "普通",
+          "count": 2,
+          "tabKey": "ulatek-normal"
+        }
+      ],
+      "summary": "當日整合戰報（涵蓋 7 組首領難度、共 12 場）：擊殺 『纏魂者』尼札利(英雄)、盤蛇祭壇(英雄)、烏拉特克(英雄)、克希斯(英雄)、『纏魂者』尼札利(普通)、盤蛇祭壇(普通)、烏拉特克(普通)；內建團員 3 秒改進卡、WCL 低標門檻線、四段控傷診斷、補師大招重疊檢測與自救稽核。",
+      "path": "raid/2026-12-04-raid-night.html",
+      "wclCode": "a1GhCTRWYbpxdcnj",
+      "fightIDs": [
+        2,
+        6,
+        7,
+        9,
+        10,
+        16,
+        17,
+        20,
+        26,
+        27,
+        28,
+        29
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/a1GhCTRWYbpxdcnj"
+    },
+    {
+      "id": "2026-12-01-raid-night",
+      "date": "2026-12-01",
+      "raid": "劇毒深淵",
+      "boss": "2 擊殺 / 6 滅（共 8 場）",
+      "title": "2026-12-01-劇毒深淵",
+      "difficulty": "普通",
+      "uploader": "DieLife",
+      "roster": "13 人團隊",
+      "pulls": "8 場（2 殺 / 6 滅）",
+      "kills": [
+        {
+          "boss": "盤蛇祭壇",
+          "difficulty": "普通",
+          "pulls": 6,
+          "tabKey": "coiled-altar-normal"
+        },
+        {
+          "boss": "烏拉特克",
+          "difficulty": "普通",
+          "pulls": 2,
+          "tabKey": "ulatek-normal"
+        }
+      ],
+      "wipes": [
+        {
+          "boss": "盤蛇祭壇",
+          "difficulty": "普通",
+          "count": 5,
+          "tabKey": "coiled-altar-normal"
+        },
+        {
+          "boss": "烏拉特克",
+          "difficulty": "普通",
+          "count": 1,
+          "tabKey": "ulatek-normal"
+        }
+      ],
+      "summary": "當日整合戰報（涵蓋 2 組首領難度、共 8 場）：擊殺 盤蛇祭壇(普通)、烏拉特克(普通)；內建團員 3 秒改進卡、WCL 低標門檻線、四段控傷診斷、補師大招重疊檢測與自救稽核。",
+      "path": "raid/2026-12-01-raid-night.html",
+      "wclCode": "2CAzgJM4nahmby6V",
+      "fightIDs": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/2CAzgJM4nahmby6V"
     }
   ],
   "mplus": [
@@ -715,6 +867,334 @@
         2
       ],
       "wclUrl": "https://tw.warcraftlogs.com/reports/mM4YAWwgQXGBhdab?fight=2"
+    },
+    {
+      "id": "2026-12-14-murder-row-f5",
+      "date": "2026-12-14",
+      "dungeon": "兇殺路",
+      "title": "2026-12-14-兇殺路",
+      "keyLevel": "+18",
+      "result": "限時 +1",
+      "duration": "29:01",
+      "deaths": 1,
+      "roster": "夢靨之殤 / 寶貝小杏 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "夢靨之殤",
+          "class": "DemonHunter"
+        },
+        {
+          "name": "寶貝小杏",
+          "class": "Priest"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（29:01，小怪 100.92%），全隊 1 死（主因：連環謀殺 1死）；斷法 192 次（高危 擰心毒藥 漏 19），驅散 22 次。",
+      "path": "mplus/2026-12-14-murder-row-f5.html",
+      "wclCode": "N37MZpmRL9hKbkjD",
+      "fightIDs": [
+        5
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/N37MZpmRL9hKbkjD?fight=5",
+      "uploader": "DieLife"
+    },
+    {
+      "id": "2026-12-14-murder-row-f4",
+      "date": "2026-12-14",
+      "dungeon": "兇殺路",
+      "title": "2026-12-14-兇殺路",
+      "keyLevel": "+18",
+      "result": "未通關",
+      "duration": "7:07",
+      "deaths": 5,
+      "roster": "夢靨之殤 / 寶貝小杏 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "夢靨之殤",
+          "class": "DemonHunter"
+        },
+        {
+          "name": "寶貝小杏",
+          "class": "Priest"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "未通關（7:07，小怪 30.08%），全隊 5 死（主因：近戰攻擊 3死、混沌彈幕 2死）；斷法 30 次（高危 誘惑 漏 1），驅散 18 次。",
+      "path": "mplus/2026-12-14-murder-row-f4.html",
+      "wclCode": "N37MZpmRL9hKbkjD",
+      "fightIDs": [
+        4
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/N37MZpmRL9hKbkjD?fight=4",
+      "uploader": "DieLife"
+    },
+    {
+      "id": "2026-12-14-ruby-life-pools-f2",
+      "date": "2026-12-14",
+      "dungeon": "晶紅生命之池",
+      "title": "2026-12-14-晶紅生命之池",
+      "keyLevel": "+19",
+      "result": "通關超時",
+      "duration": "30:04",
+      "deaths": 5,
+      "roster": "寶貝小杏 / 夢靨之殤 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "寶貝小杏",
+          "class": "Priest"
+        },
+        {
+          "name": "夢靨之殤",
+          "class": "DemonHunter"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "通關超時（30:04，小怪 99.09%），全隊 5 死（主因：煉獄 2死、地縛銘印 1死）；斷法 145 次（高危 寒冰裂片 漏 1），驅散 63 次。",
+      "path": "mplus/2026-12-14-ruby-life-pools-f2.html",
+      "wclCode": "N37MZpmRL9hKbkjD",
+      "fightIDs": [
+        2
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/N37MZpmRL9hKbkjD?fight=2",
+      "uploader": "DieLife"
+    },
+    {
+      "id": "2026-12-13-den-of-nalorakk-f2",
+      "date": "2026-12-13",
+      "dungeon": "納羅拉克之穴",
+      "title": "2026-12-13-納羅拉克之穴",
+      "keyLevel": "+18",
+      "result": "限時 +1",
+      "duration": "28:59",
+      "deaths": 2,
+      "roster": "萊茵哈特 / 夢靨之殤 / Bolida / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "夢靨之殤",
+          "class": "DemonHunter"
+        },
+        {
+          "name": "Bolida",
+          "class": "Mage"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（28:59，小怪 103.02%），全隊 2 死（主因：狂怒疾風 1死、灼熱熔岩 1死）；斷法 112 次（高危 嚴寒怒吼 漏 2），驅散 36 次。",
+      "path": "mplus/2026-12-13-den-of-nalorakk-f2.html",
+      "wclCode": "R4qwMm6hF8yHAjVD",
+      "fightIDs": [
+        2
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/R4qwMm6hF8yHAjVD?fight=2",
+      "uploader": "DieLife"
+    },
+    {
+      "id": "2026-12-08-ruby-life-pools-f3",
+      "date": "2026-12-08",
+      "dungeon": "晶紅生命之池",
+      "title": "2026-12-08-晶紅生命之池",
+      "keyLevel": "+18",
+      "result": "限時 +1",
+      "duration": "24:18",
+      "deaths": 2,
+      "roster": "萊茵哈特 / 夢靨之殤 / 婷艷 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "夢靨之殤",
+          "class": "DemonHunter"
+        },
+        {
+          "name": "婷艷",
+          "class": "Mage"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（24:18，小怪 100.36%），全隊 2 死（主因：寒冰箭 1死、榮耀之火 1死）；斷法 129 次，驅散 58 次。",
+      "path": "mplus/2026-12-08-ruby-life-pools-f3.html",
+      "wclCode": "KHvkZyPbTXWcMfN3",
+      "fightIDs": [
+        3
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/KHvkZyPbTXWcMfN3?fight=3",
+      "uploader": "DieLife"
+    },
+    {
+      "id": "2026-12-08-voidscar-arena-f1",
+      "date": "2026-12-08",
+      "dungeon": "虛痕競技場",
+      "title": "2026-12-08-虛痕競技場",
+      "keyLevel": "+18",
+      "result": "限時 +1",
+      "duration": "26:57",
+      "deaths": 1,
+      "roster": "萊茵哈特 / 夢靨之殤 / 婷艷 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "夢靨之殤",
+          "class": "DemonHunter"
+        },
+        {
+          "name": "婷艷",
+          "class": "Mage"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（26:57，小怪 105.83%），全隊 1 死（主因：熔岩箭 1死）；斷法 68 次，驅散 19 次。",
+      "path": "mplus/2026-12-08-voidscar-arena-f1.html",
+      "wclCode": "KHvkZyPbTXWcMfN3",
+      "fightIDs": [
+        1
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/KHvkZyPbTXWcMfN3?fight=1",
+      "uploader": "DieLife"
+    },
+    {
+      "id": "2026-12-03-altar-of-fangs-f4",
+      "date": "2026-12-03",
+      "dungeon": "毒牙祭壇",
+      "title": "2026-12-03-毒牙祭壇",
+      "keyLevel": "+17",
+      "result": "限時 +1",
+      "duration": "27:19",
+      "deaths": 5,
+      "roster": "萊茵哈特 / 寶貝小杏 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "寶貝小杏",
+          "class": "Priest"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（27:19，小怪 101.71%），全隊 5 死（主因：膿毒濺射 1死、毒液噴射 1死）；斷法 108 次（高危 毒化 漏 9），驅散 22 次。",
+      "path": "mplus/2026-12-03-altar-of-fangs-f4.html",
+      "wclCode": "nw71q9QDCPZa4crH",
+      "fightIDs": [
+        4
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/nw71q9QDCPZa4crH?fight=4",
+      "uploader": "DieLife"
+    },
+    {
+      "id": "2026-12-03-altar-of-fangs-f3",
+      "date": "2026-12-03",
+      "dungeon": "毒牙祭壇",
+      "title": "2026-12-03-毒牙祭壇",
+      "keyLevel": "+18",
+      "result": "未通關",
+      "duration": "8:30",
+      "deaths": 7,
+      "roster": "萊茵哈特 / 抓狂中的 / 寶貝女王 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "寶貝女王",
+          "class": "Warlock"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "未通關（8:30，小怪 0%），全隊 7 死（主因：飢嗜之爪 3死、雙重打擊 1死）；斷法 3 次（高危 穿透嘶鳴 漏 3），驅散 1 次。",
+      "path": "mplus/2026-12-03-altar-of-fangs-f3.html",
+      "wclCode": "nw71q9QDCPZa4crH",
+      "fightIDs": [
+        3
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/nw71q9QDCPZa4crH?fight=3",
+      "uploader": "DieLife"
     }
   ]
 }
