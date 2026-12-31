@@ -2,6 +2,21 @@
   "use strict";
 
   const WEEKDAYS = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+  const CLASS_COLORS_DARK = {
+    DeathKnight: "#ff5c77",
+    DemonHunter: "#c084fc",
+    Druid: "#fb923c",
+    Evoker: "#2dd4bf",
+    Hunter: "#a3e635",
+    Mage: "#38bdf8",
+    Monk: "#34d399",
+    Paladin: "#f472b6",
+    Priest: "#e2e8f0",
+    Rogue: "#facc15",
+    Shaman: "#60a5fa",
+    Warlock: "#a78bfa",
+    Warrior: "#d6a87c"
+  };
 
   function escHtml(s) {
     return String(s == null ? "" : s)
@@ -85,7 +100,6 @@
     const wipes = Array.isArray(item.wipes) ? item.wipes : [];
     const header = `<div style="font-weight:700;color:#ffffff;border-bottom:1px solid #374151;padding-bottom:5px;margin-bottom:6px;">
       ${escHtml(item.raid || item.title)}
-      ${item.uploader ? `<span style="font-weight:400;color:#9ca3af;margin-left:6px;font-size:11px;">${escHtml(item.uploader)}</span>` : ""}
     </div>`;
 
     let body = "";
@@ -114,7 +128,15 @@
   function buildMplusTooltipHtml(item) {
     const light = getMplusLight(item.result);
     const title = `${escHtml(item.dungeon || item.title)} ${escHtml(item.keyLevel || "")}`;
-    const roster = item.roster ? `<div style="color:#d1d5db;margin-top:4px;font-size:11px;">隊伍：${escHtml(item.roster)}</div>` : "";
+    let roster = "";
+    if (Array.isArray(item.rosterMembers) && item.rosterMembers.length) {
+      const colored = item.rosterMembers
+        .map((m) => `<span style="font-weight:600;color:${CLASS_COLORS_DARK[m.class] || "#e5e7eb"}">${escHtml(m.name)}</span>`)
+        .join(`<span style="color:#6b7280;margin:0 4px;">/</span>`);
+      roster = `<div style="color:#d1d5db;margin-top:4px;font-size:11px;">隊伍：${colored}</div>`;
+    } else if (item.roster) {
+      roster = `<div style="color:#d1d5db;margin-top:4px;font-size:11px;">隊伍：${escHtml(item.roster)}</div>`;
+    }
     return `
       <div style="font-weight:700;color:#ffffff;display:flex;align-items:center;gap:6px;border-bottom:1px solid #374151;padding-bottom:5px;margin-bottom:6px;">
         <span style="width:8px;height:8px;border-radius:9999px;background:${light.dot};display:inline-block;"></span>
@@ -273,7 +295,7 @@
                 <div class="px-2 py-1">
                   <div class="text-[11px] font-bold leading-tight truncate text-[#d9f99d]">${escHtml(it.raid || it.title)}</div>
                   <div class="text-[10px] text-[#a7c4b5] flex items-center justify-between gap-1 mt-0.5">
-                    <span class="truncate">${escHtml(it.uploader || "團隊")}</span>
+                    <span class="truncate">團隊戰報</span>
                     <span class="shrink-0 font-mono">
                       ${kCnt ? `<span class="text-[#4ade80] font-semibold">${kCnt}殺</span>` : ""}
                       ${kCnt && wCnt ? `<span class="mx-0.5 text-white/40">/</span>` : ""}
