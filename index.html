@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>魔獸戰鬥分析戰報｜總目錄</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #eef4e2; color: #1f2937; }
+    .hero-band { background-color: #0f3a2a; color: #ffffff; }
+    .hero-muted { color: #a7c4b5; }
+    .tab-btn {
+      background-color: rgba(255,255,255,0.08);
+      color: #e2f5eb;
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: all 140ms ease;
+    }
+    .tab-btn:hover { background-color: rgba(255,255,255,0.16); }
+    .tab-btn.active {
+      background-color: #a3e635;
+      color: #0f3a2a;
+      border-color: #a3e635;
+      font-weight: 700;
+    }
+    .card { background-color: #ffffff; border: 1px solid #d9e2ce; }
+  </style>
+</head>
+<body class="antialiased m-0 p-0 min-h-screen flex flex-col">
+
+  <header class="hero-band">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#a3e635]/20 text-[#d9f99d] border border-[#a3e635]/40">
+          DieLifeTW · 魔獸世界戰鬥分析
+        </span>
+        <nav class="flex items-center gap-2 text-xs">
+          <a href="./raid/" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium">團隊專屬目錄 →</a>
+          <a href="./mplus/" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium">五人 M+ 專屬目錄 →</a>
+        </nav>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">魔獸戰鬥分析戰報總目錄</h1>
+      <p class="text-xs sm:text-sm hero-muted mt-1.5">
+        點選任一篇戰報即可直接檢視互動式死因時間軸、機制執行統計、治療與輸出分析；支援一鍵複製連結分享至 Discord。
+      </p>
+
+      <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="cat-tabs">
+          <button data-tab="all" class="tab-btn active px-3.5 py-1.5 rounded-full text-xs">全部戰報 <span id="cnt-all" class="font-mono ml-1">0</span></button>
+          <button data-tab="raid" class="tab-btn px-3.5 py-1.5 rounded-full text-xs">團隊戰報 <span id="cnt-raid" class="font-mono ml-1">0</span></button>
+          <button data-tab="mplus" class="tab-btn px-3.5 py-1.5 rounded-full text-xs">五人 M+ <span id="cnt-mplus" class="font-mono ml-1">0</span></button>
+        </div>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="搜尋日期、團本、首領或副本名稱…"
+          class="text-xs px-3 py-2 rounded-lg bg-[#0b2b1f] text-white placeholder-[#86a898] border border-white/20 w-full sm:w-64 focus:outline-none focus:border-[#a3e635]"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 flex-1">
+    <div id="report-list" class="space-y-4"></div>
+  </main>
+
+  <footer class="border-t border-[#d9e2ce] bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#52606d]">
+      <span>最後更新：<span id="updated-at">-</span></span>
+      <div class="flex items-center gap-4">
+        <a href="./raid/" class="hover:text-[#0f3a2a] underline">團隊目錄</a>
+        <a href="./mplus/" class="hover:text-[#0f3a2a] underline">五人 M+ 目錄</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let allItems = [];
+    let currentTab = "all";
+    let query = "";
+
+    function copyUrl(relPath, btn) {
+      const full = new URL(relPath, window.location.href).href;
+      navigator.clipboard.writeText(full).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "已複製連結 ✓";
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      });
+    }
+
+    function render() {
+      const listEl = document.getElementById("report-list");
+      const q = query.trim().toLowerCase();
+      const filtered = allItems.filter((item) => {
+        if (currentTab !== "all" && item.category !== currentTab) return false;
+        if (!q) return true;
+        const hay = `${item.title} ${item.date} ${item.raid || ""} ${item.boss || ""} ${item.dungeon || ""} ${item.difficulty || ""} ${item.summary || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="card rounded-xl p-8 text-center text-sm text-[#52606d]">
+            ${currentTab === "mplus" && !q ? "目前尚無五人 M+ 戰報，之後新增後會自動顯示於此。" : "找不到符合條件的戰報。"}
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const isRaid = item.category === "raid";
+        const catBadge = isRaid
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#dcfce7] text-[#15803d] border border-[#bbf7d0]">團隊</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#ede9fe] text-[#6d28d9] border border-[#ddd6fe]">五人 M+</span>`;
+
+        const metaChips = [item.difficulty, item.keyLevel, item.roster, item.pulls, item.result]
+          .filter(Boolean)
+          .map((m) => `<span class="px-2 py-0.5 rounded text-xs bg-[#f3f4f6] text-[#4b5563]">${m}</span>`)
+          .join("");
+
+        return `
+          <article class="card rounded-xl p-5 hover:border-[#0f3a2a]/40 transition">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  ${catBadge}
+                  <span class="text-xs font-mono text-[#52606d]">${item.date}</span>
+                  ${metaChips}
+                </div>
+                <a href="./${item.path}" class="text-lg font-bold text-[#111827] hover:text-[#0f3a2a] hover:underline block">
+                  ${item.title}
+                </a>
+                <p class="text-xs text-[#52606d] mt-1.5 leading-relaxed">${item.summary || ""}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="./${item.path}" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0f3a2a] text-[#a3e635] hover:opacity-90">
+                  開啟分析報告 →
+                </a>
+                <button data-copy="${item.path}" class="copy-btn px-3 py-2 rounded-lg text-xs font-medium bg-[#f8faf5] border border-[#cbd5c0] text-[#1f2937] hover:bg-[#eef4e2]">
+                  複製連結
+                </button>
+                ${item.wclUrl ? `<a href="${item.wclUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg text-xs font-medium bg-white border border-[#e5e7eb] text-[#52606d] hover:text-[#111827]">WCL ↗</a>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => copyUrl("./" + btn.dataset.copy, btn));
+      });
+    }
+
+    document.querySelectorAll("#cat-tabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll("#cat-tabs .tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    fetch(`./reports.json?v=${Date.now()}`)
+      .then((r) => r.json())
+      .then((data) => {
+        const raids = (data.raid || []).map((x) => ({ ...x, category: "raid" }));
+        const mplus = (data.mplus || []).map((x) => ({ ...x, category: "mplus" }));
+        allItems = [...raids, ...mplus].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        document.getElementById("cnt-all").textContent = allItems.length;
+        document.getElementById("cnt-raid").textContent = raids.length;
+        document.getElementById("cnt-mplus").textContent = mplus.length;
+        document.getElementById("updated-at").textContent = data.updatedAt || "-";
+        render();
+      })
+      .catch(() => {
+        document.getElementById("report-list").innerHTML = `<div class="card rounded-xl p-6 text-center text-xs text-[#dc2626]">無法讀取 reports.json，請透過 GitHub Pages 網址開啟。</div>`;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "updatedAt": "2026-12-31",
+  "raid": [
+    {
+      "id": "2026-12-11-kithix-mythic",
+      "date": "2026-12-11",
+      "raid": "克希斯的解放",
+      "boss": "克希斯",
+      "title": "2026-12-11-克希斯的解放-克希斯",
+      "difficulty": "傳奇",
+      "roster": "13 人（2坦 3補 8輸出）",
+      "pulls": "4 場滅團（#20–23）",
+      "summary": "低於 15 人彈性下限；第 1–2 場 59 秒黑暗狂亂滅團，第 3–4 場轟炸甲蟲消化液疊 2 層開場減員；36 秒滅絕每場皆有人漏吃聖光之擁。",
+      "path": "raid/2026-12-11-kithix-mythic.html",
+      "wclUrl": "https://tw.warcraftlogs.com/reports/XRyDcPfQAnC68wjx?boss=3513&difficulty=5&wipes=1"
+    }
+  ],
+  "mplus": []
+}
