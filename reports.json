@@ -39,7 +39,29 @@
       "fightIDs": [
         1
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=1"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=1",
+      "rosterMembers": [
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     },
     {
       "id": "2026-12-22-altar-of-fangs-f2",
@@ -57,7 +79,29 @@
       "fightIDs": [
         2
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=2"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=2",
+      "rosterMembers": [
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     },
     {
       "id": "2026-12-22-altar-of-fangs-f3",
@@ -75,7 +119,29 @@
       "fightIDs": [
         3
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=3"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=3",
+      "rosterMembers": [
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     },
     {
       "id": "2026-12-22-altar-of-fangs-f4",
@@ -93,7 +159,29 @@
       "fightIDs": [
         4
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=4"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=4",
+      "rosterMembers": [
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     },
     {
       "id": "2026-12-21-kings-rest-f1",
@@ -111,7 +199,29 @@
       "fightIDs": [
         1
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=1"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=1",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     },
     {
       "id": "2026-12-21-kings-rest-f2",
@@ -129,7 +239,29 @@
       "fightIDs": [
         2
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=2"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=2",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     },
     {
       "id": "2026-12-20-den-of-nalorakk-f2",
@@ -147,7 +279,29 @@
       "fightIDs": [
         2
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/KYFrAxCWfBg1HzLv?fight=2"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/KYFrAxCWfBg1HzLv?fight=2",
+      "rosterMembers": [
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     },
     {
       "id": "2026-12-19-voidscar-arena-f1",
@@ -165,7 +319,29 @@
       "fightIDs": [
         1
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=1"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=1",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "婷艷",
+          "class": "Mage"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     },
     {
       "id": "2026-12-19-altar-of-fangs-f3",
@@ -183,7 +359,29 @@
       "fightIDs": [
         3
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=3"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=3",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "婷艷",
+          "class": "Mage"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     },
     {
       "id": "2026-12-19-altar-of-fangs-f4",
@@ -201,7 +399,29 @@
       "fightIDs": [
         4
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=4"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=4",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "婷艷",
+          "class": "Mage"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ]
     }
   ]
 }

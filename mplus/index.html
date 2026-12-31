@@ -47,6 +47,46 @@
     let items = [];
     let query = "";
 
+    const CLASS_COLORS = {
+      DeathKnight: "#C41E3A",
+      DemonHunter: "#9333EA",
+      Druid: "#D96200",
+      Evoker: "#0F766E",
+      Hunter: "#4D7C0F",
+      Mage: "#0284C7",
+      Monk: "#059669",
+      Paladin: "#C83E7A",
+      Priest: "#475569",
+      Rogue: "#A16207",
+      Shaman: "#0070DD",
+      Warlock: "#6D28D9",
+      Warrior: "#8C5A2B"
+    };
+
+    function renderResultBadge(text) {
+      if (!text) return "";
+      if (text.includes("未通關")) {
+        return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold bg-[#fee2e2] text-[#b91c1c] border border-[#fecaca]"><span class="w-2 h-2 rounded-full bg-[#dc2626] inline-block"></span>${text}</span>`;
+      }
+      if (text.includes("通關超時")) {
+        return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold bg-[#fef3c7] text-[#b45309] border border-[#fde68a]"><span class="w-2 h-2 rounded-full bg-[#eab308] inline-block"></span>${text}</span>`;
+      }
+      if (text.includes("限時")) {
+        return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold bg-[#dcfce7] text-[#15803d] border border-[#bbf7d0]"><span class="w-2 h-2 rounded-full bg-[#16a34a] inline-block"></span>${text}</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded text-xs bg-[#f3f4f6] text-[#4b5563]">${text}</span>`;
+    }
+
+    function renderRosterBadge(item) {
+      if (Array.isArray(item.rosterMembers) && item.rosterMembers.length) {
+        const inner = item.rosterMembers
+          .map((m) => `<span class="font-semibold" style="color:${CLASS_COLORS[m.class] || '#374151'}">${m.name}</span>`)
+          .join(`<span class="text-[#9ca3af] mx-1">/</span>`);
+        return `<span class="inline-flex flex-wrap items-center px-2 py-0.5 rounded text-xs bg-[#f8fafc] border border-[#e2e8f0]">${inner}</span>`;
+      }
+      return item.roster ? `<span class="px-2 py-0.5 rounded text-xs bg-[#f3f4f6] text-[#4b5563]">${item.roster}</span>` : "";
+    }
+
     function copyUrl(relPath, btn) {
       const full = new URL("../" + relPath, window.location.href).href;
       navigator.clipboard.writeText(full).then(() => {
@@ -65,10 +105,11 @@
         return;
       }
       el.innerHTML = filtered.map((item) => {
-        const chips = [item.keyLevel, item.result, item.roster]
-          .filter(Boolean)
-          .map((c) => `<span class="px-2 py-0.5 rounded text-xs bg-[#f3f4f6] text-[#4b5563]">${c}</span>`)
-          .join("");
+        const chips = [
+          item.keyLevel ? `<span class="px-2 py-0.5 rounded text-xs font-semibold bg-[#f3f4f6] text-[#111827]">${item.keyLevel}</span>` : "",
+          item.result ? renderResultBadge(item.result) : "",
+          renderRosterBadge(item)
+        ].filter(Boolean).join("");
         return `
           <article class="card rounded-xl p-5 hover:border-[#0f3a2a]/40 transition">
             <div class="flex flex-wrap items-start justify-between gap-3">
