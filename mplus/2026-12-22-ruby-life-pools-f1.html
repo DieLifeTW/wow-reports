@@ -155,6 +155,60 @@
         </div>
         <div id="rc-breakdown-bar" class="mb-4"></div>
         <div id="rc-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+        <div id="collapse-cutoff-banner" class="mt-3 rounded-lg px-3.5 py-2.5 bg-[#f8faf5] border border-[#d9e2ce] text-xs text-[#374151]"></div>
+      </div>
+
+      <!-- Avoidable Culprits & Trigger Forensics Table -->
+      <div class="mt-5 surface-card rounded-xl overflow-hidden">
+        <div class="px-4 py-3 bg-[#fef2f2] border-b border-[#fecaca] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-[#991b1b]">🎯 可規避傷害戰犯與觸發追因</h3>
+            <p class="text-[11px] text-[#7f1d1d]">列出本場可規避高危技能＆非坦近戰仇恨失誤之頭號戰犯（職業色）與觸發原因</p>
+          </div>
+          <span class="text-[11px] font-semibold text-[#991b1b]">屬前端走位／開怪失誤，非治療責任</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b hairline bg-[#f8faf5] ink-muted">
+                <th class="py-2.5 px-3 font-semibold">可規避技能／事件</th>
+                <th class="py-2.5 px-3 font-semibold text-right">累計承傷</th>
+                <th class="py-2.5 px-3 font-semibold text-center">致死數</th>
+                <th class="py-2.5 px-3 font-semibold">頭號戰犯／中招名單</th>
+                <th class="py-2.5 px-3 font-semibold">為何觸發與正確應對</th>
+              </tr>
+            </thead>
+            <tbody id="culprit-tbody" class="divide-y hairline bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WCL Low-Tier Clear Floor & Per-Spec Median Threshold Comparison -->
+      <div id="wcl-threshold-box" class="mt-5 surface-card rounded-xl p-4"></div>
+
+      <!-- Recommended M+ Healing & CC Rotation Plan -->
+      <div class="mt-5 surface-card rounded-xl overflow-hidden">
+        <div class="px-4 py-3 bg-[#0f3a2a] text-white flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-[#a3e635]">📋 建議治療手法與群控減傷排軸（依本副本高壓波段）</h3>
+            <p class="text-[11px] text-[#a7c4b5]">對應各波次傷害可控屬性，提供起手群控、補師大招順序與個人自救銜接建議</p>
+          </div>
+          <div id="healing-roster-pills" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b hairline bg-[#f8faf5] ink-muted">
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">波段／首領</th>
+                <th class="py-2.5 px-3 font-semibold">高壓技能事件</th>
+                <th class="py-2.5 px-3 font-semibold whitespace-nowrap">傷害可控屬性</th>
+                <th class="py-2.5 px-3 font-semibold">建議治療手法與群控減傷順序</th>
+                <th class="py-2.5 px-3 font-semibold">個人自救／走位配合</th>
+              </tr>
+            </thead>
+            <tbody id="healing-plan-tbody" class="divide-y hairline bg-white"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -301,7 +355,7 @@
   </section>
 
   <script>
-    const RUN = {"id":"2026-12-22-ruby-life-pools-f1","date":"2026-12-22","code":"zkNPymW846frRwcF","fid":1,"dungeon":"晶紅生命之池","title":"2026-12-22-晶紅生命之池","keyLevel":"+18","keyLevelNum":18,"completed":true,"keystoneBonus":1,"resultLabel":"限時 +1","resultType":"timed","durationSec":1573.5,"keyTimeSec":1609.8,"avgIlvl":335,"rating":456.6,"enemyForces":{"reached":553,"required":551,"percent":100.36},"totalDeaths":3,"totalInterrupts":131,"totalDispels":45,"totalDps":1356728,"healerName":"傻黛","healerHps":181900,"players":[{"name":"沉默之殤","spec":"增強薩滿","role":"近戰","ilvl":335,"totalDamage":597339459,"dps":379635,"totalHealing":14085702,"hps":8952,"damageTaken":65702129,"deaths":0,"interrupts":39,"dispels":0,"dpsRank":{"pct":70,"overallPct":92,"parses":38831,"keyLevel":18},"hpsRank":{"pct":68,"overallPct":92,"parses":38831,"keyLevel":18},"wowClass":"Shaman","overhealPct":3,"defCount":11,"defMap":{"土元素":3,"星界轉移":8},"potCount":0,"potMap":{},"stoneCount":0,"stoneMap":{},"ccCount":10,"ccMap":{"電容圖騰":10},"healerCdCount":0,"healerCdMap":{}},{"name":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","ilvl":336,"totalDamage":548107927,"dps":348346,"totalHealing":9503658,"hps":6040,"damageTaken":79663034,"deaths":2,"interrupts":0,"dispels":0,"dpsRank":{"pct":84,"overallPct":97,"parses":61569,"keyLevel":18},"hpsRank":{"pct":13,"overallPct":96,"parses":61569,"keyLevel":18},"wowClass":"Druid","overhealPct":9.2,"defCount":6,"defMap":{"樹皮術":6},"potCount":0,"potMap":{},"stoneCount":0,"stoneMap":{},"ccCount":0,"ccMap":{},"healerCdCount":0,"healerCdMap":{}},{"name":"抓狂中的","spec":"元素薩滿","role":"遠程","ilvl":336,"totalDamage":529975684,"dps":336822,"totalHealing":13062613,"hps":8302,"damageTaken":77265328,"deaths":1,"interrupts":23,"dispels":4,"dpsRank":{"pct":49,"overallPct":85,"parses":182658,"keyLevel":18},"hpsRank":{"pct":60,"overallPct":85,"parses":182658,"keyLevel":18},"wowClass":"Shaman","overhealPct":1.4,"defCount":2,"defMap":{"星界轉移":2},"potCount":1,"potMap":{"濃縮版銀月城生命藥水":1},"stoneCount":0,"stoneMap":{},"ccCount":10,"ccMap":{"電容圖騰":8,"雷霆風暴":2},"healerCdCount":3,"healerCdMap":{"靈行者之賜":3}},{"name":"Hlin","spec":"防護聖騎士","role":"坦克","ilvl":335,"totalDamage":352637483,"dps":224116,"totalHealing":154970674,"hps":98491,"damageTaken":192019734,"deaths":0,"interrupts":69,"dispels":0,"dpsRank":{"pct":90,"overallPct":97,"parses":143378,"keyLevel":18},"hpsRank":{"pct":74,"overallPct":96,"parses":143378,"keyLevel":18},"wowClass":"Paladin","overhealPct":32.6,"defCount":8,"defMap":{"犧牲祝福":1,"忠誠防衛者":6,"聖盾術":1},"potCount":0,"potMap":{},"stoneCount":0,"stoneMap":{},"ccCount":10,"ccMap":{"盲目之光":3,"制裁之錘":7},"healerCdCount":0,"healerCdMap":{}},{"name":"傻黛","spec":"恢復薩滿","role":"補師","ilvl":333,"totalDamage":106695175,"dps":67809,"totalHealing":286212247,"hps":181900,"damageTaken":65987812,"deaths":0,"interrupts":0,"dispels":41,"dpsRank":{"pct":98,"overallPct":92,"parses":163286,"keyLevel":18},"hpsRank":{"pct":65,"overallPct":92,"parses":163286,"keyLevel":18},"wowClass":"Shaman","overhealPct":25.4,"defCount":2,"defMap":{"星界轉移":2},"potCount":0,"potMap":{},"stoneCount":0,"stoneMap":{},"ccCount":3,"ccMap":{"電容圖騰":3},"healerCdCount":4,"healerCdMap":{"靈魂連結圖騰":3,"靈行者之賜":1}}],"deaths":[{"id":"d-1","order":1,"timeSec":96.3,"player":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","kb":"近戰攻擊","cause":"近戰攻擊","source":"灌能幼龍","windowDmg":1623752,"detail":"近戰攻擊 16.6萬 ← 近戰攻擊 17.1萬 ← 近戰攻擊 16.0萬","forensic":{"tag":"過早出手（先手開怪）","badgeClass":"badge-danger","reason":"1:35.7 先手施放「星殞術」命中 5 隻灌能幼龍時坦克 Hlin 尚未建立仇恨，0.5 秒後遭 3 隻幼龍齊拍秒殺。"},"abInfo":null},{"id":"d-2","order":2,"timeSec":1094,"player":"抓狂中的","spec":"元素薩滿","role":"遠程","kb":"焦土","cause":"焦土","source":"炎縛火焰風暴","windowDmg":3188334,"detail":"焦土 33.4萬 ← 煉獄 10.1萬 ← 焦土 33.6萬","forensic":null,"abInfo":{"mob":"炎縛火焰風暴","tag":"地板高傷","priority":"high","desc":"可幾亞戰或火元素留下的高傷燃燒地面，站上去兩跳即死，務必第一時間移出火圈。","avoidability":"avoidable","mitigationPath":"即時移出燃燒地板，勿貪輸出站火","movementPressure":true,"oneShotRisk":true}},{"id":"d-3","order":3,"timeSec":1471.8,"player":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","kb":"煉獄噴吐","cause":"煉獄噴吐","source":"凱拉卡","windowDmg":1797987,"detail":"煉獄噴吐 15.6萬 ← 煉獄噴吐 16.1萬 ← 虛無污化護盾符文 0.3萬","forensic":null,"abInfo":{"mob":"凱拉卡（尾王）","tag":"點名吐息","priority":"high","desc":"尾王面向點名方向噴吐超高傷火焰並留火池，被點名立刻側移出吐息路徑並把火放邊緣。","avoidability":"avoidable","mitigationPath":"看準龍頭面向即時側閃正面噴吐","movementPressure":true,"oneShotRisk":true}}],"topDamageTaken":[{"name":"近戰攻擊","total":111502542,"isMelee":true,"topPlayers":[{"player":"Hlin","total":95928202},{"player":"Hlin","total":15574340}],"abInfo":null},{"name":"煉獄","total":91366017,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":13395796},{"player":"抓狂中的","total":12913896},{"player":"傻黛","total":11583480}],"abInfo":{"mob":"炎縛火焰風暴","tag":"全團 AOE","intTag":"無法常規斷／控場減傷","priority":"low","desc":"引導型全團高額火焰 AOE 並附加持續灼燒；無法以一般斷法打斷，需以群控中止、開團隊減傷覆蓋或快速集火擊殺（WCL 斷法表未斷次數屬正常現象）。","avoidability":"unavoidable","mitigationPath":"補師穩定群抬＋視血線補個人減傷","movementPressure":false,"oneShotRisk":false}},{"name":"挖掘衝擊","total":23854676,"isMelee":false,"topPlayers":[{"player":"抓狂中的","total":6722558},{"player":"酸抽痛大正光","total":6078267},{"player":"傻黛","total":5728811}],"abInfo":{"mob":"原始重戰士","tag":"頭前／順劈","priority":"normal","desc":"前方錐形土石重擊並擊飛，近戰與遠程務必避開怪物正面，坦克保持背對人群。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false}},{"name":"雷霆踐踏","total":18899342,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":5055956},{"player":"抓狂中的","total":5002307},{"player":"傻黛","total":4576748}],"abInfo":{"mob":"原始雷電猛獸","tag":"全團震擊","priority":"normal","desc":"範圍物理與自然震波，無法打斷，高層需配合減傷或補師抬血度過。","avoidability":"unavoidable","mitigationPath":"補師穩定群抬＋視血線補個人減傷","movementPressure":false,"oneShotRisk":false}},{"name":"地縛銘印","total":15043080,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":5454221},{"player":"傻黛","total":4856647},{"player":"抓狂中的","total":4732212}],"abInfo":{"mob":"一王／大地符文","tag":"地板閃避","priority":"normal","desc":"地面擴散的符文爆裂，看到腳下圈立即走位躲開。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false}},{"name":"灼熱之傷","total":6803775,"isMelee":false,"topPlayers":[{"player":"Hlin","total":6803775}],"abInfo":{"mob":"可幾亞‧焰蹄（二王）","tag":"坦克重擊","priority":"normal","desc":"二王高傷火焰打擊與持續燃燒，坦克開減傷、補師保持血線。","avoidability":"unavoidable","mitigationPath":"坦克主動減傷覆蓋、準時換坦或風箏控場","movementPressure":false,"oneShotRisk":false}},{"name":"燃焰彈幕","total":6540561,"isMelee":false,"topPlayers":[{"player":"Hlin","total":6540561}],"abInfo":{"mob":"凱拉卡（尾王）","tag":"全場火浪","priority":"normal","desc":"尾王升空或階段性噴射的火焰衝擊，配合風向提前走位並交團隊減傷。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false}},{"name":"煉獄噴吐","total":4673237,"isMelee":false,"topPlayers":[{"player":"沉默之殤","total":4673237}],"abInfo":{"mob":"凱拉卡（尾王）","tag":"點名吐息","priority":"high","desc":"尾王面向點名方向噴吐超高傷火焰並留火池，被點名立刻側移出吐息路徑並把火放邊緣。","avoidability":"avoidable","mitigationPath":"看準龍頭面向即時側閃正面噴吐","movementPressure":true,"oneShotRisk":true}}],"interruptAbilities":[{"name":"寒冰裂片","begun":26,"interrupted":24,"missed":1,"byPlayer":[{"name":"Hlin","total":13},{"name":"沉默之殤","total":8},{"name":"抓狂中的","total":3}],"mob":"洪荒冰凍師","tag":"高危必斷","priority":"high","desc":"高傷冰霜投射物，高層吃滿易秒殺脆皮，應優先斷法或群控打斷。"},{"name":"烈焰衝擊","begun":22,"interrupted":22,"missed":1,"byPlayer":[{"name":"沉默之殤","total":12},{"name":"Hlin","total":9},{"name":"抓狂中的","total":1}],"mob":"炎縛施法者","tag":"高危必斷","priority":"high","desc":"高傷害單體火焰爆發並附加灼燒壓力，高層易與 AOE 重疊造成減員，務必納入輪斷。"},{"name":"燃炎亂射","begun":14,"interrupted":11,"missed":0,"byPlayer":[{"name":"沉默之殤","total":6},{"name":"Hlin","total":5}],"mob":"烈焰舞者","tag":"高危必斷","priority":"high","desc":"對全隊連續噴射高額火焰飛彈，漏斷會造成極大補師壓力，屬最高優先必斷技能。"},{"name":"雷霆暴擊","begun":6,"interrupted":6,"missed":0,"byPlayer":[{"name":"抓狂中的","total":3},{"name":"沉默之殤","total":2},{"name":"Hlin","total":1}],"mob":"洪荒雷喚者","tag":"高危必斷","priority":"high","desc":"高額自然雷擊傷害，易與閃電風暴重疊導致減員，應優先斷法。"},{"name":"餘燼箭","begun":59,"interrupted":39,"missed":15,"byPlayer":[{"name":"Hlin","total":23},{"name":"抓狂中的","total":11},{"name":"沉默之殤","total":5}],"mob":"洪荒餘燼編織者","tag":"單體火箭","priority":"normal","desc":"對隨機目標施放單體火焰法箭；單發可扛，但多隻同時點射同一人易秒殺，保留主斷給群體技後用餘裕斷法與群控覆蓋。"},{"name":"寒冰箭","begun":32,"interrupted":21,"missed":9,"byPlayer":[{"name":"Hlin","total":12},{"name":"沉默之殤","total":6},{"name":"抓狂中的","total":3}],"mob":"洪荒冰凍師","tag":"單體冰箭","priority":"normal","desc":"對單體造成冰霜傷害並附帶緩速，優先斷完關鍵技能後再補斷。"},{"name":"餘燼箭","begun":0,"interrupted":1,"missed":0,"byPlayer":[{"name":"Hlin","total":1}],"mob":"洪荒餘燼編織者","tag":"單體火箭","priority":"normal","desc":"對隨機目標施放單體火焰法箭；單發可扛，但多隻同時點射同一人易秒殺，保留主斷給群體技後用餘裕斷法與群控覆蓋。"},{"name":"煉獄","begun":14,"interrupted":1,"missed":12,"byPlayer":[{"name":"抓狂中的","total":1}],"mob":"炎縛火焰風暴","tag":"無法常規斷／控場減傷","priority":"low","desc":"引導型全團高額火焰 AOE 並附加持續灼燒；無法以一般斷法打斷，需以群控中止、開團隊減傷覆蓋或快速集火擊殺（WCL 斷法表未斷次數屬正常現象）。"},{"name":"寒冰護盾","begun":0,"interrupted":6,"missed":8,"byPlayer":[{"name":"Hlin","total":5},{"name":"抓狂中的","total":1}],"mob":"洪荒冰凍師","tag":"可略過","priority":"low","desc":"替自身施加冰霜吸收盾，無直接致命傷害；高層不必浪費關鍵斷法，視進攻淨魔餘裕處理即可。"}],"dispelAbilities":[{"name":"冰冷爪擊","begun":22,"dispelled":18,"missed":4,"byPlayer":[{"name":"傻黛","total":18}],"mob":"梅莉卓莎‧霜磨（一王）","tag":"魔法必驅","priority":"high","desc":"一王對坦克或目標施加的冰霜重擊與魔法減速 DoT，補師及時驅散可大幅減輕治療壓力。"},{"name":"榮耀之火","begun":7,"dispelled":5,"missed":2,"byPlayer":[{"name":"傻黛","total":3},{"name":"抓狂中的","total":2}],"mob":"凱拉卡（尾王）","tag":"高危必驅","priority":"high","desc":"尾王點名的魔法燃燒 DoT，不驅散會持續高壓掉血並與全場火浪疊加，應迅速驅散並注意腳下留火。"},{"name":"活體爆彈","begun":15,"dispelled":14,"missed":1,"byPlayer":[{"name":"傻黛","total":14}],"mob":"炎縛毀滅者","tag":"高危必驅","priority":"high","desc":"點名魔法炸彈，持續扣血且結束或驅散時會炸開周圍隊友；隊友先拉開分散再由補師立刻驅散。"},{"name":"風暴猛擊","begun":6,"dispelled":6,"missed":0,"byPlayer":[{"name":"傻黛","total":6}],"mob":"俄克哈‧風脈（尾王）","tag":"坦克必驅","priority":"high","desc":"尾王對坦克施加的高傷雷電擊與自然易傷魔法減益，補師務必第一時間驅散避免倒坦。"},{"name":"風暴雷雲屏障","begun":10,"dispelled":2,"missed":8,"byPlayer":[{"name":"抓狂中的","total":2}],"mob":"雷雲導引者","tag":"可略過","priority":"low","desc":"敵方雷電護盾，擊破或淨魔反而會觸發全團炸傷（雷雲引爆）；實戰不應浪費補師 GCD 硬驅，WCL 統計常誤計為未驅。"}],"wclUrl":"https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=1","path":"mplus/2026-12-22-ruby-life-pools-f1.html","abilityMap":{"餘燼箭":{"mob":"洪荒餘燼編織者","tag":"單體火箭","priority":"normal","desc":"對隨機目標施放單體火焰法箭；單發可扛，但多隻同時點射同一人易秒殺，保留主斷給群體技後用餘裕斷法與群控覆蓋。","avoidability":"unavoidable","mitigationPath":"依機制站位處理並於高傷前覆蓋個人減傷／大紅水","movementPressure":false,"oneShotRisk":false},"燃炎亂射":{"mob":"烈焰舞者","tag":"高危必斷","priority":"high","desc":"對全隊連續噴射高額火焰飛彈，漏斷會造成極大補師壓力，屬最高優先必斷技能。","avoidability":"preventable","mitigationPath":"安排輪斷與群控鍊（電容／盲目／颱風等）壓制","movementPressure":false,"oneShotRisk":true},"烈焰衝擊":{"mob":"炎縛施法者","tag":"高危必斷","priority":"high","desc":"高傷害單體火焰爆發並附加灼燒壓力，高層易與 AOE 重疊造成減員，務必納入輪斷。","avoidability":"preventable","mitigationPath":"安排輪斷與群控鍊（電容／盲目／颱風等）壓制","movementPressure":false,"oneShotRisk":true},"寒冰箭":{"mob":"洪荒冰凍師","tag":"單體冰箭","priority":"normal","desc":"對單體造成冰霜傷害並附帶緩速，優先斷完關鍵技能後再補斷。","avoidability":"unavoidable","mitigationPath":"依機制站位處理並於高傷前覆蓋個人減傷／大紅水","movementPressure":false,"oneShotRisk":false},"寒冰裂片":{"mob":"洪荒冰凍師","tag":"高危必斷","priority":"high","desc":"高傷冰霜投射物，高層吃滿易秒殺脆皮，應優先斷法或群控打斷。","avoidability":"preventable","mitigationPath":"安排輪斷與群控鍊（電容／盲目／颱風等）壓制","movementPressure":false,"oneShotRisk":true},"寒冰護盾":{"mob":"洪荒冰凍師","tag":"可略過","priority":"low","desc":"替自身施加冰霜吸收盾，無直接致命傷害；高層不必浪費關鍵斷法，視進攻淨魔餘裕處理即可。","avoidability":"unavoidable","mitigationPath":"非敵方機制（可略過）","movementPressure":false,"oneShotRisk":false},"煉獄":{"mob":"炎縛火焰風暴","tag":"全團 AOE","intTag":"無法常規斷／控場減傷","priority":"low","desc":"引導型全團高額火焰 AOE 並附加持續灼燒；無法以一般斷法打斷，需以群控中止、開團隊減傷覆蓋或快速集火擊殺（WCL 斷法表未斷次數屬正常現象）。","avoidability":"unavoidable","mitigationPath":"補師穩定群抬＋視血線補個人減傷","movementPressure":false,"oneShotRisk":false},"雷霆暴擊":{"mob":"洪荒雷喚者","tag":"高危必斷","priority":"high","desc":"高額自然雷擊傷害，易與閃電風暴重疊導致減員，應優先斷法。","avoidability":"preventable","mitigationPath":"安排輪斷與群控鍊（電容／盲目／颱風等）壓制","movementPressure":false,"oneShotRisk":true},"活體爆彈":{"mob":"炎縛毀滅者","tag":"高危必驅","priority":"high","desc":"點名魔法炸彈，持續扣血且結束或驅散時會炸開周圍隊友；隊友先拉開分散再由補師立刻驅散。","avoidability":"preventable","mitigationPath":"補師與具驅散職業第一時間秒驅","movementPressure":false,"oneShotRisk":true},"風暴猛擊":{"mob":"俄克哈‧風脈（尾王）","tag":"坦克必驅","priority":"high","desc":"尾王對坦克施加的高傷雷電擊與自然易傷魔法減益，補師務必第一時間驅散避免倒坦。","avoidability":"preventable","mitigationPath":"補師與具驅散職業第一時間秒驅","movementPressure":false,"oneShotRisk":true},"榮耀之火":{"mob":"凱拉卡（尾王）","tag":"高危必驅","priority":"high","desc":"尾王點名的魔法燃燒 DoT，不驅散會持續高壓掉血並與全場火浪疊加，應迅速驅散並注意腳下留火。","avoidability":"preventable","mitigationPath":"補師與具驅散職業第一時間秒驅","movementPressure":false,"oneShotRisk":true},"冰冷爪擊":{"mob":"梅莉卓莎‧霜磨（一王）","tag":"魔法必驅","priority":"high","desc":"一王對坦克或目標施加的冰霜重擊與魔法減速 DoT，補師及時驅散可大幅減輕治療壓力。","avoidability":"preventable","mitigationPath":"補師與具驅散職業第一時間秒驅","movementPressure":false,"oneShotRisk":true},"風暴雷雲屏障":{"mob":"雷雲導引者","tag":"可略過","priority":"low","desc":"敵方雷電護盾，擊破或淨魔反而會觸發全團炸傷（雷雲引爆）；實戰不應浪費補師 GCD 硬驅，WCL 統計常誤計為未驅。","avoidability":"unavoidable","mitigationPath":"非敵方機制（可略過）","movementPressure":false,"oneShotRisk":false},"挖掘衝擊":{"mob":"原始重戰士","tag":"頭前／順劈","priority":"normal","desc":"前方錐形土石重擊並擊飛，近戰與遠程務必避開怪物正面，坦克保持背對人群。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false},"雷霆踐踏":{"mob":"原始雷電猛獸","tag":"全團震擊","priority":"normal","desc":"範圍物理與自然震波，無法打斷，高層需配合減傷或補師抬血度過。","avoidability":"unavoidable","mitigationPath":"補師穩定群抬＋視血線補個人減傷","movementPressure":false,"oneShotRisk":false},"地縛銘印":{"mob":"一王／大地符文","tag":"地板閃避","priority":"normal","desc":"地面擴散的符文爆裂，看到腳下圈立即走位躲開。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false},"灼熱之傷":{"mob":"可幾亞‧焰蹄（二王）","tag":"坦克重擊","priority":"normal","desc":"二王高傷火焰打擊與持續燃燒，坦克開減傷、補師保持血線。","avoidability":"unavoidable","mitigationPath":"坦克主動減傷覆蓋、準時換坦或風箏控場","movementPressure":false,"oneShotRisk":false},"燃焰彈幕":{"mob":"凱拉卡（尾王）","tag":"全場火浪","priority":"normal","desc":"尾王升空或階段性噴射的火焰衝擊，配合風向提前走位並交團隊減傷。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false},"煉獄噴吐":{"mob":"凱拉卡（尾王）","tag":"點名吐息","priority":"high","desc":"尾王面向點名方向噴吐超高傷火焰並留火池，被點名立刻側移出吐息路徑並把火放邊緣。","avoidability":"avoidable","mitigationPath":"看準龍頭面向即時側閃正面噴吐","movementPressure":true,"oneShotRisk":true},"焦土":{"mob":"炎縛火焰風暴","tag":"地板高傷","priority":"high","desc":"可幾亞戰或火元素留下的高傷燃燒地面，站上去兩跳即死，務必第一時間移出火圈。","avoidability":"avoidable","mitigationPath":"即時移出燃燒地板，勿貪輸出站火","movementPressure":true,"oneShotRisk":true}},"insights":[{"title":"減少可避免零星陣亡（含仇恨／走位鑑識）","body":"本場共 3 死，經事件流鑑識確認非坦近戰死亡原因：1:36 酸抽痛大正光「過早出手（先手開怪）」（1:35.7 先手施放「星殞術」命中 5 隻灌能幼龍時坦克 Hlin 尚未建立仇恨，0.5 秒後遭 3 隻幼龍齊拍秒殺。） 修正開怪與走位時機可再省下數十秒。"},{"title":"高壓承傷來源：「煉獄」9136.6萬","body":"扣除近戰普攻後，全隊承傷最高為「煉獄」（炎縛火焰風暴） 9136.6萬，其次為「挖掘衝擊」（原始重戰士） 2385.5萬。引導型全團高額火焰 AOE 並附加持續灼燒；無法以一般斷法打斷，需以群控中止、開團隊減傷覆蓋或快速集火擊殺（WCL 斷法表未斷次數屬正常現象）。"},{"title":"高危斷法表現穩健，次要法箭可再補漏","body":"高危必斷法術幾乎全數攔截（全隊共斷法 131 次）；僅單體填充箭「餘燼箭」（洪荒餘燼編織者）漏斷 15 次，可在保留主斷的前提下用餘裕輪斷或群控減輕補師單抬壓力。"},{"title":"高危驅散加強：「冰冷爪擊」未驅 4 次","body":"「冰冷爪擊」（梅莉卓莎‧霜磨（一王））屬高優先必驅效果，本場已驅 18 次、另有 4 次未及時處理；一王對坦克或目標施加的冰霜重擊與魔法減速 DoT，補師及時驅散可大幅減輕治療壓力。"}],"summaryText":"限時 +1（26:49，小怪 100.36%），全隊 3 死（主因：近戰(過早出手) 1死、焦土 1死）；斷法 131 次（高危 寒冰裂片 漏 1），驅散 45 次。"};
+    const RUN = {"id":"2026-12-22-ruby-life-pools-f1","date":"2026-12-22","code":"zkNPymW846frRwcF","fid":1,"dungeon":"晶紅生命之池","title":"2026-12-22-晶紅生命之池","keyLevel":"+18","keyLevelNum":18,"completed":true,"keystoneBonus":1,"resultLabel":"限時 +1","resultType":"timed","durationSec":1573.5,"keyTimeSec":1609.8,"avgIlvl":335,"rating":456.6,"enemyForces":{"reached":553,"required":551,"percent":100.36},"totalDeaths":3,"totalInterrupts":131,"totalDispels":45,"totalDps":1356728,"healerName":"傻黛","healerHps":181900,"players":[{"name":"沉默之殤","spec":"增強薩滿","role":"近戰","ilvl":335,"totalDamage":597339459,"dps":379635,"totalHealing":14085702,"hps":8952,"damageTaken":65702129,"deaths":0,"interrupts":39,"dispels":0,"dpsRank":{"pct":70,"overallPct":92,"parses":38831,"keyLevel":18},"hpsRank":{"pct":68,"overallPct":92,"parses":38831,"keyLevel":18},"wowClass":"Shaman","overhealPct":3,"defCount":11,"defMap":{"土元素":3,"星界轉移":8},"potCount":0,"potMap":{},"stoneCount":0,"stoneMap":{},"ccCount":10,"ccMap":{"電容圖騰":10},"healerCdCount":0,"healerCdMap":{},"specMedianDps":400047,"specLowDps":308360,"specMedianHps":null,"specLowHps":null},{"name":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","ilvl":336,"totalDamage":548107927,"dps":348346,"totalHealing":9503658,"hps":6040,"damageTaken":79663034,"deaths":2,"interrupts":0,"dispels":0,"dpsRank":{"pct":84,"overallPct":97,"parses":61569,"keyLevel":18},"hpsRank":{"pct":13,"overallPct":96,"parses":61569,"keyLevel":18},"wowClass":"Druid","overhealPct":9.2,"defCount":6,"defMap":{"樹皮術":6},"potCount":0,"potMap":{},"stoneCount":0,"stoneMap":{},"ccCount":0,"ccMap":{},"healerCdCount":0,"healerCdMap":{},"specMedianDps":353140,"specLowDps":261414,"specMedianHps":null,"specLowHps":null},{"name":"抓狂中的","spec":"元素薩滿","role":"遠程","ilvl":336,"totalDamage":529975684,"dps":336822,"totalHealing":13062613,"hps":8302,"damageTaken":77265328,"deaths":1,"interrupts":23,"dispels":4,"dpsRank":{"pct":49,"overallPct":85,"parses":182658,"keyLevel":18},"hpsRank":{"pct":60,"overallPct":85,"parses":182658,"keyLevel":18},"wowClass":"Shaman","overhealPct":1.4,"defCount":2,"defMap":{"星界轉移":2},"potCount":1,"potMap":{"濃縮版銀月城生命藥水":1},"stoneCount":0,"stoneMap":{},"ccCount":10,"ccMap":{"電容圖騰":8,"雷霆風暴":2},"healerCdCount":3,"healerCdMap":{"靈行者之賜":3},"specMedianDps":341110,"specLowDps":191019,"specMedianHps":null,"specLowHps":null},{"name":"Hlin","spec":"防護聖騎士","role":"坦克","ilvl":335,"totalDamage":352637483,"dps":224116,"totalHealing":154970674,"hps":98491,"damageTaken":192019734,"deaths":0,"interrupts":69,"dispels":0,"dpsRank":{"pct":90,"overallPct":97,"parses":143378,"keyLevel":18},"hpsRank":{"pct":74,"overallPct":96,"parses":143378,"keyLevel":18},"wowClass":"Paladin","overhealPct":32.6,"defCount":8,"defMap":{"犧牲祝福":1,"忠誠防衛者":6,"聖盾術":1},"potCount":0,"potMap":{},"stoneCount":0,"stoneMap":{},"ccCount":10,"ccMap":{"盲目之光":3,"制裁之錘":7},"healerCdCount":0,"healerCdMap":{},"specMedianDps":146320,"specLowDps":104050,"specMedianHps":61673,"specLowHps":43856},{"name":"傻黛","spec":"恢復薩滿","role":"補師","ilvl":333,"totalDamage":106695175,"dps":67809,"totalHealing":286212247,"hps":181900,"damageTaken":65987812,"deaths":0,"interrupts":0,"dispels":41,"dpsRank":{"pct":98,"overallPct":92,"parses":163286,"keyLevel":18},"hpsRank":{"pct":65,"overallPct":92,"parses":163286,"keyLevel":18},"wowClass":"Shaman","overhealPct":25.4,"defCount":2,"defMap":{"星界轉移":2},"potCount":0,"potMap":{},"stoneCount":0,"stoneMap":{},"ccCount":3,"ccMap":{"電容圖騰":3},"healerCdCount":4,"healerCdMap":{"靈魂連結圖騰":3,"靈行者之賜":1},"specMedianDps":44542,"specLowDps":36524,"specMedianHps":157078,"specLowHps":99160}],"deaths":[{"id":"d-1","order":1,"timeSec":96.3,"player":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","kb":"近戰攻擊","cause":"近戰攻擊","source":"灌能幼龍","windowDmg":1623752,"detail":"近戰攻擊 16.6萬 ← 近戰攻擊 17.1萬 ← 近戰攻擊 16.0萬","forensic":{"tag":"過早出手（先手開怪）","badgeClass":"badge-danger","reason":"1:35.7 先手施放「星殞術」命中 5 隻灌能幼龍時坦克 Hlin 尚未建立仇恨，0.5 秒後遭 3 隻幼龍齊拍秒殺。"},"abInfo":null,"isWipeReset":false},{"id":"d-2","order":2,"timeSec":1094,"player":"抓狂中的","spec":"元素薩滿","role":"遠程","kb":"焦土","cause":"焦土","source":"炎縛火焰風暴","windowDmg":3188334,"detail":"焦土 33.4萬 ← 煉獄 10.1萬 ← 焦土 33.6萬","forensic":null,"abInfo":{"mob":"炎縛火焰風暴","tag":"地板高傷","priority":"high","desc":"可幾亞戰或火元素留下的高傷燃燒地面，站上去兩跳即死，務必第一時間移出火圈。","avoidability":"avoidable","mitigationPath":"即時移出燃燒地板，勿貪輸出站火","movementPressure":true,"oneShotRisk":true,"unavoidableControl":"avoidable"},"isWipeReset":false},{"id":"d-3","order":3,"timeSec":1471.8,"player":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","kb":"煉獄噴吐","cause":"煉獄噴吐","source":"凱拉卡","windowDmg":1797987,"detail":"煉獄噴吐 15.6萬 ← 煉獄噴吐 16.1萬 ← 虛無污化護盾符文 0.3萬","forensic":null,"abInfo":{"mob":"凱拉卡（尾王）","tag":"點名吐息","priority":"high","desc":"尾王面向點名方向噴吐超高傷火焰並留火池，被點名立刻側移出吐息路徑並把火放邊緣。","avoidability":"avoidable","mitigationPath":"看準龍頭面向即時側閃正面噴吐","movementPressure":true,"oneShotRisk":true,"unavoidableControl":"avoidable"},"isWipeReset":false}],"topDamageTaken":[{"name":"近戰攻擊","total":111502542,"isMelee":true,"topPlayers":[{"player":"Hlin","total":95928202},{"player":"Hlin","total":15574340}],"abInfo":null},{"name":"煉獄","total":91366017,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":13395796},{"player":"抓狂中的","total":12913896},{"player":"傻黛","total":11583480}],"abInfo":{"mob":"炎縛火焰風暴","tag":"全團 AOE","intTag":"無法常規斷／控場減傷","priority":"low","desc":"引導型全團高額火焰 AOE 並附加持續灼燒；無法以一般斷法打斷，需以群控中止、開團隊減傷覆蓋或快速集火擊殺（WCL 斷法表未斷次數屬正常現象）。","avoidability":"unavoidable","mitigationPath":"補師穩定群抬＋視血線補個人減傷","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"controllable_magnitude"}},{"name":"挖掘衝擊","total":23854676,"isMelee":false,"topPlayers":[{"player":"抓狂中的","total":6722558},{"player":"酸抽痛大正光","total":6078267},{"player":"傻黛","total":5728811}],"abInfo":{"mob":"原始重戰士","tag":"頭前／順劈","priority":"normal","desc":"前方錐形土石重擊並擊飛，近戰與遠程務必避開怪物正面，坦克保持背對人群。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false,"unavoidableControl":"avoidable"}},{"name":"雷霆踐踏","total":18899342,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":5055956},{"player":"抓狂中的","total":5002307},{"player":"傻黛","total":4576748}],"abInfo":{"mob":"原始雷電猛獸","tag":"全團震擊","priority":"normal","desc":"範圍物理與自然震波，無法打斷，高層需配合減傷或補師抬血度過。","avoidability":"unavoidable","mitigationPath":"補師穩定群抬＋視血線補個人減傷","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"fixed_unavoidable"}},{"name":"地縛銘印","total":15043080,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":5454221},{"player":"傻黛","total":4856647},{"player":"抓狂中的","total":4732212}],"abInfo":{"mob":"一王／大地符文","tag":"地板閃避","priority":"normal","desc":"地面擴散的符文爆裂，看到腳下圈立即走位躲開。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false,"unavoidableControl":"avoidable"}},{"name":"灼熱之傷","total":6803775,"isMelee":false,"topPlayers":[{"player":"Hlin","total":6803775}],"abInfo":{"mob":"可幾亞‧焰蹄（二王）","tag":"坦克重擊","priority":"normal","desc":"二王高傷火焰打擊與持續燃燒，坦克開減傷、補師保持血線。","avoidability":"unavoidable","mitigationPath":"坦克主動減傷覆蓋、準時換坦或風箏控場","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"fixed_unavoidable"}},{"name":"燃焰彈幕","total":6540561,"isMelee":false,"topPlayers":[{"player":"Hlin","total":6540561}],"abInfo":{"mob":"凱拉卡（尾王）","tag":"全場火浪","priority":"normal","desc":"尾王升空或階段性噴射的火焰衝擊，配合風向提前走位並交團隊減傷。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false,"unavoidableControl":"avoidable"}},{"name":"煉獄噴吐","total":4673237,"isMelee":false,"topPlayers":[{"player":"沉默之殤","total":4673237}],"abInfo":{"mob":"凱拉卡（尾王）","tag":"點名吐息","priority":"high","desc":"尾王面向點名方向噴吐超高傷火焰並留火池，被點名立刻側移出吐息路徑並把火放邊緣。","avoidability":"avoidable","mitigationPath":"看準龍頭面向即時側閃正面噴吐","movementPressure":true,"oneShotRisk":true,"unavoidableControl":"avoidable"}}],"interruptAbilities":[{"name":"寒冰裂片","begun":26,"interrupted":24,"missed":1,"byPlayer":[{"name":"Hlin","total":13},{"name":"沉默之殤","total":8},{"name":"抓狂中的","total":3}],"mob":"洪荒冰凍師","tag":"高危必斷","priority":"high","desc":"高傷冰霜投射物，高層吃滿易秒殺脆皮，應優先斷法或群控打斷。"},{"name":"烈焰衝擊","begun":22,"interrupted":22,"missed":1,"byPlayer":[{"name":"沉默之殤","total":12},{"name":"Hlin","total":9},{"name":"抓狂中的","total":1}],"mob":"炎縛施法者","tag":"高危必斷","priority":"high","desc":"高傷害單體火焰爆發並附加灼燒壓力，高層易與 AOE 重疊造成減員，務必納入輪斷。"},{"name":"燃炎亂射","begun":14,"interrupted":11,"missed":0,"byPlayer":[{"name":"沉默之殤","total":6},{"name":"Hlin","total":5}],"mob":"烈焰舞者","tag":"高危必斷","priority":"high","desc":"對全隊連續噴射高額火焰飛彈，漏斷會造成極大補師壓力，屬最高優先必斷技能。"},{"name":"雷霆暴擊","begun":6,"interrupted":6,"missed":0,"byPlayer":[{"name":"抓狂中的","total":3},{"name":"沉默之殤","total":2},{"name":"Hlin","total":1}],"mob":"洪荒雷喚者","tag":"高危必斷","priority":"high","desc":"高額自然雷擊傷害，易與閃電風暴重疊導致減員，應優先斷法。"},{"name":"餘燼箭","begun":59,"interrupted":39,"missed":15,"byPlayer":[{"name":"Hlin","total":23},{"name":"抓狂中的","total":11},{"name":"沉默之殤","total":5}],"mob":"洪荒餘燼編織者","tag":"單體火箭","priority":"normal","desc":"對隨機目標施放單體火焰法箭；單發可扛，但多隻同時點射同一人易秒殺，保留主斷給群體技後用餘裕斷法與群控覆蓋。"},{"name":"寒冰箭","begun":32,"interrupted":21,"missed":9,"byPlayer":[{"name":"Hlin","total":12},{"name":"沉默之殤","total":6},{"name":"抓狂中的","total":3}],"mob":"洪荒冰凍師","tag":"單體冰箭","priority":"normal","desc":"對單體造成冰霜傷害並附帶緩速，優先斷完關鍵技能後再補斷。"},{"name":"餘燼箭","begun":0,"interrupted":1,"missed":0,"byPlayer":[{"name":"Hlin","total":1}],"mob":"洪荒餘燼編織者","tag":"單體火箭","priority":"normal","desc":"對隨機目標施放單體火焰法箭；單發可扛，但多隻同時點射同一人易秒殺，保留主斷給群體技後用餘裕斷法與群控覆蓋。"},{"name":"煉獄","begun":14,"interrupted":1,"missed":12,"byPlayer":[{"name":"抓狂中的","total":1}],"mob":"炎縛火焰風暴","tag":"無法常規斷／控場減傷","priority":"low","desc":"引導型全團高額火焰 AOE 並附加持續灼燒；無法以一般斷法打斷，需以群控中止、開團隊減傷覆蓋或快速集火擊殺（WCL 斷法表未斷次數屬正常現象）。"},{"name":"寒冰護盾","begun":0,"interrupted":6,"missed":8,"byPlayer":[{"name":"Hlin","total":5},{"name":"抓狂中的","total":1}],"mob":"洪荒冰凍師","tag":"可略過","priority":"low","desc":"替自身施加冰霜吸收盾，無直接致命傷害；高層不必浪費關鍵斷法，視進攻淨魔餘裕處理即可。"}],"dispelAbilities":[{"name":"冰冷爪擊","begun":22,"dispelled":18,"missed":4,"byPlayer":[{"name":"傻黛","total":18}],"mob":"梅莉卓莎‧霜磨（一王）","tag":"魔法必驅","priority":"high","desc":"一王對坦克或目標施加的冰霜重擊與魔法減速 DoT，補師及時驅散可大幅減輕治療壓力。"},{"name":"榮耀之火","begun":7,"dispelled":5,"missed":2,"byPlayer":[{"name":"傻黛","total":3},{"name":"抓狂中的","total":2}],"mob":"凱拉卡（尾王）","tag":"高危必驅","priority":"high","desc":"尾王點名的魔法燃燒 DoT，不驅散會持續高壓掉血並與全場火浪疊加，應迅速驅散並注意腳下留火。"},{"name":"活體爆彈","begun":15,"dispelled":14,"missed":1,"byPlayer":[{"name":"傻黛","total":14}],"mob":"炎縛毀滅者","tag":"高危必驅","priority":"high","desc":"點名魔法炸彈，持續扣血且結束或驅散時會炸開周圍隊友；隊友先拉開分散再由補師立刻驅散。"},{"name":"風暴猛擊","begun":6,"dispelled":6,"missed":0,"byPlayer":[{"name":"傻黛","total":6}],"mob":"俄克哈‧風脈（尾王）","tag":"坦克必驅","priority":"high","desc":"尾王對坦克施加的高傷雷電擊與自然易傷魔法減益，補師務必第一時間驅散避免倒坦。"},{"name":"風暴雷雲屏障","begun":10,"dispelled":2,"missed":8,"byPlayer":[{"name":"抓狂中的","total":2}],"mob":"雷雲導引者","tag":"可略過","priority":"low","desc":"敵方雷電護盾，擊破或淨魔反而會觸發全團炸傷（雷雲引爆）；實戰不應浪費補師 GCD 硬驅，WCL 統計常誤計為未驅。"}],"wclUrl":"https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=1","path":"mplus/2026-12-22-ruby-life-pools-f1.html","abilityMap":{"餘燼箭":{"mob":"洪荒餘燼編織者","tag":"單體火箭","priority":"normal","desc":"對隨機目標施放單體火焰法箭；單發可扛，但多隻同時點射同一人易秒殺，保留主斷給群體技後用餘裕斷法與群控覆蓋。","avoidability":"unavoidable","mitigationPath":"依機制站位處理並於高傷前覆蓋個人減傷／大紅水","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"controllable_magnitude"},"燃炎亂射":{"mob":"烈焰舞者","tag":"高危必斷","priority":"high","desc":"對全隊連續噴射高額火焰飛彈，漏斷會造成極大補師壓力，屬最高優先必斷技能。","avoidability":"preventable","mitigationPath":"安排輪斷與群控鍊（電容／盲目／颱風等）壓制","movementPressure":false,"oneShotRisk":true,"unavoidableControl":"controllable_magnitude"},"烈焰衝擊":{"mob":"炎縛施法者","tag":"高危必斷","priority":"high","desc":"高傷害單體火焰爆發並附加灼燒壓力，高層易與 AOE 重疊造成減員，務必納入輪斷。","avoidability":"preventable","mitigationPath":"安排輪斷與群控鍊（電容／盲目／颱風等）壓制","movementPressure":false,"oneShotRisk":true,"unavoidableControl":"controllable_magnitude"},"寒冰箭":{"mob":"洪荒冰凍師","tag":"單體冰箭","priority":"normal","desc":"對單體造成冰霜傷害並附帶緩速，優先斷完關鍵技能後再補斷。","avoidability":"unavoidable","mitigationPath":"依機制站位處理並於高傷前覆蓋個人減傷／大紅水","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"fixed_unavoidable"},"寒冰裂片":{"mob":"洪荒冰凍師","tag":"高危必斷","priority":"high","desc":"高傷冰霜投射物，高層吃滿易秒殺脆皮，應優先斷法或群控打斷。","avoidability":"preventable","mitigationPath":"安排輪斷與群控鍊（電容／盲目／颱風等）壓制","movementPressure":false,"oneShotRisk":true,"unavoidableControl":"controllable_magnitude"},"寒冰護盾":{"mob":"洪荒冰凍師","tag":"可略過","priority":"low","desc":"替自身施加冰霜吸收盾，無直接致命傷害；高層不必浪費關鍵斷法，視進攻淨魔餘裕處理即可。","avoidability":"unavoidable","mitigationPath":"非敵方機制（可略過）","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"controllable_magnitude"},"煉獄":{"mob":"炎縛火焰風暴","tag":"全團 AOE","intTag":"無法常規斷／控場減傷","priority":"low","desc":"引導型全團高額火焰 AOE 並附加持續灼燒；無法以一般斷法打斷，需以群控中止、開團隊減傷覆蓋或快速集火擊殺（WCL 斷法表未斷次數屬正常現象）。","avoidability":"unavoidable","mitigationPath":"補師穩定群抬＋視血線補個人減傷","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"controllable_magnitude"},"雷霆暴擊":{"mob":"洪荒雷喚者","tag":"高危必斷","priority":"high","desc":"高額自然雷擊傷害，易與閃電風暴重疊導致減員，應優先斷法。","avoidability":"preventable","mitigationPath":"安排輪斷與群控鍊（電容／盲目／颱風等）壓制","movementPressure":false,"oneShotRisk":true,"unavoidableControl":"controllable_magnitude"},"活體爆彈":{"mob":"炎縛毀滅者","tag":"高危必驅","priority":"high","desc":"點名魔法炸彈，持續扣血且結束或驅散時會炸開周圍隊友；隊友先拉開分散再由補師立刻驅散。","avoidability":"preventable","mitigationPath":"補師與具驅散職業第一時間秒驅","movementPressure":false,"oneShotRisk":true,"unavoidableControl":"controllable_magnitude"},"風暴猛擊":{"mob":"俄克哈‧風脈（尾王）","tag":"坦克必驅","priority":"high","desc":"尾王對坦克施加的高傷雷電擊與自然易傷魔法減益，補師務必第一時間驅散避免倒坦。","avoidability":"preventable","mitigationPath":"補師與具驅散職業第一時間秒驅","movementPressure":false,"oneShotRisk":true,"unavoidableControl":"controllable_magnitude"},"榮耀之火":{"mob":"凱拉卡（尾王）","tag":"高危必驅","priority":"high","desc":"尾王點名的魔法燃燒 DoT，不驅散會持續高壓掉血並與全場火浪疊加，應迅速驅散並注意腳下留火。","avoidability":"preventable","mitigationPath":"補師與具驅散職業第一時間秒驅","movementPressure":false,"oneShotRisk":true,"unavoidableControl":"controllable_magnitude"},"冰冷爪擊":{"mob":"梅莉卓莎‧霜磨（一王）","tag":"魔法必驅","priority":"high","desc":"一王對坦克或目標施加的冰霜重擊與魔法減速 DoT，補師及時驅散可大幅減輕治療壓力。","avoidability":"preventable","mitigationPath":"補師與具驅散職業第一時間秒驅","movementPressure":false,"oneShotRisk":true,"unavoidableControl":"controllable_magnitude"},"風暴雷雲屏障":{"mob":"雷雲導引者","tag":"可略過","priority":"low","desc":"敵方雷電護盾，擊破或淨魔反而會觸發全團炸傷（雷雲引爆）；實戰不應浪費補師 GCD 硬驅，WCL 統計常誤計為未驅。","avoidability":"unavoidable","mitigationPath":"非敵方機制（可略過）","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"controllable_timing"},"挖掘衝擊":{"mob":"原始重戰士","tag":"頭前／順劈","priority":"normal","desc":"前方錐形土石重擊並擊飛，近戰與遠程務必避開怪物正面，坦克保持背對人群。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false,"unavoidableControl":"avoidable"},"雷霆踐踏":{"mob":"原始雷電猛獸","tag":"全團震擊","priority":"normal","desc":"範圍物理與自然震波，無法打斷，高層需配合減傷或補師抬血度過。","avoidability":"unavoidable","mitigationPath":"補師穩定群抬＋視血線補個人減傷","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"fixed_unavoidable"},"地縛銘印":{"mob":"一王／大地符文","tag":"地板閃避","priority":"normal","desc":"地面擴散的符文爆裂，看到腳下圈立即走位躲開。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false,"unavoidableControl":"avoidable"},"灼熱之傷":{"mob":"可幾亞‧焰蹄（二王）","tag":"坦克重擊","priority":"normal","desc":"二王高傷火焰打擊與持續燃燒，坦克開減傷、補師保持血線。","avoidability":"unavoidable","mitigationPath":"坦克主動減傷覆蓋、準時換坦或風箏控場","movementPressure":false,"oneShotRisk":false,"unavoidableControl":"fixed_unavoidable"},"燃焰彈幕":{"mob":"凱拉卡（尾王）","tag":"全場火浪","priority":"normal","desc":"尾王升空或階段性噴射的火焰衝擊，配合風向提前走位並交團隊減傷。","avoidability":"avoidable","mitigationPath":"走位提前躲避地板／頭前路徑（屬可避免失誤）","movementPressure":true,"oneShotRisk":false,"unavoidableControl":"avoidable"},"煉獄噴吐":{"mob":"凱拉卡（尾王）","tag":"點名吐息","priority":"high","desc":"尾王面向點名方向噴吐超高傷火焰並留火池，被點名立刻側移出吐息路徑並把火放邊緣。","avoidability":"avoidable","mitigationPath":"看準龍頭面向即時側閃正面噴吐","movementPressure":true,"oneShotRisk":true,"unavoidableControl":"avoidable"},"焦土":{"mob":"炎縛火焰風暴","tag":"地板高傷","priority":"high","desc":"可幾亞戰或火元素留下的高傷燃燒地面，站上去兩跳即死，務必第一時間移出火圈。","avoidability":"avoidable","mitigationPath":"即時移出燃燒地板，勿貪輸出站火","movementPressure":true,"oneShotRisk":true,"unavoidableControl":"avoidable"}},"insights":[{"title":"減少可避免零星陣亡（含仇恨／走位鑑識）","body":"本場共 3 死，經事件流鑑識確認非坦近戰死亡原因：1:36 酸抽痛大正光「過早出手（先手開怪）」（1:35.7 先手施放「星殞術」命中 5 隻灌能幼龍時坦克 Hlin 尚未建立仇恨，0.5 秒後遭 3 隻幼龍齊拍秒殺。） 修正開怪與走位時機可再省下數十秒。"},{"title":"高壓承傷來源：「煉獄」9136.6萬","body":"扣除近戰普攻後，全隊承傷最高為「煉獄」（炎縛火焰風暴） 9136.6萬，其次為「挖掘衝擊」（原始重戰士） 2385.5萬。引導型全團高額火焰 AOE 並附加持續灼燒；無法以一般斷法打斷，需以群控中止、開團隊減傷覆蓋或快速集火擊殺（WCL 斷法表未斷次數屬正常現象）。"},{"title":"高危斷法表現穩健，次要法箭可再補漏","body":"高危必斷法術幾乎全數攔截（全隊共斷法 131 次）；僅單體填充箭「餘燼箭」（洪荒餘燼編織者）漏斷 15 次，可在保留主斷的前提下用餘裕輪斷或群控減輕補師單抬壓力。"},{"title":"高危驅散加強：「冰冷爪擊」未驅 4 次","body":"「冰冷爪擊」（梅莉卓莎‧霜磨（一王））屬高優先必驅效果，本場已驅 18 次、另有 4 次未及時處理；一王對坦克或目標施加的冰霜重擊與魔法減速 DoT，補師及時驅散可大幅減輕治療壓力。"}],"summaryText":"限時 +1（26:49，小怪 100.36%），全隊 3 死（主因：近戰(過早出手) 1死、焦土 1死）；斷法 131 次（高危 寒冰裂片 漏 1），驅散 45 次。","wclThresholds":{"lowFloorTotalDps":901367,"medianTotalDps":1285159,"healerLowFloorHps":99160,"healerMedianHps":157078},"healingPlan":[{"window":"上層火龍／冰龍波","event":"「煉獄」全隊高壓火焰＋「餘燼箭」必斷","controlType":"可控傷害大小（必斷＋減傷）","movement":true,"order":"輪斷餘燼箭與寒冰裂片，煉獄期間補師開「治療之潮／卓越術」並靠靈行者之賜躲開「焦土」地板。","personal":"絕對勿站焦土地板；開怪前讓坦克先建立仇恨避免近戰猝死"},{"window":"二王＆尾王","event":"「煉獄噴吐」＆全場火雨高壓段","controlType":"可規避頭前＋強制跑位空窗","movement":true,"order":"噴吐瞬間全隊側閃（跑位空窗），補師預留瞬發自然迅捷＋激流與靈魂連結圖騰穩住後半段。","personal":"進斬殺段備好大紅水與個人減傷"}]};
     const CLASS_COL = {
       DeathKnight: "#C41E3A", DemonHunter: "#9333EA", Druid: "#D96200", Evoker: "#0F766E",
       Hunter: "#4D7C0F", Mage: "#0284C7", Monk: "#059669", Paladin: "#C83E7A",
@@ -598,64 +652,75 @@
     }
 
     function classifyDeathAttribution(d) {
+      if (d.isWipeReset) {
+        return { cls: "badge-skip", label: "⬜ 超過崩潰點／團滅重置", tip: "發生於倒坦連鎖滅團或環境放生重置期，非起點戰犯，不計入個人失誤懲罰。" };
+      }
       const pm = RUN.players.find(x => x.name === d.player) || {};
       if (d.forensic) {
         const tag = d.forensic.tag || "";
-        if (/倒坦/.test(tag)) return { cls: "badge-danger", label: "🟥 倒坦散怪連鎖", tip: d.forensic.reason };
-        return { cls: "badge-danger", label: "🟥 可避免走位／仇恨失誤", tip: d.forensic.reason };
+        if (/倒坦/.test(tag)) return { cls: "badge-skip", label: "⬜ 倒坦連鎖／團滅重置", tip: d.forensic.reason };
+        return { cls: "badge-danger", label: "🟥 可規避走位／仇恨失誤", tip: d.forensic.reason };
       }
       const info = d.abInfo || RUN.abilityMap[d.kb] || {};
       const av = info.avoidability || "unavoidable";
+      const ctrl = info.unavoidableControl || "fixed_unavoidable";
       const mv = !!info.movementPressure;
       const os = !!info.oneShotRisk;
       const noCons = ((pm.potCount || 0) === 0 && (pm.stoneCount || 0) === 0);
       const noDef = ((pm.defCount || 0) === 0);
       if (av === "avoidable") {
-        return { cls: "badge-danger", label: "🟥 可避免走位／機制失誤", tip: "可事前躲避（" + (info.mitigationPath || "地板／頭前閃避") + "），非治療能力問題。" };
+        return { cls: "badge-danger", label: "🟥 可規避走位／機制失誤", tip: "可事前躲避（" + (info.mitigationPath || "地板／頭前閃避") + "），非治療能力問題。" };
       }
-      if (av === "preventable") {
-        return { cls: "badge-warn", label: "🟧 控場／斷法／驅散缺口", tip: "可靠控斷驅壓低：" + (info.mitigationPath || "輪斷／群控／即時驅散") + "。" };
+      if (ctrl === "controllable_timing") {
+        return { cls: "bg-[#f3e8ff] text-[#6d28d9] border border-[#d8b4fe]", label: "🟣 不可規避（可控出現時間）", tip: "可控制觸發時機／合波節奏：" + (info.mitigationPath || "控波與錯開機制") + "。" };
+      }
+      if (av === "preventable" || ctrl === "controllable_magnitude") {
+        return { cls: "badge-warn", label: "🟡 不可規避（可控傷害大小）", tip: "可靠群控／輪斷／轉火／驅散壓低幅度：" + (info.mitigationPath || "輪斷／群控／即時驅散") + "。" };
       }
       if (mv && os) {
         return { cls: "bg-[#f3e8ff] text-[#6d28d9] border border-[#d8b4fe]", label: "🟪 跑位空窗＋須減傷自救", tip: "伴隨強制移動與瞬間高爆發，補師無法站樁硬抬，須靠群減與個人減傷／大紅水銜接。" };
       }
       if (noCons || noDef) {
-        return { cls: "badge-warn", label: "🟨 缺個人自救（未喝水/少減傷）", tip: "不可避免高壓但本場未喝大紅水／未吃治療石或 0 個人減傷，主動自救可顯著減壓。" };
+        return { cls: "badge-warn", label: "🟨 缺個人自救（未喝水/少減傷）", tip: "完全不可控高壓但本場未喝大紅水或少交個人減傷，主動自救可大幅減壓。" };
       }
       if (mv) {
-        return { cls: "bg-[#f3e8ff] text-[#6d28d9] border border-[#d8b4fe]", label: "🟪 群體跑位治療空窗", tip: "發生於強制跑位段，補師讀條受限，應以瞬發抬血與減傷覆蓋。" };
+        return { cls: "bg-[#f3e8ff] text-[#6d28d9] border border-[#d8b4fe]", label: "🟪 群體跑位治療空窗", tip: "發生於強制跑位段，補師讀條受限，應以靈行者之賜／瞬發抬血與減傷覆蓋。" };
       }
-      return { cls: "badge-mid", label: "🟦 團減排軸／治療單抬缺口", tip: "持續性不可避免高傷且有自救動作，建議檢核此波減傷覆蓋與補師單抬／大招排程。" };
+      return { cls: "badge-mid", label: "🟦 團減排軸／治療單抬缺口", tip: "完全不可控持續壓血且已有自救，建議檢核此波減傷覆蓋與補師單抬／大招排程。" };
     }
 
     function renderRootCausePanel() {
-      let avDmg = 0, prevDmg = 0, unavDmg = 0;
-      const avNames = [], prevNames = [];
+      let avDmg = 0, magDmg = 0, timDmg = 0, fixDmg = 0;
+      const avItems = [], magNames = [], timNames = [], fixNames = [];
       for (const a of RUN.topDamageTaken) {
         if (a.isMelee) continue;
         const info = a.abInfo || RUN.abilityMap[a.name];
         if (info && info.priority === "low") continue;
-        const av = info?.avoidability || "unavoidable";
-        if (av === "avoidable") { avDmg += a.total; avNames.push(a.name); }
-        else if (av === "preventable") { prevDmg += a.total; prevNames.push(a.name); }
-        else { unavDmg += a.total; }
+        const ctrl = info?.unavoidableControl || (info?.avoidability === "avoidable" ? "avoidable" : "fixed_unavoidable");
+        if (ctrl === "avoidable") { avDmg += a.total; avItems.push(a); }
+        else if (ctrl === "controllable_magnitude") { magDmg += a.total; magNames.push(a.name); }
+        else if (ctrl === "controllable_timing") { timDmg += a.total; timNames.push(a.name); }
+        else { fixDmg += a.total; fixNames.push(a.name); }
       }
-      const tot = (avDmg + prevDmg + unavDmg) || 1;
+      const tot = (avDmg + magDmg + timDmg + fixDmg) || 1;
       const avPct = Math.round((avDmg / tot) * 100);
-      const prevPct = Math.round((prevDmg / tot) * 100);
-      const unavPct = Math.max(0, 100 - avPct - prevPct);
+      const magPct = Math.round((magDmg / tot) * 100);
+      const timPct = Math.round((timDmg / tot) * 100);
+      const fixPct = Math.max(0, 100 - avPct - magPct - timPct);
 
       const totDef = RUN.players.reduce((s, p) => s + (p.defCount || 0), 0);
       const totPot = RUN.players.reduce((s, p) => s + (p.potCount || 0), 0);
       const totStone = RUN.players.reduce((s, p) => s + (p.stoneCount || 0), 0);
       const totCc = RUN.players.reduce((s, p) => s + (p.ccCount || 0), 0);
-      const deadNoCons = RUN.players.filter(p => p.deaths > 0 && (p.potCount || 0) === 0 && (p.stoneCount || 0) === 0);
+      const realDeaths = RUN.deaths.filter(d => !d.isWipeReset);
+      const resetDeaths = RUN.deaths.filter(d => d.isWipeReset);
+      const deadNoCons = RUN.players.filter(p => realDeaths.some(d => d.player === p.name) && (p.potCount || 0) === 0 && (p.stoneCount || 0) === 0);
 
-      let avoidD = 0, prevD = 0, moveD = 0;
-      for (const d of RUN.deaths) {
+      let avoidD = 0, ctrlD = 0, moveD = 0;
+      for (const d of realDeaths) {
         const info = d.abInfo || RUN.abilityMap[d.kb] || {};
         if (d.forensic || info.avoidability === "avoidable") avoidD++;
-        else if (info.avoidability === "preventable") prevD++;
+        else if (["controllable_magnitude", "controllable_timing"].includes(info.unavoidableControl)) ctrlD++;
         if (info.movementPressure) moveD++;
       }
 
@@ -663,64 +728,164 @@
       const hPct = healer?.hpsRank?.pct ?? null;
       const hOh = healer?.overhealPct ?? 0;
 
-      let verdict = { cls: "badge-ok", text: "承傷與治療負擔平衡" };
-      if (RUN.deaths.length > 0 && (avoidD + prevD >= Math.max(2, RUN.deaths.length * 0.5) || avPct + prevPct >= 50)) {
-        verdict = { cls: "badge-danger", text: "主因：前端可避免失誤／控斷壓制不足（非補師單方問題）" };
-      } else if (moveD >= Math.max(2, RUN.deaths.length * 0.4)) {
-        verdict = { cls: "bg-[#f3e8ff] text-[#6d28d9] border border-[#d8b4fe]", text: "主因：強制跑位空窗＋須覆蓋群減／個人自救" };
-      } else if (hPct != null && hPct < 45 && RUN.deaths.length >= 4) {
-        verdict = { cls: "badge-warn", text: "主因：高壓波段治療爆發／手法仍有提升空間" };
+      let verdict = { cls: "badge-ok", text: "承傷結構與治療負擔平衡" };
+      if (realDeaths.length > 0 && (avoidD + ctrlD >= Math.max(2, realDeaths.length * 0.5) || avPct + magPct + timPct >= 55)) {
+        verdict = { cls: "badge-danger", text: "主因：可規避失誤或控斷壓制不足（非補師單方問題）" };
+      } else if (moveD >= Math.max(2, realDeaths.length * 0.4)) {
+        verdict = { cls: "bg-[#f3e8ff] text-[#6d28d9] border border-[#d8b4fe]", text: "主因：強制跑位空窗＋須覆蓋群減與個人自救" };
+      } else if (hPct != null && hPct < 45 && realDeaths.length >= 4) {
+        verdict = { cls: "badge-warn", text: "主因：不可控高壓波段治療爆發／手法仍有提升空間" };
       } else if (!RUN.completed) {
-        verdict = { cls: "badge-danger", text: "主因：高壓波段控斷減傷斷層導致未通關" };
+        verdict = { cls: "badge-danger", text: "主因：高壓波段減傷／控斷斷層導致未通關" };
       }
 
       document.getElementById("rc-verdict-badge").innerHTML = '<span class="px-2.5 py-1 rounded-full text-xs font-bold ' + verdict.cls + '">' + esc(verdict.text) + '</span>';
 
       document.getElementById("rc-breakdown-bar").innerHTML =
         '<div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1.5">' +
-          '<span class="font-semibold text-[#111827]">非普攻承傷合理性結構</span>' +
+          '<span class="font-semibold text-[#111827]">非普攻承傷四段分類（可規避 vs 不可規避三分級）</span>' +
           '<span class="flex flex-wrap gap-3 text-[11px]">' +
-            '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#dc2626] inline-block"></span>可避免失誤 <strong>' + avPct + '%</strong> (' + fmtNum(avDmg) + ')</span>' +
-            '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#ea580c] inline-block"></span>控斷驅可壓低 <strong>' + prevPct + '%</strong> (' + fmtNum(prevDmg) + ')</span>' +
-            '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#2563eb] inline-block"></span>不可避免機制 <strong>' + unavPct + '%</strong> (' + fmtNum(unavDmg) + ')</span>' +
+            '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#dc2626] inline-block"></span>可規避失誤 <strong>' + avPct + '%</strong> (' + fmtNum(avDmg) + ')</span>' +
+            '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#d97706] inline-block"></span>可控傷害大小 <strong>' + magPct + '%</strong> (' + fmtNum(magDmg) + ')</span>' +
+            '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#7c3aed] inline-block"></span>可控出現時間 <strong>' + timPct + '%</strong> (' + fmtNum(timDmg) + ')</span>' +
+            '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#2563eb] inline-block"></span>完全不可控固定軸 <strong>' + fixPct + '%</strong> (' + fmtNum(fixDmg) + ')</span>' +
           '</span>' +
         '</div>' +
         '<div class="h-4 rounded-md bg-[#f3f4f6] overflow-hidden flex">' +
           (avPct > 0 ? '<div style="width:' + avPct + '%;background:#dc2626" class="h-full text-[10px] text-white font-mono flex items-center justify-center">' + (avPct >= 8 ? avPct + '%' : '') + '</div>' : '') +
-          (prevPct > 0 ? '<div style="width:' + prevPct + '%;background:#ea580c" class="h-full text-[10px] text-white font-mono flex items-center justify-center">' + (prevPct >= 8 ? prevPct + '%' : '') + '</div>' : '') +
-          (unavPct > 0 ? '<div style="width:' + unavPct + '%;background:#2563eb" class="h-full text-[10px] text-white font-mono flex items-center justify-center">' + (unavPct >= 8 ? unavPct + '%' : '') + '</div>' : '') +
+          (magPct > 0 ? '<div style="width:' + magPct + '%;background:#d97706" class="h-full text-[10px] text-white font-mono flex items-center justify-center">' + (magPct >= 8 ? magPct + '%' : '') + '</div>' : '') +
+          (timPct > 0 ? '<div style="width:' + timPct + '%;background:#7c3aed" class="h-full text-[10px] text-white font-mono flex items-center justify-center">' + (timPct >= 8 ? timPct + '%' : '') + '</div>' : '') +
+          (fixPct > 0 ? '<div style="width:' + fixPct + '%;background:#2563eb" class="h-full text-[10px] text-white font-mono flex items-center justify-center">' + (fixPct >= 8 ? fixPct + '%' : '') + '</div>' : '') +
         '</div>';
 
       const c1 = '<div class="rounded-lg p-3 bg-[#fef2f2] border border-[#fecaca]">' +
-        '<div class="font-bold text-[#991b1b] mb-1">① 傷害合理性與控場／斷法／驅散</div>' +
-        '<div class="text-[#374151] leading-relaxed">可避免佔 <strong>' + avPct + '%</strong>' + (avNames.length ? '（' + esc(avNames.slice(0, 3).join('、')) + '）' : '') + '、可控斷驅壓低佔 <strong>' + prevPct + '%</strong>' + (prevNames.length ? '（' + esc(prevNames.slice(0, 3).join('、')) + '）' : '') + '；全隊群控施放 <strong>' + totCc + ' 次</strong>、斷法 <strong>' + RUN.totalInterrupts + ' 次</strong>。' + (RUN.deaths.length ? '全場 ' + (avoidD + prevD) + '/' + RUN.deaths.length + ' 死屬可事前避免或靠控斷驅消除。' : '本場零死亡執行度優異。') + '</div>' +
+        '<div class="font-bold text-[#991b1b] mb-1">① 可規避失誤與控斷驅壓制</div>' +
+        '<div class="text-[#374151] leading-relaxed">可規避佔 <strong>' + avPct + '%</strong>、可控傷害大小佔 <strong>' + magPct + '%</strong>' + (magNames.length ? '（' + esc(magNames.slice(0, 3).join('、')) + '）' : '') + '、可控時間佔 <strong>' + timPct + '%</strong>' + (timNames.length ? '（' + esc(timNames.slice(0, 2).join('、')) + '）' : '') + '；全隊群控 <strong>' + totCc + ' 次</strong>、斷法 <strong>' + RUN.totalInterrupts + ' 次</strong>。有效減員中 <strong>' + (avoidD + ctrlD) + '/' + realDeaths.length + ' 死</strong>可事前規避或靠控斷驅消除。</div>' +
       '</div>';
 
       const c2 = '<div class="rounded-lg p-3 bg-[#fffbeb] border border-[#fde68a]">' +
-        '<div class="font-bold text-[#92400e] mb-1">② 個人減傷、大紅水與治療石稽核</div>' +
-        '<div class="text-[#374151] leading-relaxed">全隊共施放個人減傷 <strong>' + totDef + ' 次</strong>、大紅水 <strong>' + totPot + ' 瓶</strong>、治療石 <strong>' + totStone + ' 顆</strong>。' +
-        (deadNoCons.length ? '陣亡卻未喝大紅水／未吃治療石：' + deadNoCons.map(p => pSpan(p.name, false)).join('、') + '；高壓前主動交減傷與紅水可大幅壓低猝死率。' : '本場陣亡者皆有自救消耗或全員零死，自救意識良好。') + '</div>' +
+        '<div class="font-bold text-[#92400e] mb-1">② 完全不可控高壓 × 個人自救稽核</div>' +
+        '<div class="text-[#374151] leading-relaxed">完全不可控固定軸佔 <strong>' + fixPct + '%</strong>' + (fixNames.length ? '（' + esc(fixNames.slice(0, 3).join('、')) + '）' : '') + '。全隊主動減傷 <strong>' + totDef + ' 次</strong>、大紅水 <strong>' + totPot + ' 瓶</strong>' + (totStone ? '、治療石 <strong>' + totStone + ' 顆</strong>' : '') + '。' +
+        (deadNoCons.length ? '有效陣亡卻未喝大紅水：' + deadNoCons.map(p => pSpan(p.name, false)).join('、') + '。' : '陣亡者皆有自救消耗或零死。') + '</div>' +
       '</div>';
 
       let hDiag = "";
       if (healer) {
         const cdStr = Object.entries(healer.healerCdMap || {}).map(([k, v]) => k + "×" + v).join("、");
-        if (moveD >= Math.max(2, RUN.deaths.length * 0.4)) {
-          hDiag = pSpan(healer.name, false) + (hPct != null ? '（同層 WCL 治療 <strong>' + hPct + '%</strong>，溢補 ' + hOh + '%）' : '（溢補 ' + hOh + '%）') + '；本場 <strong>' + moveD + ' 死</strong>落在強制跑位段，屬<strong>移動治療空窗</strong>而非純手法問題，建議搭配靈行者之賜／群減與個人自救。' + (cdStr ? '大招施放：' + esc(cdStr) + '。' : '');
+        if (moveD >= Math.max(2, realDeaths.length * 0.4)) {
+          hDiag = pSpan(healer.name, false) + (hPct != null ? '（同層 WCL 治療 <strong>' + hPct + '%</strong>，溢補 ' + hOh + '%）' : '（溢補 ' + hOh + '%）') + '；有效陣亡中 <strong>' + moveD + ' 死</strong>落在強制跑位段，屬<strong>移動治療空窗</strong>而非純手法問題，建議搭配靈行者之賜與個人自救。' + (cdStr ? '大招：' + esc(cdStr) + '。' : '');
         } else if (hPct != null && hPct >= 60) {
-          hDiag = pSpan(healer.name, false) + ' 同層 WCL 治療達 <strong>' + hPct + '%</strong>（溢補 ' + hOh + '%），補量屬該層中上水準；減員主因在前端可避免承傷、控斷缺口或個人自救不足。' + (cdStr ? '大招：' + esc(cdStr) + '。' : '');
+          hDiag = pSpan(healer.name, false) + ' 同層 WCL 治療達 <strong>' + hPct + '%</strong>（溢補 ' + hOh + '%），補量屬該層中上水準；減員主因在前端失誤、控斷缺口或自救不足。' + (cdStr ? '大招：' + esc(cdStr) + '。' : '');
         } else if (hPct != null && hPct < 45) {
-          hDiag = pSpan(healer.name, false) + ' 同層 WCL 治療為 <strong>' + hPct + '%</strong>（溢補 ' + hOh + '%）；扣除可避免承傷後，高壓波段的治療爆發覆蓋與手法節奏仍有拉升空間。' + (cdStr ? '大招：' + esc(cdStr) + '。' : '');
+          hDiag = pSpan(healer.name, false) + ' 同層 WCL 治療為 <strong>' + hPct + '%</strong>（溢補 ' + hOh + '%）；對照下方同專精中位數，高壓段治療爆發覆蓋仍有拉升空間。' + (cdStr ? '大招：' + esc(cdStr) + '。' : '');
         } else {
-          hDiag = pSpan(healer.name, false) + (hPct != null ? ' 同層 WCL 治療 <strong>' + hPct + '%</strong>' : '（未通關無 WCL 排行）') + '，溢補率 <strong>' + hOh + '%</strong>。' + (cdStr ? '大招施放：' + esc(cdStr) + '。' : '請依波次提前排好大招與個人減傷覆蓋。');
+          hDiag = pSpan(healer.name, false) + (hPct != null ? ' 同層 WCL 治療 <strong>' + hPct + '%</strong>' : '（未通關，請對照下方 WCL 低標門檻與專精中位數）') + '，溢補 <strong>' + hOh + '%</strong>。' + (cdStr ? '大招：' + esc(cdStr) + '。' : '');
         }
       }
       const c3 = '<div class="rounded-lg p-3 bg-[#eff6ff] border border-[#bfdbfe]">' +
-        '<div class="font-bold text-[#1e40af] mb-1">③ 治療表現：手法排軸 vs 跑位空窗</div>' +
+        '<div class="font-bold text-[#1e40af] mb-1">③ 治療評估：手法排軸 vs 跑位空窗</div>' +
         '<div class="text-[#374151] leading-relaxed">' + hDiag + '</div>' +
       '</div>';
 
       document.getElementById("rc-cards").innerHTML = c1 + c2 + c3;
+
+      // Collapse Cutoff Banner
+      document.getElementById("collapse-cutoff-banner").innerHTML =
+        '<strong>💥 崩潰點與團滅重置分流：</strong>本場共 ' + RUN.deaths.length + ' 死，其中 <strong>' + realDeaths.length + ' 死為有效關鍵減員</strong>' +
+        (resetDeaths.length ? '，另有 <strong>' + resetDeaths.length + ' 死屬倒坦連鎖／環境放生重置期</strong>（下方死亡表標記灰標，不誤算為個人失誤）。' : '（無放生重置期死亡）。');
+
+      // Avoidable Culprits Table (avoidable abilities + non-tank melee forensic deaths!)
+      const culpritRows = avItems.map(a => {
+        const info = a.abInfo || RUN.abilityMap[a.name] || {};
+        const kbDeaths = realDeaths.filter(d => d.kb === a.name);
+        const offenders = a.topPlayers.slice(0, 3).map(x => pSpan(x.player, false) + '<span class="font-mono text-[#52606d]">(' + fmtNum(x.total) + ')</span>').join('、');
+        return '<tr class="row-hover">' +
+          '<td class="py-2.5 px-3 font-semibold"><span class="ab-tip text-[#111827]" data-ab-tip="' + esc(a.name) + '">' + esc(a.name) + '</span>' + (info.mob ? '<div class="text-[11px] ink-muted font-normal">' + esc(info.mob) + '</div>' : '') + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono font-bold text-[#dc2626]">' + fmtNum(a.total) + '</td>' +
+          '<td class="py-2.5 px-3 text-center font-mono ' + (kbDeaths.length ? "text-[#dc2626] font-bold" : "ink-faint") + '">' + (kbDeaths.length ? kbDeaths.length + ' 死' : '-') + '</td>' +
+          '<td class="py-2.5 px-3">' + offenders + '</td>' +
+          '<td class="py-2.5 px-3 text-[#374151] leading-snug">' + esc(info.mitigationPath || info.desc || '走位閃避地板／頭前路徑') + '</td>' +
+        '</tr>';
+      });
+      // Append non-tank melee forensic culprits if any
+      const meleeBad = realDeaths.filter(d => d.forensic && !/倒坦/.test(d.forensic.tag || ''));
+      for (const md of meleeBad) {
+        culpritRows.push(
+          '<tr class="row-hover bg-[#fffbeb]/40">' +
+            '<td class="py-2.5 px-3 font-semibold text-[#b91c1c]">近戰攻擊（' + esc(md.forensic.tag) + '）<div class="text-[11px] ink-muted font-normal">' + fmtT(md.timeSec) + ' · ' + esc(md.source || '') + '</div></td>' +
+            '<td class="py-2.5 px-3 text-right font-mono text-[#b45309]">' + fmtNum(md.windowDmg) + '</td>' +
+            '<td class="py-2.5 px-3 text-center font-mono text-[#dc2626] font-bold">1 死</td>' +
+            '<td class="py-2.5 px-3">' + pSpan(md.player, false) + '</td>' +
+            '<td class="py-2.5 px-3 text-[#374151] leading-snug">' + colorizeNames(md.forensic.reason, false) + '</td>' +
+          '</tr>'
+        );
+      }
+      const cBody = document.getElementById("culprit-tbody");
+      cBody.innerHTML = culpritRows.length
+        ? culpritRows.join("")
+        : '<tr><td colspan="5" class="py-5 text-center text-[#15803d] font-semibold">本場無顯著高危可規避戰犯紀錄，走位紀律優良！</td></tr>';
+      bindTooltips(cBody);
+
+      // WCL Low-Tier Clear Floor & Per-Spec Median Comparison Box
+      const th = RUN.wclThresholds || {};
+      const wBox = document.getElementById("wcl-threshold-box");
+      if (th.lowFloorTotalDps > 0) {
+        const ourDps = RUN.totalDps || 0;
+        const pctDpsFloor = Math.round(((ourDps - th.lowFloorTotalDps) / th.lowFloorTotalDps) * 100);
+        const pctDpsMed = th.medianTotalDps ? Math.round(((ourDps - th.medianTotalDps) / th.medianTotalDps) * 100) : 0;
+        const maxD = Math.max(ourDps, th.lowFloorTotalDps, th.medianTotalDps, 1);
+        const passD = ourDps >= th.lowFloorTotalDps;
+
+        const ourHps = healer?.hps || 0;
+        const hasH = th.healerLowFloorHps > 0 && healer;
+        const pctHFloor = hasH ? Math.round(((ourHps - th.healerLowFloorHps) / th.healerLowFloorHps) * 100) : 0;
+        const maxH = hasH ? Math.max(ourHps, th.healerLowFloorHps, th.healerMedianHps, 1) : 1;
+        const passH = hasH ? ourHps >= th.healerLowFloorHps : true;
+
+        wBox.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+            '<div class="text-sm font-bold text-[#111827]">📊 WCL 同層數（' + esc(RUN.keyLevel) + '）低標通關門檻線 × 陣容各專精中位數基準</div>' +
+            '<span class="px-2 py-0.5 rounded-full text-xs font-bold ' + (passD ? "badge-ok" : "badge-danger") + '">' + (passD ? '✓ 火力達低標通關門檻 (' + (pctDpsFloor >= 0 ? '+' : '') + pctDpsFloor + '%)' : '⚠ 火力低於低標門檻 (' + pctDpsFloor + '%)') + '</span>' +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">' +
+            '<div class="space-y-2">' +
+              '<div class="font-semibold text-[#111827]">全隊總 DPS 對照（依本場 5 人專精加總）</div>' +
+              '<div class="grid grid-cols-[125px_1fr_72px] items-center gap-2"><span class="font-semibold text-[#0f3a2a]">我方全隊實測</span><div class="h-3 bg-[#f3f4f6] rounded overflow-hidden"><div class="h-full rounded" style="width:' + ((ourDps/maxD)*100).toFixed(1) + '%;background:' + (passD ? '#15803d' : '#dc2626') + '"></div></div><span class="text-right font-mono font-bold">' + fmtNum(ourDps) + '/s</span></div>' +
+              '<div class="grid grid-cols-[125px_1fr_72px] items-center gap-2"><span class="ink-muted">WCL 低標門檻線</span><div class="h-3 bg-[#f3f4f6] rounded overflow-hidden"><div class="h-full rounded bg-[#ea580c]" style="width:' + ((th.lowFloorTotalDps/maxD)*100).toFixed(1) + '%"></div></div><span class="text-right font-mono text-[#b45309] font-semibold">' + fmtNum(th.lowFloorTotalDps) + '/s</span></div>' +
+              '<div class="grid grid-cols-[125px_1fr_72px] items-center gap-2"><span class="ink-muted">專精通關中位數和</span><div class="h-3 bg-[#f3f4f6] rounded overflow-hidden"><div class="h-full rounded bg-[#7c3aed]" style="width:' + ((th.medianTotalDps/maxD)*100).toFixed(1) + '%"></div></div><span class="text-right font-mono text-[#7c3aed] font-semibold">' + fmtNum(th.medianTotalDps) + '/s</span></div>' +
+              '<div class="text-[11px] ink-muted">與同專精中位數總和差距：<strong class="' + (pctDpsMed >= 0 ? 'text-[#15803d]' : 'text-[#b45309]') + '">' + (pctDpsMed >= 0 ? '+' : '') + pctDpsMed + '%</strong>（個人對專精中位數詳見下方表現表）</div>' +
+            '</div>' +
+            (hasH ? (
+              '<div class="space-y-2">' +
+                '<div class="font-semibold text-[#111827]">補師 HPS 對照（' + pSpan(healer.name, false) + ' · ' + esc(healer.spec) + '）</div>' +
+                '<div class="grid grid-cols-[125px_1fr_72px] items-center gap-2"><span class="font-semibold text-[#0f3a2a]">本場實測 HPS</span><div class="h-3 bg-[#f3f4f6] rounded overflow-hidden"><div class="h-full rounded" style="width:' + ((ourHps/maxH)*100).toFixed(1) + '%;background:' + (passH ? '#15803d' : '#dc2626') + '"></div></div><span class="text-right font-mono font-bold">' + fmtNum(ourHps) + '/s</span></div>' +
+                '<div class="grid grid-cols-[125px_1fr_72px] items-center gap-2"><span class="ink-muted">該專精低標門檻</span><div class="h-3 bg-[#f3f4f6] rounded overflow-hidden"><div class="h-full rounded bg-[#ea580c]" style="width:' + ((th.healerLowFloorHps/maxH)*100).toFixed(1) + '%"></div></div><span class="text-right font-mono text-[#b45309] font-semibold">' + fmtNum(th.healerLowFloorHps) + '/s</span></div>' +
+                '<div class="grid grid-cols-[125px_1fr_72px] items-center gap-2"><span class="ink-muted">該專精通關中位數</span><div class="h-3 bg-[#f3f4f6] rounded overflow-hidden"><div class="h-full rounded bg-[#7c3aed]" style="width:' + ((th.healerMedianHps/maxH)*100).toFixed(1) + '%"></div></div><span class="text-right font-mono text-[#7c3aed] font-semibold">' + fmtNum(th.healerMedianHps) + '/s</span></div>' +
+                '<div class="text-[11px] ink-muted">相對低標門檻：<strong class="' + (passH ? 'text-[#15803d]' : 'text-[#dc2626]') + '">' + (pctHFloor >= 0 ? '+' : '') + pctHFloor + '%</strong> · 溢補率 <strong>' + hOh + '%</strong></div>' +
+              '</div>'
+            ) : '') +
+          '</div>';
+      } else {
+        wBox.classList.add("hidden");
+      }
+
+      // Recommended M+ Healing & CC Plan
+      const tank = RUN.players.find(p => p.role === "坦克");
+      document.getElementById("healing-roster-pills").innerHTML =
+        (healer ? '<span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20">補師：' + pSpan(healer.name, true) + ' (' + esc(healer.spec) + ')</span>' : '') +
+        (tank ? '<span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/20">坦克：' + pSpan(tank.name, true) + ' (' + esc(tank.spec) + ')</span>' : '');
+      const plan = RUN.healingPlan || [];
+      document.getElementById("healing-plan-tbody").innerHTML = plan.length
+        ? plan.map(row =>
+            '<tr class="row-hover">' +
+              '<td class="py-2.5 px-3 font-bold text-[#0f3a2a] whitespace-nowrap">' + esc(row.window) + (row.movement ? '<div class="text-[10px] text-[#7c3aed] font-normal mt-0.5">⚡ 強制跑位段</div>' : '') + '</td>' +
+              '<td class="py-2.5 px-3 font-semibold text-[#111827]">' + esc(row.event) + '</td>' +
+              '<td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#eef4e2] text-[#0f3a2a]">' + esc(row.controlType) + '</span></td>' +
+              '<td class="py-2.5 px-3 text-[#374151] leading-relaxed">' + esc(row.order) + '</td>' +
+              '<td class="py-2.5 px-3 text-[#52606d] leading-relaxed">' + esc(row.personal) + '</td>' +
+            '</tr>'
+          ).join("")
+        : '<tr><td colspan="5" class="py-5 text-center ink-muted">暫無專屬排軸資料。</td></tr>';
     }
 
     function renderPlayers() {
@@ -734,9 +899,9 @@
             '<span class="ml-1 text-xs ink-muted hidden sm:inline">' + esc(p.spec) + '</span>' +
           '</td>' +
           '<td class="py-2.5 px-3 text-right font-mono tabular-nums font-bold text-[#111827]">' + fmtNum(p.totalDamage) + '</td>' +
-          '<td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">' + renderParseCell((p.dps / 10000).toFixed(1), p.dpsRank, '輸出 DPS ') + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">' + renderParseCell((p.dps / 10000).toFixed(1), p.dpsRank, '輸出 DPS ') + (p.specMedianDps ? '<div class="text-[10px] ink-muted">中位 ' + (p.specMedianDps/10000).toFixed(1) + '萬 (' + (p.dps >= p.specMedianDps ? '+' : '') + Math.round(((p.dps - p.specMedianDps)/p.specMedianDps)*100) + '%)</div>' : '') + '</td>' +
           '<td class="py-2.5 px-3 text-right font-mono tabular-nums ink-muted">' + fmtNum(p.totalHealing) + '</td>' +
-          '<td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">' + renderParseCell((p.hps / 10000).toFixed(1), p.hpsRank, '治療 HPS ') + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">' + renderParseCell((p.hps / 10000).toFixed(1), p.hpsRank, '治療 HPS ') + (p.specMedianHps && (p.role === '補師' || p.role === '坦克') ? '<div class="text-[10px] ink-muted">中位 ' + (p.specMedianHps/10000).toFixed(1) + '萬 (' + (p.hps >= p.specMedianHps ? '+' : '') + Math.round(((p.hps - p.specMedianHps)/p.specMedianHps)*100) + '%)</div>' : '') + '</td>' +
           '<td class="py-2.5 px-3 text-right font-mono tabular-nums ink-muted">' + fmtNum(p.damageTaken) + '</td>' +
           '<td class="py-2.5 px-3 text-right font-mono tabular-nums ' + (p.deaths >= 3 ? 'text-[#dc2626] font-bold' : p.deaths > 0 ? 'text-[#b45309] font-semibold' : 'ink-faint') + '">' + (p.deaths || '-') + '</td>' +
           '<td class="py-2.5 px-3 text-right font-mono tabular-nums ' + (p.interrupts >= 20 ? 'text-[#15803d] font-bold' : p.interrupts > 0 ? 'text-[#111827]' : 'ink-faint') + '">' + (p.interrupts || '-') + '</td>' +
