@@ -33,13 +33,6 @@
       "duration": "26:49",
       "deaths": 3,
       "roster": "沉默之殤 / 酸抽痛大正光 / 抓狂中的 / Hlin / 傻黛",
-      "summary": "限時 +1（26:49，小怪 100.36%），全隊 3 死（主因：近戰攻擊 1死、焦土 1死）；斷法 131 次（餘燼箭漏 15），驅散 45 次。",
-      "path": "mplus/2026-12-22-ruby-life-pools-f1.html",
-      "wclCode": "zkNPymW846frRwcF",
-      "fightIDs": [
-        1
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=1",
       "rosterMembers": [
         {
           "name": "沉默之殤",
@@ -61,7 +54,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "限時 +1（26:49，小怪 100.36%），全隊 3 死（主因：近戰(過早出手) 1死、焦土 1死）；斷法 131 次（高危 寒冰裂片 漏 1），驅散 45 次。",
+      "path": "mplus/2026-12-22-ruby-life-pools-f1.html",
+      "wclCode": "zkNPymW846frRwcF",
+      "fightIDs": [
+        1
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=1"
     },
     {
       "id": "2026-12-22-altar-of-fangs-f2",
@@ -73,13 +73,6 @@
       "duration": "16:47",
       "deaths": 10,
       "roster": "沉默之殤 / 抓狂中的 / 酸抽痛大正光 / Hlin / 傻黛",
-      "summary": "未通關（16:47，小怪 41.74%），全隊 10 死（主因：屍臭爆發 4死、不穩定的圖騰 3死）；斷法 26 次（惡臭吐息漏 53），驅散 17 次。",
-      "path": "mplus/2026-12-22-altar-of-fangs-f2.html",
-      "wclCode": "zkNPymW846frRwcF",
-      "fightIDs": [
-        2
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=2",
       "rosterMembers": [
         {
           "name": "沉默之殤",
@@ -101,7 +94,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "未通關（16:47，小怪 41.74%），全隊 10 死（主因：屍臭爆發 4死、不穩定的圖騰 3死）；斷法 26 次（高危 穿透嘶鳴 漏 2），驅散 17 次。",
+      "path": "mplus/2026-12-22-altar-of-fangs-f2.html",
+      "wclCode": "zkNPymW846frRwcF",
+      "fightIDs": [
+        2
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=2"
     },
     {
       "id": "2026-12-22-altar-of-fangs-f3",
@@ -113,13 +113,6 @@
       "duration": "13:55",
       "deaths": 7,
       "roster": "沉默之殤 / 酸抽痛大正光 / 抓狂中的 / Hlin / 傻黛",
-      "summary": "未通關（13:55，小怪 41.74%），全隊 7 死（主因：鳴響 3死、毒化 3死）；斷法 36 次（惡臭吐息漏 39），驅散 29 次。",
-      "path": "mplus/2026-12-22-altar-of-fangs-f3.html",
-      "wclCode": "zkNPymW846frRwcF",
-      "fightIDs": [
-        3
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=3",
       "rosterMembers": [
         {
           "name": "沉默之殤",
@@ -141,7 +134,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "未通關（13:55，小怪 41.74%），全隊 7 死（主因：鳴響 3死、毒化 3死）；斷法 36 次（高危 毒化 漏 10），驅散 29 次。",
+      "path": "mplus/2026-12-22-altar-of-fangs-f3.html",
+      "wclCode": "zkNPymW846frRwcF",
+      "fightIDs": [
+        3
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=3"
     },
     {
       "id": "2026-12-22-altar-of-fangs-f4",
@@ -153,13 +153,6 @@
       "duration": "28:50",
       "deaths": 5,
       "roster": "酸抽痛大正光 / 沉默之殤 / 抓狂中的 / Hlin / 傻黛",
-      "summary": "限時 +1（28:50，小怪 101.71%），全隊 5 死（主因：鳴響 2死、放血 1死）；斷法 109 次（惡臭吐息漏 50），驅散 36 次。",
-      "path": "mplus/2026-12-22-altar-of-fangs-f4.html",
-      "wclCode": "zkNPymW846frRwcF",
-      "fightIDs": [
-        4
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=4",
       "rosterMembers": [
         {
           "name": "酸抽痛大正光",
@@ -181,7 +174,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "限時 +1（28:50，小怪 101.71%），全隊 5 死（主因：鳴響 2死、放血 1死）；斷法 109 次（高危 毒化 漏 14），驅散 36 次。",
+      "path": "mplus/2026-12-22-altar-of-fangs-f4.html",
+      "wclCode": "zkNPymW846frRwcF",
+      "fightIDs": [
+        4
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=4"
     },
     {
       "id": "2026-12-21-kings-rest-f1",
@@ -193,13 +193,6 @@
       "duration": "30:02",
       "deaths": 10,
       "roster": "萊茵哈特 / 沉默之殤 / 抓狂中的 / Hlin / 傻黛",
-      "summary": "未通關（30:02，小怪 96.55%），全隊 10 死（主因：環境／墜落重置 3死、鎮壓猛擊 2死）；斷法 46 次（幽魂箭漏 3），驅散 35 次。",
-      "path": "mplus/2026-12-21-kings-rest-f1.html",
-      "wclCode": "FkBqcC4JMmYnyfvG",
-      "fightIDs": [
-        1
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=1",
       "rosterMembers": [
         {
           "name": "萊茵哈特",
@@ -221,7 +214,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "未通關（30:02，小怪 96.55%），全隊 10 死（主因：環境／墜落重置 3死、鎮壓猛擊 2死）；斷法 46 次（高危無漏），驅散 35 次。",
+      "path": "mplus/2026-12-21-kings-rest-f1.html",
+      "wclCode": "FkBqcC4JMmYnyfvG",
+      "fightIDs": [
+        1
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=1"
     },
     {
       "id": "2026-12-21-kings-rest-f2",
@@ -233,13 +233,6 @@
       "duration": "30:31",
       "deaths": 6,
       "roster": "萊茵哈特 / 沉默之殤 / 抓狂中的 / Hlin / 傻黛",
-      "summary": "限時 +1（30:31，小怪 96.55%），全隊 6 死（主因：劍刃風暴 2死、一穿而過 2死）；斷法 50 次（隊長之壁壘漏 2），驅散 36 次。",
-      "path": "mplus/2026-12-21-kings-rest-f2.html",
-      "wclCode": "FkBqcC4JMmYnyfvG",
-      "fightIDs": [
-        2
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=2",
       "rosterMembers": [
         {
           "name": "萊茵哈特",
@@ -261,7 +254,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "限時 +1（30:31，小怪 96.55%），全隊 6 死（主因：劍刃風暴 2死、一穿而過 2死）；斷法 50 次（高危無漏），驅散 36 次。",
+      "path": "mplus/2026-12-21-kings-rest-f2.html",
+      "wclCode": "FkBqcC4JMmYnyfvG",
+      "fightIDs": [
+        2
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=2"
     },
     {
       "id": "2026-12-20-den-of-nalorakk-f2",
@@ -273,13 +273,6 @@
       "duration": "33:23",
       "deaths": 10,
       "roster": "沉默之殤 / 萊茵哈特 / 抓狂中的 / Hlin / 傻黛",
-      "summary": "通關超時（33:23，小怪 100.82%），全隊 10 死（主因：鋒銳俯衝 3死、腐爛地面 2死）；斷法 142 次（射擊漏 102），驅散 55 次。",
-      "path": "mplus/2026-12-20-den-of-nalorakk-f2.html",
-      "wclCode": "KYFrAxCWfBg1HzLv",
-      "fightIDs": [
-        2
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/KYFrAxCWfBg1HzLv?fight=2",
       "rosterMembers": [
         {
           "name": "沉默之殤",
@@ -301,7 +294,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "通關超時（33:23，小怪 100.82%），全隊 10 死（主因：鋒銳俯衝 3死、腐爛地面 2死）；斷法 142 次（高危 嚴寒怒吼 漏 2），驅散 55 次。",
+      "path": "mplus/2026-12-20-den-of-nalorakk-f2.html",
+      "wclCode": "KYFrAxCWfBg1HzLv",
+      "fightIDs": [
+        2
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/KYFrAxCWfBg1HzLv?fight=2"
     },
     {
       "id": "2026-12-19-voidscar-arena-f1",
@@ -313,13 +313,6 @@
       "duration": "27:24",
       "deaths": 3,
       "roster": "萊茵哈特 / 沉默之殤 / 婷艷 / Hlin / 傻黛",
-      "summary": "限時 +1（27:24，小怪 106.78%），全隊 3 死（主因：空無爆發 1死、蠻野之躍 1死）；斷法 78 次（熔岩箭漏 33），驅散 22 次。",
-      "path": "mplus/2026-12-19-voidscar-arena-f1.html",
-      "wclCode": "trPFcVY2KZWvQgB7",
-      "fightIDs": [
-        1
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=1",
       "rosterMembers": [
         {
           "name": "萊茵哈特",
@@ -341,7 +334,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "限時 +1（27:24，小怪 106.78%），全隊 3 死（主因：空無爆發 1死、蠻野之躍 1死）；斷法 78 次（高危 癒合虛無 漏 17），驅散 22 次。",
+      "path": "mplus/2026-12-19-voidscar-arena-f1.html",
+      "wclCode": "trPFcVY2KZWvQgB7",
+      "fightIDs": [
+        1
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=1"
     },
     {
       "id": "2026-12-19-altar-of-fangs-f3",
@@ -353,13 +353,6 @@
       "duration": "4:03",
       "deaths": 5,
       "roster": "萊茵哈特 / 沉默之殤 / 婷艷 / Hlin / 傻黛",
-      "summary": "未通關（4:03，小怪 17.14%），全隊 5 死（主因：飢嗜之爪 3死、劇毒氣息 1死）；斷法 12 次（惡臭吐息漏 23），驅散 5 次。",
-      "path": "mplus/2026-12-19-altar-of-fangs-f3.html",
-      "wclCode": "trPFcVY2KZWvQgB7",
-      "fightIDs": [
-        3
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=3",
       "rosterMembers": [
         {
           "name": "萊茵哈特",
@@ -381,7 +374,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "未通關（4:03，小怪 17.14%），全隊 5 死（主因：飢嗜之爪 3死、劇毒氣息 1死）；斷法 12 次（高危無漏），驅散 5 次。",
+      "path": "mplus/2026-12-19-altar-of-fangs-f3.html",
+      "wclCode": "trPFcVY2KZWvQgB7",
+      "fightIDs": [
+        3
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=3"
     },
     {
       "id": "2026-12-19-altar-of-fangs-f4",
@@ -393,13 +393,6 @@
       "duration": "28:37",
       "deaths": 5,
       "roster": "萊茵哈特 / 沉默之殤 / 婷艷 / Hlin / 傻黛",
-      "summary": "限時 +1（28:37，小怪 101.71%），全隊 5 死（主因：近戰攻擊 4死、毒化 1死）；斷法 97 次（惡臭吐息漏 57），驅散 31 次。",
-      "path": "mplus/2026-12-19-altar-of-fangs-f4.html",
-      "wclCode": "trPFcVY2KZWvQgB7",
-      "fightIDs": [
-        4
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=4",
       "rosterMembers": [
         {
           "name": "萊茵哈特",
@@ -421,7 +414,14 @@
           "name": "傻黛",
           "class": "Shaman"
         }
-      ]
+      ],
+      "summary": "限時 +1（28:37，小怪 101.71%），全隊 5 死（主因：近戰(倒坦滅團) 4死、毒化 1死）；斷法 97 次（高危 毒化 漏 8），驅散 31 次。",
+      "path": "mplus/2026-12-19-altar-of-fangs-f4.html",
+      "wclCode": "trPFcVY2KZWvQgB7",
+      "fightIDs": [
+        4
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=4"
     }
   ]
 }
