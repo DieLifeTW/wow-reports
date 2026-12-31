@@ -2,6 +2,179 @@
   "updatedAt": "2026-12-31",
   "raid": [
     {
+      "id": "2026-12-17-ulatek-heroic",
+      "date": "2026-12-17",
+      "raid": "劇毒深淵",
+      "boss": "烏拉特克",
+      "title": "2026-12-17-劇毒深淵-烏拉特克",
+      "difficulty": "英雄",
+      "roster": "30 人（2坦 5補 23輸出）",
+      "pulls": "2 場（1 滅後擊殺 · 7:22）",
+      "summary": "英雄 30 人團經 1 場滅團後擊殺（7:22），擊殺場零死亡；頭號承傷「壞死蒸氣」4.39億。",
+      "path": "raid/2026-12-17-ulatek-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        46,
+        47
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=47"
+    },
+    {
+      "id": "2026-12-17-coiled-altar-heroic",
+      "date": "2026-12-17",
+      "raid": "劇毒深淵",
+      "boss": "盤蛇祭壇",
+      "title": "2026-12-17-劇毒深淵-盤蛇祭壇",
+      "difficulty": "英雄",
+      "roster": "30 人（2坦 5補 23輸出）",
+      "pulls": "2 場（1 滅後擊殺 · 6:49）",
+      "summary": "英雄 30 人團經 1 場滅團後擊殺（6:49），擊殺場 17 死（主因：環境／重置死亡 7死）；頭號承傷「聚合毒液」3.05億。",
+      "path": "raid/2026-12-17-coiled-altar-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        43,
+        44
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=44"
+    },
+    {
+      "id": "2026-12-17-twin-fangs-heroic",
+      "date": "2026-12-17",
+      "raid": "劇毒深淵",
+      "boss": "雙生毒牙",
+      "title": "2026-12-17-劇毒深淵-雙生毒牙",
+      "difficulty": "英雄",
+      "roster": "30 人（2坦 5補 23輸出）",
+      "pulls": "1 把擊殺（4:46 · 6 死）",
+      "summary": "英雄 30 人團一把擊殺（4:46），擊殺場 6 死（主因：永恆毒液 3死）；頭號承傷「有毒氣體」2.25億。",
+      "path": "raid/2026-12-17-twin-fangs-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        40
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=40"
+    },
+    {
+      "id": "2026-12-17-vashnik-heroic",
+      "date": "2026-12-17",
+      "raid": "劇毒深淵",
+      "boss": "『惡性之毒』伐許尼克",
+      "title": "2026-12-17-劇毒深淵-『惡性之毒』伐許尼克",
+      "difficulty": "英雄",
+      "roster": "30 人（2坦 5補 23輸出）",
+      "pulls": "1 把擊殺（3:12 · 2 死）",
+      "summary": "英雄 30 人團一把擊殺（3:12），擊殺場 2 死（主因：瘟疫波 1死）；頭號承傷「瘟疫波」6546.8萬。",
+      "path": "raid/2026-12-17-vashnik-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        38
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=38"
+    },
+    {
+      "id": "2026-12-17-entombed-sentinels-heroic",
+      "date": "2026-12-17",
+      "raid": "劇毒深淵",
+      "boss": "埋葬衛哨",
+      "title": "2026-12-17-劇毒深淵-埋葬衛哨",
+      "difficulty": "英雄",
+      "roster": "30 人（2坦 5補 23輸出）",
+      "pulls": "1 把擊殺（3:29 · 3 死）",
+      "summary": "英雄 30 人團一把擊殺（3:29），擊殺場 3 死（主因：毒素之滴 1死）；頭號承傷「酸蝕印記」9064.9萬。",
+      "path": "raid/2026-12-17-entombed-sentinels-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        34
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=34"
+    },
+    {
+      "id": "2026-12-17-sszorak-heroic",
+      "date": "2026-12-17",
+      "raid": "劇毒深淵",
+      "boss": "司佐拉",
+      "title": "2026-12-17-劇毒深淵-司佐拉",
+      "difficulty": "英雄",
+      "roster": "30 人（2坦 5補 23輸出）",
+      "pulls": "1 把擊殺（3:43 · 5 死）",
+      "summary": "英雄 30 人團一把擊殺（3:43），擊殺場 5 死（主因：環境／重置死亡 3死）；頭號承傷「烏拉特克領域」1.39億。",
+      "path": "raid/2026-12-17-sszorak-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        30
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=30"
+    },
+    {
+      "id": "2026-12-17-lost-explorers-heroic",
+      "date": "2026-12-17",
+      "raid": "劇毒深淵",
+      "boss": "迷路的探險者",
+      "title": "2026-12-17-劇毒深淵-迷路的探險者",
+      "difficulty": "英雄",
+      "roster": "30 人（2坦 5補 23輸出）",
+      "pulls": "1 把擊殺（3:30 · 3 死）",
+      "summary": "英雄 30 人團一把擊殺（3:30），擊殺場 3 死（主因：丟垃圾 1死）；頭號承傷「惡意領域」1.46億。",
+      "path": "raid/2026-12-17-lost-explorers-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        25
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=25"
+    },
+    {
+      "id": "2026-12-17-nekzali-heroic",
+      "date": "2026-12-17",
+      "raid": "劇毒深淵",
+      "boss": "『纏魂者』尼札利",
+      "title": "2026-12-17-劇毒深淵-『纏魂者』尼札利",
+      "difficulty": "英雄",
+      "roster": "30 人（2坦 5補 23輸出）",
+      "pulls": "1 把擊殺（3:25 · 1 死）",
+      "summary": "英雄 30 人團一把擊殺（3:25），擊殺場 1 死（主因：靈魂轉移 1死）；頭號承傷「纏魂儀式」8693.2萬。",
+      "path": "raid/2026-12-17-nekzali-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        18
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=18"
+    },
+    {
+      "id": "2026-12-17-kithix-heroic",
+      "date": "2026-12-17",
+      "raid": "克希斯的解放",
+      "boss": "克希斯",
+      "title": "2026-12-17-克希斯的解放-克希斯",
+      "difficulty": "英雄",
+      "roster": "28 人（2坦 5補 21輸出）",
+      "pulls": "2 場（1 滅後擊殺 · 4:37）",
+      "summary": "英雄 28 人團經 1 場滅團後擊殺（4:37），擊殺場 10 死（主因：消化液 5死）；頭號承傷「窒息黑暗」6745.3萬。",
+      "path": "raid/2026-12-17-kithix-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        12,
+        14
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=14"
+    },
+    {
+      "id": "2026-12-17-nerissa-wavecaller-heroic",
+      "date": "2026-12-17",
+      "raid": "浪縛岩窟",
+      "boss": "妮莉莎‧喚浪者",
+      "title": "2026-12-17-浪縛岩窟-妮莉莎‧喚浪者",
+      "difficulty": "英雄",
+      "roster": "26 人（2坦 5補 19輸出）",
+      "pulls": "1 把擊殺（3:33 · 0 死）",
+      "summary": "英雄 26 人團一把擊殺（3:33），擊殺場零死亡；頭號承傷「深淵之雨」1.50億。",
+      "path": "raid/2026-12-17-nerissa-wavecaller-heroic.html",
+      "wclCode": "X6yYRCTHx4mMQ27d",
+      "fightIDs": [
+        3
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=3"
+    },
+    {
       "id": "2026-12-11-kithix-mythic",
       "date": "2026-12-11",
       "raid": "克希斯的解放",
@@ -24,56 +197,20 @@
   ],
   "mplus": [
     {
-      "id": "2026-12-22-ruby-life-pools-f1",
-      "date": "2026-12-22",
-      "dungeon": "晶紅生命之池",
-      "title": "2026-12-22-晶紅生命之池",
-      "keyLevel": "+18",
-      "result": "限時 +1 · 26:49 · 3 死",
-      "duration": "26:49",
-      "deaths": 3,
-      "roster": "沉默之殤 / 酸抽痛大正光 / 抓狂中的 / Hlin / 傻黛",
-      "rosterMembers": [
-        {
-          "name": "沉默之殤",
-          "class": "Shaman"
-        },
-        {
-          "name": "酸抽痛大正光",
-          "class": "Druid"
-        },
-        {
-          "name": "抓狂中的",
-          "class": "Shaman"
-        },
-        {
-          "name": "Hlin",
-          "class": "Paladin"
-        },
-        {
-          "name": "傻黛",
-          "class": "Shaman"
-        }
-      ],
-      "summary": "限時 +1（26:49，小怪 100.36%），全隊 3 死（主因：近戰(過早出手) 1死、焦土 1死）；斷法 131 次（高危 寒冰裂片 漏 1），驅散 45 次。",
-      "path": "mplus/2026-12-22-ruby-life-pools-f1.html",
-      "wclCode": "zkNPymW846frRwcF",
-      "fightIDs": [
-        1
-      ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=1"
-    },
-    {
-      "id": "2026-12-22-altar-of-fangs-f2",
+      "id": "2026-12-22-altar-of-fangs-f4",
       "date": "2026-12-22",
       "dungeon": "毒牙祭壇",
       "title": "2026-12-22-毒牙祭壇",
-      "keyLevel": "+19",
-      "result": "未通關 · 16:47 · 10 死",
-      "duration": "16:47",
-      "deaths": 10,
-      "roster": "沉默之殤 / 抓狂中的 / 酸抽痛大正光 / Hlin / 傻黛",
+      "keyLevel": "+18",
+      "result": "限時 +1 · 28:50 · 5 死",
+      "duration": "28:50",
+      "deaths": 5,
+      "roster": "酸抽痛大正光 / 沉默之殤 / 抓狂中的 / Hlin / 傻黛",
       "rosterMembers": [
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
         {
           "name": "沉默之殤",
           "class": "Shaman"
@@ -81,10 +218,6 @@
         {
           "name": "抓狂中的",
           "class": "Shaman"
-        },
-        {
-          "name": "酸抽痛大正光",
-          "class": "Druid"
         },
         {
           "name": "Hlin",
@@ -95,13 +228,13 @@
           "class": "Shaman"
         }
       ],
-      "summary": "未通關（16:47，小怪 41.74%），全隊 10 死（主因：屍臭爆發 4死、不穩定的圖騰 3死）；斷法 26 次（高危 穿透嘶鳴 漏 2），驅散 17 次。",
-      "path": "mplus/2026-12-22-altar-of-fangs-f2.html",
+      "summary": "限時 +1（28:50，小怪 101.71%），全隊 5 死（主因：鳴響 2死、放血 1死）；斷法 109 次（高危 毒化 漏 14），驅散 36 次。",
+      "path": "mplus/2026-12-22-altar-of-fangs-f4.html",
       "wclCode": "zkNPymW846frRwcF",
       "fightIDs": [
-        2
+        4
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=2"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=4"
     },
     {
       "id": "2026-12-22-altar-of-fangs-f3",
@@ -144,29 +277,29 @@
       "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=3"
     },
     {
-      "id": "2026-12-22-altar-of-fangs-f4",
+      "id": "2026-12-22-altar-of-fangs-f2",
       "date": "2026-12-22",
       "dungeon": "毒牙祭壇",
       "title": "2026-12-22-毒牙祭壇",
-      "keyLevel": "+18",
-      "result": "限時 +1 · 28:50 · 5 死",
-      "duration": "28:50",
-      "deaths": 5,
-      "roster": "酸抽痛大正光 / 沉默之殤 / 抓狂中的 / Hlin / 傻黛",
+      "keyLevel": "+19",
+      "result": "未通關 · 16:47 · 10 死",
+      "duration": "16:47",
+      "deaths": 10,
+      "roster": "沉默之殤 / 抓狂中的 / 酸抽痛大正光 / Hlin / 傻黛",
       "rosterMembers": [
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
         {
           "name": "酸抽痛大正光",
           "class": "Druid"
         },
         {
-          "name": "沉默之殤",
-          "class": "Shaman"
-        },
-        {
-          "name": "抓狂中的",
-          "class": "Shaman"
-        },
-        {
           "name": "Hlin",
           "class": "Paladin"
         },
@@ -175,32 +308,32 @@
           "class": "Shaman"
         }
       ],
-      "summary": "限時 +1（28:50，小怪 101.71%），全隊 5 死（主因：鳴響 2死、放血 1死）；斷法 109 次（高危 毒化 漏 14），驅散 36 次。",
-      "path": "mplus/2026-12-22-altar-of-fangs-f4.html",
+      "summary": "未通關（16:47，小怪 41.74%），全隊 10 死（主因：屍臭爆發 4死、不穩定的圖騰 3死）；斷法 26 次（高危 穿透嘶鳴 漏 2），驅散 17 次。",
+      "path": "mplus/2026-12-22-altar-of-fangs-f2.html",
       "wclCode": "zkNPymW846frRwcF",
       "fightIDs": [
-        4
+        2
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=4"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=2"
     },
     {
-      "id": "2026-12-21-kings-rest-f1",
-      "date": "2026-12-21",
-      "dungeon": "諸王之眠",
-      "title": "2026-12-21-諸王之眠",
+      "id": "2026-12-22-ruby-life-pools-f1",
+      "date": "2026-12-22",
+      "dungeon": "晶紅生命之池",
+      "title": "2026-12-22-晶紅生命之池",
       "keyLevel": "+18",
-      "result": "未通關 · 30:02 · 10 死",
-      "duration": "30:02",
-      "deaths": 10,
-      "roster": "萊茵哈特 / 沉默之殤 / 抓狂中的 / Hlin / 傻黛",
+      "result": "限時 +1 · 26:49 · 3 死",
+      "duration": "26:49",
+      "deaths": 3,
+      "roster": "沉默之殤 / 酸抽痛大正光 / 抓狂中的 / Hlin / 傻黛",
       "rosterMembers": [
-        {
-          "name": "萊茵哈特",
-          "class": "Paladin"
-        },
         {
           "name": "沉默之殤",
           "class": "Shaman"
+        },
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
         },
         {
           "name": "抓狂中的",
@@ -215,13 +348,13 @@
           "class": "Shaman"
         }
       ],
-      "summary": "未通關（30:02，小怪 96.55%），全隊 10 死（主因：環境／墜落重置 3死、鎮壓猛擊 2死）；斷法 46 次（高危無漏），驅散 35 次。",
-      "path": "mplus/2026-12-21-kings-rest-f1.html",
-      "wclCode": "FkBqcC4JMmYnyfvG",
+      "summary": "限時 +1（26:49，小怪 100.36%），全隊 3 死（主因：近戰(過早出手) 1死、焦土 1死）；斷法 131 次（高危 寒冰裂片 漏 1），驅散 45 次。",
+      "path": "mplus/2026-12-22-ruby-life-pools-f1.html",
+      "wclCode": "zkNPymW846frRwcF",
       "fightIDs": [
         1
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=1"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/zkNPymW846frRwcF?fight=1"
     },
     {
       "id": "2026-12-21-kings-rest-f2",
@@ -264,6 +397,46 @@
       "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=2"
     },
     {
+      "id": "2026-12-21-kings-rest-f1",
+      "date": "2026-12-21",
+      "dungeon": "諸王之眠",
+      "title": "2026-12-21-諸王之眠",
+      "keyLevel": "+18",
+      "result": "未通關 · 30:02 · 10 死",
+      "duration": "30:02",
+      "deaths": 10,
+      "roster": "萊茵哈特 / 沉默之殤 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "未通關（30:02，小怪 96.55%），全隊 10 死（主因：環境／墜落重置 3死、鎮壓猛擊 2死）；斷法 46 次（高危無漏），驅散 35 次。",
+      "path": "mplus/2026-12-21-kings-rest-f1.html",
+      "wclCode": "FkBqcC4JMmYnyfvG",
+      "fightIDs": [
+        1
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/FkBqcC4JMmYnyfvG?fight=1"
+    },
+    {
       "id": "2026-12-20-den-of-nalorakk-f2",
       "date": "2026-12-20",
       "dungeon": "納羅拉克之穴",
@@ -304,14 +477,14 @@
       "wclUrl": "https://tw.warcraftlogs.com/reports/KYFrAxCWfBg1HzLv?fight=2"
     },
     {
-      "id": "2026-12-19-voidscar-arena-f1",
+      "id": "2026-12-19-altar-of-fangs-f4",
       "date": "2026-12-19",
-      "dungeon": "虛痕競技場",
-      "title": "2026-12-19-虛痕競技場",
+      "dungeon": "毒牙祭壇",
+      "title": "2026-12-19-毒牙祭壇",
       "keyLevel": "+18",
-      "result": "限時 +1 · 27:24 · 3 死",
-      "duration": "27:24",
-      "deaths": 3,
+      "result": "限時 +1 · 28:37 · 5 死",
+      "duration": "28:37",
+      "deaths": 5,
       "roster": "萊茵哈特 / 沉默之殤 / 婷艷 / Hlin / 傻黛",
       "rosterMembers": [
         {
@@ -335,13 +508,13 @@
           "class": "Shaman"
         }
       ],
-      "summary": "限時 +1（27:24，小怪 106.78%），全隊 3 死（主因：空無爆發 1死、蠻野之躍 1死）；斷法 78 次（高危 癒合虛無 漏 17），驅散 22 次。",
-      "path": "mplus/2026-12-19-voidscar-arena-f1.html",
+      "summary": "限時 +1（28:37，小怪 101.71%），全隊 5 死（主因：近戰(倒坦滅團) 4死、毒化 1死）；斷法 97 次（高危 毒化 漏 8），驅散 31 次。",
+      "path": "mplus/2026-12-19-altar-of-fangs-f4.html",
       "wclCode": "trPFcVY2KZWvQgB7",
       "fightIDs": [
-        1
+        4
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=1"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=4"
     },
     {
       "id": "2026-12-19-altar-of-fangs-f3",
@@ -384,14 +557,14 @@
       "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=3"
     },
     {
-      "id": "2026-12-19-altar-of-fangs-f4",
+      "id": "2026-12-19-voidscar-arena-f1",
       "date": "2026-12-19",
-      "dungeon": "毒牙祭壇",
-      "title": "2026-12-19-毒牙祭壇",
+      "dungeon": "虛痕競技場",
+      "title": "2026-12-19-虛痕競技場",
       "keyLevel": "+18",
-      "result": "限時 +1 · 28:37 · 5 死",
-      "duration": "28:37",
-      "deaths": 5,
+      "result": "限時 +1 · 27:24 · 3 死",
+      "duration": "27:24",
+      "deaths": 3,
       "roster": "萊茵哈特 / 沉默之殤 / 婷艷 / Hlin / 傻黛",
       "rosterMembers": [
         {
@@ -415,13 +588,253 @@
           "class": "Shaman"
         }
       ],
-      "summary": "限時 +1（28:37，小怪 101.71%），全隊 5 死（主因：近戰(倒坦滅團) 4死、毒化 1死）；斷法 97 次（高危 毒化 漏 8），驅散 31 次。",
-      "path": "mplus/2026-12-19-altar-of-fangs-f4.html",
+      "summary": "限時 +1（27:24，小怪 106.78%），全隊 3 死（主因：空無爆發 1死、蠻野之躍 1死）；斷法 78 次（高危 癒合虛無 漏 17），驅散 22 次。",
+      "path": "mplus/2026-12-19-voidscar-arena-f1.html",
       "wclCode": "trPFcVY2KZWvQgB7",
+      "fightIDs": [
+        1
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=1"
+    },
+    {
+      "id": "2026-12-16-murder-row-f2",
+      "date": "2026-12-16",
+      "dungeon": "兇殺路",
+      "title": "2026-12-16-兇殺路",
+      "keyLevel": "+18",
+      "result": "限時 +1 · 32:17 · 7 死",
+      "duration": "32:17",
+      "deaths": 7,
+      "roster": "沉默之殤 / 酸抽痛大正光 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（32:17，小怪 101.37%），全隊 7 死（主因：煉獄潰擊 2死、惡魔之怒 2死）；斷法 221 次（高危 生命通道 漏 15），驅散 35 次。",
+      "path": "mplus/2026-12-16-murder-row-f2.html",
+      "wclCode": "VGBKpYx3m9Ryhav2",
+      "fightIDs": [
+        2
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/VGBKpYx3m9Ryhav2?fight=2"
+    },
+    {
+      "id": "2026-12-16-blinding-vale-f1",
+      "date": "2026-12-16",
+      "dungeon": "盲目谷地",
+      "title": "2026-12-16-盲目谷地",
+      "keyLevel": "+18",
+      "result": "限時 +1 · 29:45 · 7 死",
+      "duration": "29:45",
+      "deaths": 7,
+      "roster": "萊茵哈特 / 酸抽痛大正光 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（29:45，小怪 100.44%），全隊 7 死（主因：荊棘之刃 2死、陽炎吐息 2死）；斷法 128 次（高危 看守者之怒 漏 2），驅散 25 次。",
+      "path": "mplus/2026-12-16-blinding-vale-f1.html",
+      "wclCode": "VGBKpYx3m9Ryhav2",
+      "fightIDs": [
+        1
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/VGBKpYx3m9Ryhav2?fight=1"
+    },
+    {
+      "id": "2026-12-15-temple-of-sethraliss-f5",
+      "date": "2026-12-15",
+      "dungeon": "瑟沙利斯神廟",
+      "title": "2026-12-15-瑟沙利斯神廟",
+      "keyLevel": "+18",
+      "result": "限時 +1 · 30:41 · 5 死",
+      "duration": "30:41",
+      "deaths": 5,
+      "roster": "沉默之殤 / 酸抽痛大正光 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（30:41，小怪 96.65%），全隊 5 死（主因：飄散電光 3死、腐化 2死）；斷法 100 次（高危 毒液噴射 漏 1），驅散 41 次。",
+      "path": "mplus/2026-12-15-temple-of-sethraliss-f5.html",
+      "wclCode": "mM4YAWwgQXGBhdab",
+      "fightIDs": [
+        5
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/mM4YAWwgQXGBhdab?fight=5"
+    },
+    {
+      "id": "2026-12-15-temple-of-sethraliss-f4",
+      "date": "2026-12-15",
+      "dungeon": "瑟沙利斯神廟",
+      "title": "2026-12-15-瑟沙利斯神廟",
+      "keyLevel": "+18",
+      "result": "未通關 · 2:27 · 7 死",
+      "duration": "2:27",
+      "deaths": 7,
+      "roster": "酸抽痛大正光 / 沉默之殤 / Hlin / 抓狂中的 / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "未通關（2:27，小怪 1.02%），全隊 7 死（主因：鋸齒衝鋒 2死、滑蛇打擊 2死）；斷法 11 次（高危無漏），驅散 0 次。",
+      "path": "mplus/2026-12-15-temple-of-sethraliss-f4.html",
+      "wclCode": "mM4YAWwgQXGBhdab",
       "fightIDs": [
         4
       ],
-      "wclUrl": "https://tw.warcraftlogs.com/reports/trPFcVY2KZWvQgB7?fight=4"
+      "wclUrl": "https://tw.warcraftlogs.com/reports/mM4YAWwgQXGBhdab?fight=4"
+    },
+    {
+      "id": "2026-12-15-temple-of-sethraliss-f3",
+      "date": "2026-12-15",
+      "dungeon": "瑟沙利斯神廟",
+      "title": "2026-12-15-瑟沙利斯神廟",
+      "keyLevel": "+19",
+      "result": "未通關 · 2:46 · 8 死",
+      "duration": "2:46",
+      "deaths": 8,
+      "roster": "沉默之殤 / 酸抽痛大正光 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "沉默之殤",
+          "class": "Shaman"
+        },
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "未通關（2:46，小怪 3.49%），全隊 8 死（主因：近戰(倒坦滅團) 3死、鋸齒衝鋒 2死）；斷法 18 次（高危無漏），驅散 0 次。",
+      "path": "mplus/2026-12-15-temple-of-sethraliss-f3.html",
+      "wclCode": "mM4YAWwgQXGBhdab",
+      "fightIDs": [
+        3
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/mM4YAWwgQXGBhdab?fight=3"
+    },
+    {
+      "id": "2026-12-15-voidscar-arena-f2",
+      "date": "2026-12-15",
+      "dungeon": "虛痕競技場",
+      "title": "2026-12-15-虛痕競技場",
+      "keyLevel": "+18",
+      "result": "限時 +1 · 27:17 · 4 死",
+      "duration": "27:17",
+      "deaths": 4,
+      "roster": "萊茵哈特 / 酸抽痛大正光 / 抓狂中的 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "酸抽痛大正光",
+          "class": "Druid"
+        },
+        {
+          "name": "抓狂中的",
+          "class": "Shaman"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（27:17，小怪 105.83%），全隊 4 死（主因：虛空突進 1死、宇宙撞擊 1死）；斷法 68 次（高危 癒合虛無 漏 16），驅散 24 次。",
+      "path": "mplus/2026-12-15-voidscar-arena-f2.html",
+      "wclCode": "mM4YAWwgQXGBhdab",
+      "fightIDs": [
+        2
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/mM4YAWwgQXGBhdab?fight=2"
     }
   ]
 }

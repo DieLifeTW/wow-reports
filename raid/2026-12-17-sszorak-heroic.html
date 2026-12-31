@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-17-劇毒深淵-司佐拉（英雄）｜團隊戰報</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #ffffff; color: #1f2937; }
+    .hero-band { background-color: #0f3a2a; color: #ffffff; }
+    .hero-card { background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .hero-panel { background-color: rgba(7, 29, 21, 0.55); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .hero-muted { color: #a7c4b5; }
+    .hero-select { background-color: #0b2b1f; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .band-white { background-color: #ffffff; color: #1f2937; }
+    .band-sage { background-color: #eef4e2; color: #1f2937; }
+    .surface-card { background-color: #ffffff; border: 1px solid #d9e2ce; }
+    .surface-card-white { background-color: #ffffff; border: 1px solid #e5e7eb; }
+    .ink-muted { color: #52606d; }
+    .ink-faint { color: #9ca3af; }
+    .pill-btn { background-color: rgba(255, 255, 255, 0.08); color: #e2f5eb; border: 1px solid rgba(255, 255, 255, 0.16); transition: all 140ms ease; }
+    .pill-btn:hover { background-color: rgba(255, 255, 255, 0.16); }
+    .pill-btn.active { background-color: #a3e635; color: #0f3a2a; border-color: #a3e635; font-weight: 700; }
+    .role-tab { background-color: #ffffff; color: #374151; border: 1px solid #d9e2ce; transition: all 120ms ease; }
+    .role-tab.active { background-color: #0f3a2a; color: #a3e635; border-color: #0f3a2a; font-weight: 700; }
+    .badge-danger { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-warn { background-color: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .badge-ok { background-color: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .badge-skip { background-color: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb; }
+    .badge-mid { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
+    .badge-role { background-color: #edf2f7; color: #4b5563; }
+    .sortable-th { cursor: pointer; user-select: none; }
+    .sortable-th:hover { color: #111827; }
+    .sortable-th.sort-active { color: #111827; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: #7c3aed; }
+    .death-dot { transition: transform 120ms ease, opacity 120ms ease; }
+    .death-dot:hover { transform: translate(-50%, -50%) scale(1.45); z-index: 30; }
+    .row-highlight { background-color: #ede9fe !important; }
+    .row-hover:hover { background-color: #f8faf5; }
+    .row-muted { opacity: 0.72; background-color: #fafafa; }
+    .hairline { border-color: #e2e8dc; }
+    .ab-tip { border-bottom: 1px dashed #9ca3af; cursor: help; }
+    .ab-tip:hover { border-bottom-color: #0f3a2a; color: #0f3a2a; }
+    .parse-pill { display: inline-block; min-width: 24px; text-align: center; padding: 1px 5px; border-radius: 9999px; font-size: 11px; font-weight: 700; line-height: 1.3; margin-left: 5px; }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+
+  <!-- ==================== 1. HERO + KPI + 多場死亡時間軸 ==================== -->
+  <section class="hero-band">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-4 pb-3 border-b border-white/15">
+        <div class="flex flex-wrap items-center gap-2 hero-muted">
+          <a href="../" class="hover:text-white underline">總目錄</a>
+          <span>/</span>
+          <a href="./" class="hover:text-white underline">← 團隊戰報目錄</a>
+          <span>/</span>
+          <span class="text-[#a3e635] font-semibold">2026-12-17-劇毒深淵-司佐拉</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="copy-page-url" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium">複製本頁連結</button>
+          <a href="https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=30" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[#d9f99d] border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 font-medium">WCL 原始報告 ↗</a>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <div class="flex flex-wrap items-center gap-2 text-xs hero-muted mb-2">
+          <span class="px-2.5 py-0.5 rounded-full font-semibold border bg-[#a3e635]/20 text-[#d9f99d] border-[#a3e635]/40">團隊戰報｜英雄擊殺</span>
+          <span>劇毒深淵</span>
+          <span>·</span>
+          <span>30 人（2坦 5補 23輸出）</span>
+          <span>·</span>
+          <span>平均裝等 331.2</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">2026-12-17-劇毒深淵-司佐拉</h1>
+        <p class="text-xs sm:text-sm hero-muted mt-1.5">1 把擊殺（3:43 · 5 死） · 普通／英雄為 10–30 人彈性團隊；傳奇難度為固定 20 人。</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="hero-card rounded-xl p-4">
+          <div class="text-xs hero-muted">場次／擊殺結果</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-[#a3e635]">擊殺 <span class="text-base font-semibold">3:43</span></div>
+          <div class="text-xs hero-muted mt-1.5">1 把擊殺（3:43 · 5 死）</div>
+        </div>
+        <div class="hero-card rounded-xl p-4">
+          <div class="text-xs hero-muted">擊殺場死亡次數</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-[#fda4af]">5 <span class="text-sm font-normal hero-muted">死</span></div>
+          <div class="text-xs hero-muted mt-1.5">單場一把擊殺</div>
+        </div>
+        <div class="hero-card rounded-xl p-4">
+          <div class="text-xs hero-muted">擊殺場全團每秒輸出</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-white">487.8<span class="text-sm font-normal hero-muted">萬/秒</span></div>
+          <div class="text-xs hero-muted mt-1.5">30 人（2坦 5補 23輸出）</div>
+        </div>
+        <div class="hero-card rounded-xl p-4">
+          <div class="text-xs hero-muted">擊殺場全團每秒治療</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-[#67e8f9]">199.0<span class="text-sm font-normal hero-muted">萬/秒</span></div>
+          <div class="text-xs hero-muted mt-1.5">斷法 0 次 · 驅散 0 次</div>
+        </div>
+      </div>
+
+      <!-- Interactive Multi-Pull Death Timeline -->
+      <div class="hero-panel rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="cause-pills" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="pull-filter" class="hero-select text-xs px-2.5 py-1.5 rounded-lg">
+              <option value="KILL">僅看擊殺場 (#30)</option>
+              
+            </select>
+            <select id="player-filter" class="hero-select text-xs px-2.5 py-1.5 rounded-lg">
+              <option value="ALL">全部團員 (30)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold text-white">各場戰鬥死亡時間軸</h2>
+            <span class="text-xs hero-muted">懸停看死前明細 · 點圓點跳轉逐筆紀錄</span>
+          </div>
+          <div class="w-full overflow-x-auto pb-1">
+            <div class="min-w-[600px]">
+              <div id="timeline-axis" class="relative h-5 text-xs font-mono hero-muted border-b border-white/15 mb-2"></div>
+              <div id="timeline-tracks" class="space-y-2.5"></div>
+            </div>
+          </div>
+          <div id="timeline-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2 pt-2.5 border-t border-white/10 text-xs hero-muted"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="tooltip" class="fixed hidden pointer-events-none z-50 max-w-sm px-3.5 py-2.5 rounded-xl text-xs bg-[#111827] text-white border border-white/20 shadow-2xl leading-relaxed"></div>
+
+  <!-- ==================== 2. 大家是怎麼死的 + 本王核心檢核 ==================== -->
+  <section class="band-white border-b hairline">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-5">
+        <h2 class="text-xl font-bold text-[#111827]">大家是怎麼死的 &amp; 核心機制檢核</h2>
+        <p class="text-xs ink-muted mt-1">左側統計擊殺場致死技能（懸停查看機制說明，點擊篩選）；右側為本王核心戰術檢核表</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="cause-chart" class="lg:col-span-6 space-y-2.5"></div>
+        <div class="lg:col-span-6 surface-card-white rounded-xl p-4 space-y-2.5 text-xs leading-relaxed">
+          <div class="font-bold text-sm text-[#111827]">本王核心檢核清單（司佐拉）</div>
+          <ul class="space-y-1.5 ink-muted list-disc pl-4">
+            <li>致殘劈砍為本戰超高承傷核心，嚴格執行分攤組站位與坦克減傷</li><li>烏拉特克領域全場壓血搭配暴風推擠，提前預留位移技與團減</li><li>黏稠囊腫需及時轉火或依規定引爆，避免與暴風重疊崩盤</li>
+          </ul>
+          <div class="pt-2 border-t hairline ink-muted"><span class="font-semibold text-[#111827]">本場摘要：</span>英雄 30 人團一把擊殺（3:43），擊殺場 5 死（主因：環境／重置死亡 3死）；頭號承傷「烏拉特克領域」1.39億。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 全團綜合表現統計（含 WCL 全裝等 & 同裝等 Parse %） ==================== -->
+  <section class="band-sage border-b hairline">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#111827]">全團綜合表現統計（擊殺場 #30）</h2>
+          <p class="text-xs ink-muted mt-1">點擊欄位標題排序；懸停輸出／治療百分位可看同裝等（ilvl %）與全裝等 Parse %</p>
+        </div>
+        <div id="role-tabs" class="flex flex-wrap gap-1.5 text-xs">
+          <button data-role="ALL" class="role-tab active px-2.5 py-1 rounded-lg">全部 (30)</button>
+          <button data-role="坦克" class="role-tab px-2.5 py-1 rounded-lg">坦克</button>
+          <button data-role="補師" class="role-tab px-2.5 py-1 rounded-lg">補師</button>
+          <button data-role="近戰" class="role-tab px-2.5 py-1 rounded-lg">近戰</button>
+          <button data-role="遠程" class="role-tab px-2.5 py-1 rounded-lg">遠程</button>
+        </div>
+      </div>
+      <div class="text-xs ink-muted mb-3">
+        WCL 團本同專精 Parse %：<span style="color:#b48900;font-weight:700">100金</span> · <span style="color:#d63384;font-weight:700">99粉</span> · <span style="color:#ea580c;font-weight:700">95–98橘</span> · <span style="color:#9333ea;font-weight:700">75–94紫</span> · <span style="color:#0070dd;font-weight:700">50–74藍</span> · <span style="color:#15803d;font-weight:700">25–49綠</span> · <span style="color:#6b7280;font-weight:700">&lt;25灰</span>
+      </div>
+      <div class="surface-card rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr id="players-thead" class="border-b hairline bg-[#f8faf5] ink-muted">
+                <th class="py-3 px-3 font-semibold">團員</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="ilvl">裝等</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th sort-active" data-sort="totalDamage">總傷害</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="dps">每秒輸出 (WCL%)</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="totalHealing">總治療</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="hps">每秒治療 (WCL%)</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="damageTaken">承受傷害</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="deaths">死亡</th>
+              </tr>
+            </thead>
+            <tbody id="players-tbody" class="divide-y hairline bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 主要承受傷害來源排行 ==================== -->
+  <section class="band-white border-b hairline">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-5">
+        <h2 class="text-xl font-bold text-[#111827]">主要承受傷害來源排行（擊殺場）</h2>
+        <p class="text-xs ink-muted mt-1">列出全團承傷最高前 12 項技能與主要受擊團員；懸停技能可查看施放來源與應對機制</p>
+      </div>
+      <div id="dmgtaken-chart" class="space-y-2.5"></div>
+    </div>
+  </section>
+
+  
+
+  <!-- ==================== 6. 2x2 重點復盤 ==================== -->
+  <section class="band-sage border-b hairline">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-5">
+        <h2 class="text-xl font-bold text-[#111827]">本王重點復盤與下次改進</h2>
+        <p class="text-xs ink-muted mt-1">依據擊殺場實際承傷、死亡明細、高危斷法／驅散與戰術檢核彙整</p>
+      </div>
+      <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. 逐筆死亡紀錄 ==================== -->
+  <section class="band-white">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-12">
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#111827]">逐筆死亡紀錄</h2>
+          <p id="death-log-count" class="text-xs ink-muted mt-1">與上方場次、死因與團員篩選器即時連動</p>
+        </div>
+        <button id="reset-filters-btn" class="text-xs px-3 py-1 rounded-lg border border-[#cbd5c0] bg-white text-[#1f2937] hover:bg-[#f8faf5] font-medium hidden">重設篩選條件</button>
+      </div>
+      <div class="surface-card rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b hairline bg-[#f8faf5] ink-muted">
+                <th class="py-2.5 px-3 font-semibold">場次</th>
+                <th class="py-2.5 px-3 font-semibold text-right">時間</th>
+                <th class="py-2.5 px-3 font-semibold">團員</th>
+                <th class="py-2.5 px-3 font-semibold">致死技能</th>
+                <th class="py-2.5 px-3 font-semibold">來源</th>
+                <th class="py-2.5 px-3 font-semibold">死前傷害明細（最新在左）</th>
+              </tr>
+            </thead>
+            <tbody id="death-log-tbody" class="divide-y hairline bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 surface-card rounded-xl p-4 text-xs ink-muted space-y-1 leading-relaxed">
+        <div class="font-bold text-[#111827]">資料來源與分析口徑</div>
+        <p>• 資料來源：Warcraft Logs 報告 <a class="text-[#0f3a2a] font-semibold underline" href="https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=30" target="_blank" rel="noopener noreferrer">X6yYRCTHx4mMQ27d（場次 #30）</a>，所有首領與技能名稱皆取自台服原始戰鬥紀錄。</p>
+        <p>• 輸出／治療顏色：直接取自 WCL 官方單場報告排行（<code>report.rankings</code>）之同難度同專精 <code>rankPercent</code>，懸停同時提供同裝等區間 <code>bracketPercent (ilvl %)</code> 供參考。</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const RUN = {"id":"2026-12-17-sszorak-heroic","date":"2026-12-17","code":"X6yYRCTHx4mMQ27d","raid":"劇毒深淵","boss":"司佐拉","title":"2026-12-17-劇毒深淵-司佐拉","difficulty":"英雄","size":30,"rosterText":"30 人（2坦 5補 23輸出）","avgIlvl":331.2,"pullsText":"1 把擊殺（3:43 · 5 死）","pulls":[{"pullNum":1,"fid":30,"kill":true,"durationSec":223.7,"size":30,"deathsCount":5,"label":"第 1 場（#30 擊殺）"}],"killPull":{"pullNum":1,"fid":30,"kill":true,"durationSec":223.7,"size":30,"deathsCount":5,"label":"第 1 場（#30 擊殺）"},"killDeathsCount":5,"totalDeathsAllPulls":5,"totalDps":4878102,"totalHps":1990145,"totalInt":0,"totalDsp":0,"players":[{"name":"型煌","wowClass":"Paladin","spec":"懲戒聖騎士","role":"近戰","ilvl":335,"totalDamage":70712094,"dps":316056,"totalHealing":3411143,"hps":15246,"damageTaken":13037831,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":99,"ilvlPct":99,"parses":58062},"hpsRank":{"pct":54,"ilvlPct":55,"parses":58067}},{"name":"渦曜犬步","wowClass":"Rogue","spec":"敏銳盜賊","role":"近戰","ilvl":335,"totalDamage":66218290,"dps":295970,"totalHealing":4812421,"hps":21510,"damageTaken":14520654,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":98,"ilvlPct":94,"parses":35906},"hpsRank":{"pct":86,"ilvlPct":71,"parses":35905}},{"name":"Tgg","wowClass":"DeathKnight","spec":"邪惡死亡騎士","role":"近戰","ilvl":335,"totalDamage":64228397,"dps":287076,"totalHealing":6768578,"hps":30253,"damageTaken":14837124,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":98,"ilvlPct":94,"parses":15742},"hpsRank":{"pct":98,"ilvlPct":97,"parses":15740}},{"name":"憨九九","wowClass":"Paladin","spec":"懲戒聖騎士","role":"近戰","ilvl":335,"totalDamage":58979633,"dps":263616,"totalHealing":6498085,"hps":29044,"damageTaken":17653020,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":95,"ilvlPct":81,"parses":58062},"hpsRank":{"pct":98,"ilvlPct":97,"parses":58067}},{"name":"憤怒飄飄","wowClass":"Warlock","spec":"惡魔學識術士","role":"遠程","ilvl":334,"totalDamage":57854036,"dps":258585,"totalHealing":6716750,"hps":30021,"damageTaken":15851642,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":94,"ilvlPct":95,"parses":7953},"hpsRank":{"pct":84,"ilvlPct":82,"parses":7953}},{"name":"榕蓁嘉的老爸","wowClass":"Warrior","spec":"武器戰士","role":"近戰","ilvl":335,"totalDamage":57850002,"dps":258567,"totalHealing":6057639,"hps":27075,"damageTaken":16882693,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":96,"ilvlPct":84,"parses":43302},"hpsRank":{"pct":92,"ilvlPct":86,"parses":43305}},{"name":"獵人克萊文","wowClass":"Hunter","spec":"野獸控制獵人","role":"遠程","ilvl":335,"totalDamage":57014596,"dps":254833,"totalHealing":2481184,"hps":11090,"damageTaken":15915623,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":96,"ilvlPct":84,"parses":51186},"hpsRank":{"pct":93,"ilvlPct":91,"parses":51186}},{"name":"祝月词","wowClass":"Paladin","spec":"懲戒聖騎士","role":"近戰","ilvl":335,"totalDamage":54224217,"dps":242361,"totalHealing":3751776,"hps":16769,"damageTaken":15629894,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":87,"ilvlPct":82,"parses":58062},"hpsRank":{"pct":64,"ilvlPct":70,"parses":58067}},{"name":"天光雲影","wowClass":"Rogue","spec":"刺殺盜賊","role":"近戰","ilvl":335,"totalDamage":51810740,"dps":231574,"totalHealing":5040116,"hps":22527,"damageTaken":17296573,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":85,"ilvlPct":39,"parses":8840},"hpsRank":{"pct":88,"ilvlPct":73,"parses":8841}},{"name":"Linga","wowClass":"Shaman","spec":"元素薩滿","role":"遠程","ilvl":335,"totalDamage":51800194,"dps":231527,"totalHealing":2781688,"hps":12433,"damageTaken":18180721,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":90,"ilvlPct":72,"parses":37059},"hpsRank":{"pct":62,"ilvlPct":62,"parses":37060}},{"name":"Taylör","wowClass":"Priest","spec":"暗影牧師","role":"遠程","ilvl":335,"totalDamage":50068612,"dps":223787,"totalHealing":10941458,"hps":48904,"damageTaken":14370021,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":94,"ilvlPct":75,"parses":15729},"hpsRank":{"pct":97,"ilvlPct":93,"parses":15729}},{"name":"織星荷","wowClass":"Warrior","spec":"武器戰士","role":"近戰","ilvl":328,"totalDamage":49737055,"dps":222305,"totalHealing":4999707,"hps":22347,"damageTaken":15958181,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":75,"ilvlPct":95,"parses":43302},"hpsRank":{"pct":69,"ilvlPct":80,"parses":43305}},{"name":"布萊德聖刃","wowClass":"Paladin","spec":"懲戒聖騎士","role":"近戰","ilvl":315,"totalDamage":45705095,"dps":204284,"totalHealing":2548586,"hps":11391,"damageTaken":16669369,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":61,"ilvlPct":98,"parses":58062},"hpsRank":{"pct":31,"ilvlPct":38,"parses":58067}},{"name":"奪命香雞腿","wowClass":"DeathKnight","spec":"冰霜死亡騎士","role":"近戰","ilvl":334,"totalDamage":44791034,"dps":200199,"totalHealing":6788702,"hps":30343,"damageTaken":18060945,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":51,"ilvlPct":28,"parses":24787},"hpsRank":{"pct":76,"ilvlPct":71,"parses":24788}},{"name":"閃電豬","wowClass":"Shaman","spec":"元素薩滿","role":"遠程","ilvl":331,"totalDamage":44086435,"dps":197049,"totalHealing":2445655,"hps":10931,"damageTaken":17738128,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":70,"ilvlPct":69,"parses":37059},"hpsRank":{"pct":50,"ilvlPct":53,"parses":37060}},{"name":"白衣淺笑","wowClass":"Monk","spec":"御風武僧","role":"近戰","ilvl":320,"totalDamage":39639618,"dps":177174,"totalHealing":2122059,"hps":9485,"damageTaken":13678336,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":51,"ilvlPct":85,"parses":14311},"hpsRank":{"pct":51,"ilvlPct":66,"parses":14314}},{"name":"一路補到底","wowClass":"Shaman","spec":"元素薩滿","role":"遠程","ilvl":332,"totalDamage":39083704,"dps":174689,"totalHealing":2272693,"hps":10158,"damageTaken":14227973,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":52,"ilvlPct":31,"parses":37059},"hpsRank":{"pct":44,"ilvlPct":46,"parses":37060}},{"name":"布舒狐","wowClass":"Shaman","spec":"元素薩滿","role":"遠程","ilvl":330,"totalDamage":37367606,"dps":167019,"totalHealing":824497,"hps":3685,"damageTaken":15357434,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":46,"ilvlPct":36,"parses":37059},"hpsRank":{"pct":9,"ilvlPct":5,"parses":37060}},{"name":"零零六術術九","wowClass":"Warlock","spec":"惡魔學識術士","role":"遠程","ilvl":325,"totalDamage":37224873,"dps":166381,"totalHealing":4099716,"hps":18324,"damageTaken":16782291,"deaths":1,"interrupts":0,"dispels":0,"dpsRank":{"pct":48,"ilvlPct":74,"parses":43793},"hpsRank":{"pct":54,"ilvlPct":71,"parses":43793}},{"name":"Nishalabyrin","wowClass":"DemonHunter","spec":"復仇惡魔獵人","role":"坦克","ilvl":329,"totalDamage":21713230,"dps":97050,"totalHealing":12428471,"hps":55550,"damageTaken":17965601,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":77,"ilvlPct":69,"parses":6986},"hpsRank":{"pct":45,"ilvlPct":42,"parses":6986}},{"name":"松阪菲力","wowClass":"Druid","spec":"平衡德魯伊","role":"遠程","ilvl":328,"totalDamage":17750888,"dps":79340,"totalHealing":413083,"hps":1846,"damageTaken":7757362,"deaths":1,"interrupts":0,"dispels":0,"dpsRank":{"pct":14,"ilvlPct":9,"parses":20874},"hpsRank":{"pct":15,"ilvlPct":16,"parses":20882}},{"name":"高鈣脫脂奶粉","wowClass":"Druid","spec":"野性德魯伊","role":"近戰","ilvl":335,"totalDamage":16876632,"dps":75432,"totalHealing":453393,"hps":2026,"damageTaken":4133096,"deaths":1,"interrupts":0,"dispels":0,"dpsRank":{"pct":15,"ilvlPct":3,"parses":10876},"hpsRank":{"pct":11,"ilvlPct":4,"parses":10879}},{"name":"Faithkeeper","wowClass":"Paladin","spec":"防護聖騎士","role":"坦克","ilvl":331,"totalDamage":15899675,"dps":71065,"totalHealing":14677631,"hps":65603,"damageTaken":16996199,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":33,"ilvlPct":23,"parses":14149},"hpsRank":{"pct":86,"ilvlPct":87,"parses":14152}},{"name":"胖麒麟","wowClass":"Druid","spec":"平衡德魯伊","role":"遠程","ilvl":323,"totalDamage":14468203,"dps":64667,"totalHealing":1429524,"hps":6389,"damageTaken":14020039,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":11,"ilvlPct":13,"parses":20874},"hpsRank":{"pct":58,"ilvlPct":68,"parses":20882}},{"name":"Chokito","wowClass":"Monk","spec":"御風武僧","role":"近戰","ilvl":329,"totalDamage":13988377,"dps":62523,"totalHealing":983682,"hps":4397,"damageTaken":5133460,"deaths":1,"interrupts":0,"dispels":0,"dpsRank":{"pct":9,"ilvlPct":2,"parses":14311},"hpsRank":{"pct":11,"ilvlPct":5,"parses":14314}},{"name":"親蘋小公主","wowClass":"Monk","spec":"織霧武僧","role":"補師","ilvl":332,"totalDamage":7587373,"dps":33913,"totalHealing":56964887,"hps":254611,"damageTaken":14800181,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":77,"ilvlPct":76,"parses":9772},"hpsRank":{"pct":49,"ilvlPct":27,"parses":9771}},{"name":"熊多吉少","wowClass":"Monk","spec":"織霧武僧","role":"補師","ilvl":330,"totalDamage":3518124,"dps":15725,"totalHealing":59725483,"hps":266950,"damageTaken":14127931,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":22,"ilvlPct":12,"parses":9772},"hpsRank":{"pct":55,"ilvlPct":42,"parses":9771}},{"name":"奪命貔貅小優","wowClass":"Priest","spec":"神聖牧師","role":"補師","ilvl":333,"totalDamage":1097022,"dps":4903,"totalHealing":78582893,"hps":351235,"damageTaken":15037259,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":83,"ilvlPct":84,"parses":37357},"hpsRank":{"pct":80,"ilvlPct":72,"parses":37354}},{"name":"卅狩野","wowClass":"Shaman","spec":"恢復薩滿","role":"補師","ilvl":332,"totalDamage":96603,"dps":432,"totalHealing":57127328,"hps":255337,"damageTaken":15910675,"deaths":0,"interrupts":0,"dispels":0,"dpsRank":{"pct":23,"ilvlPct":23,"parses":35538},"hpsRank":{"pct":44,"ilvlPct":35,"parses":35539}},{"name":"小水鯨","wowClass":"Priest","spec":"神聖牧師","role":"補師","ilvl":335,"totalDamage":0,"dps":0,"totalHealing":77113043,"hps":344665,"damageTaken":15480078,"deaths":1,"interrupts":0,"dispels":0,"dpsRank":{"pct":10,"ilvlPct":20,"parses":37357},"hpsRank":{"pct":77,"ilvlPct":58,"parses":37354}}],"deaths":[{"id":"d-1","order":1,"pullIdx":0,"pullNum":1,"fid":30,"isKillPull":true,"pullLabel":"第 1 場（#30 擊殺）","timeSec":58,"player":"高鈣脫脂奶粉","spec":"野性德魯伊","role":"近戰","kb":"環境／重置死亡","cause":"環境／重置死亡","source":"司佐拉","detail":"無承受傷害紀錄（環境／跳崖重置）","abInfo":{"mob":"司佐拉","tag":"首領技能","category":"mechanic","priority":"normal","desc":"本場首領戰鬥技能，請依場地提示與減傷軸應對。"},"forensic":null},{"id":"d-2","order":2,"pullIdx":0,"pullNum":1,"fid":30,"isKillPull":true,"pullLabel":"第 1 場（#30 擊殺）","timeSec":58.2,"player":"小水鯨","spec":"神聖牧師","role":"補師","kb":"環境／重置死亡","cause":"環境／重置死亡","source":"司佐拉","detail":"無承受傷害紀錄（環境／跳崖重置）","abInfo":{"mob":"司佐拉","tag":"首領技能","category":"mechanic","priority":"normal","desc":"本場首領戰鬥技能，請依場地提示與減傷軸應對。"},"forensic":null},{"id":"d-3","order":3,"pullIdx":0,"pullNum":1,"fid":30,"isKillPull":true,"pullLabel":"第 1 場（#30 擊殺）","timeSec":69.3,"player":"Chokito","spec":"御風武僧","role":"近戰","kb":"截肢","cause":"截肢","source":"司佐拉","detail":"截肢 157.4萬","abInfo":{"mob":"司佐拉","tag":"坦克致死重擊","category":"tank","priority":"high","desc":"高額物理截斷重擊與易傷，雙坦務必開大減傷並準時換坦。"},"forensic":null},{"id":"d-4","order":4,"pullIdx":0,"pullNum":1,"fid":30,"isKillPull":true,"pullLabel":"第 1 場（#30 擊殺）","timeSec":109,"player":"松阪菲力","spec":"平衡德魯伊","role":"遠程","kb":"環境／重置死亡","cause":"環境／重置死亡","source":"司佐拉","detail":"烏拉特克領域 4.8萬","abInfo":{"mob":"司佐拉","tag":"首領技能","category":"mechanic","priority":"normal","desc":"本場首領戰鬥技能，請依場地提示與減傷軸應對。"},"forensic":null},{"id":"d-5","order":5,"pullIdx":0,"pullNum":1,"fid":30,"isKillPull":true,"pullLabel":"第 1 場（#30 擊殺）","timeSec":199,"player":"零零六術術九","spec":"惡魔學識術士","role":"遠程","kb":"摧殘","cause":"摧殘","source":"司佐拉","detail":"摧殘 119.6萬","abInfo":{"mob":"司佐拉","tag":"重擊壓血","category":"raid_aoe","priority":"normal","desc":"巨力衝擊範圍壓血。"},"forensic":null}],"topDamageTaken":[{"name":"烏拉特克領域","total":139170529,"isMelee":false,"abInfo":{"mob":"司佐拉","tag":"全團超高壓 AOE","category":"raid_aoe","priority":"high","desc":"全場脈衝式超高額毒能壓血，與致殘劈砍並列本戰兩大治療檢核。"},"topPlayers":[{"player":"憤怒飄飄","total":5560725},{"player":"獵人克萊文","total":5475737},{"player":"卅狩野","total":5405354}]},{"name":"致殘劈砍","total":136270068,"isMelee":false,"abInfo":{"mob":"司佐拉","tag":"分攤／坦克重劈","category":"soak","priority":"high","desc":"超巨額物理順劈／分攤技，未按組分攤或沒開減傷會瞬間倒坦或劈死整組近戰。"},"topPlayers":[{"player":"天光雲影","total":6409020},{"player":"閃電豬","total":6360000},{"player":"榕蓁嘉的老爸","total":6131063}]},{"name":"黏稠囊腫","total":41190305,"isMelee":false,"abInfo":{"mob":"司佐拉","tag":"轉火／處理囊腫","category":"add","priority":"high","desc":"場上生成的劇毒囊腫，必須及時清掉避免毒爆覆蓋安全區。"},"topPlayers":[{"player":"獵人克萊文","total":1715236},{"player":"憤怒飄飄","total":1710342},{"player":"布舒狐","total":1696353}]},{"name":"暴風","total":39357797,"isMelee":false,"abInfo":{"mob":"司佐拉","tag":"全場強風走位","category":"dodge","priority":"high","desc":"猛烈狂風推擠並造成高額傷害，逆風走位避免被吹入毒池或場邊。"},"topPlayers":[{"player":"祝月词","total":3162272},{"player":"織星荷","total":3160088},{"player":"憨九九","total":2847620}]},{"name":"截肢","total":27471139,"isMelee":false,"abInfo":{"mob":"司佐拉","tag":"坦克致死重擊","category":"tank","priority":"high","desc":"高額物理截斷重擊與易傷，雙坦務必開大減傷並準時換坦。"},"topPlayers":[{"player":"Chokito","total":1822545},{"player":"閃電豬","total":1372493},{"player":"憨九九","total":1368530}]},{"name":"近戰攻擊","total":11178909,"isMelee":true,"abInfo":null,"topPlayers":[{"player":"Nishalabyrin","total":5743627},{"player":"Faithkeeper","total":5435282}]},{"name":"毒素湧流","total":5018702,"isMelee":false,"abInfo":{"mob":"司佐拉","tag":"毒浪閃避","category":"dodge","priority":"normal","desc":"地面擴散毒流，即時移出路徑。"},"topPlayers":[{"player":"卅狩野","total":973900},{"player":"憤怒飄飄","total":770473},{"player":"獵人克萊文","total":754834}]},{"name":"摧殘","total":4684563,"isMelee":false,"abInfo":{"mob":"司佐拉","tag":"重擊壓血","category":"raid_aoe","priority":"normal","desc":"巨力衝擊範圍壓血。"},"topPlayers":[{"player":"Faithkeeper","total":1800662},{"player":"Nishalabyrin","total":1555033},{"player":"零零六術術九","total":1328868}]},{"name":"狂怒側風","total":866962,"isMelee":false,"abInfo":{"mob":"司佐拉","tag":"側風推擠","category":"dodge","priority":"normal","desc":"橫向氣流干擾走位，注意身側安全區。"},"topPlayers":[{"player":"高鈣脫脂奶粉","total":458324},{"player":"Chokito","total":408638}]}],"interruptAbilities":[],"dispelAbilities":[],"abilityMap":{"烏拉特克領域":{"mob":"司佐拉","tag":"全團超高壓 AOE","category":"raid_aoe","priority":"high","desc":"全場脈衝式超高額毒能壓血，與致殘劈砍並列本戰兩大治療檢核。"},"致殘劈砍":{"mob":"司佐拉","tag":"分攤／坦克重劈","category":"soak","priority":"high","desc":"超巨額物理順劈／分攤技，未按組分攤或沒開減傷會瞬間倒坦或劈死整組近戰。"},"黏稠囊腫":{"mob":"司佐拉","tag":"轉火／處理囊腫","category":"add","priority":"high","desc":"場上生成的劇毒囊腫，必須及時清掉避免毒爆覆蓋安全區。"},"暴風":{"mob":"司佐拉","tag":"全場強風走位","category":"dodge","priority":"high","desc":"猛烈狂風推擠並造成高額傷害，逆風走位避免被吹入毒池或場邊。"},"截肢":{"mob":"司佐拉","tag":"坦克致死重擊","category":"tank","priority":"high","desc":"高額物理截斷重擊與易傷，雙坦務必開大減傷並準時換坦。"},"毒素湧流":{"mob":"司佐拉","tag":"毒浪閃避","category":"dodge","priority":"normal","desc":"地面擴散毒流，即時移出路徑。"},"摧殘":{"mob":"司佐拉","tag":"重擊壓血","category":"raid_aoe","priority":"normal","desc":"巨力衝擊範圍壓血。"},"狂怒側風":{"mob":"司佐拉","tag":"側風推擠","category":"dodge","priority":"normal","desc":"橫向氣流干擾走位，注意身側安全區。"}},"checklist":["致殘劈砍為本戰超高承傷核心，嚴格執行分攤組站位與坦克減傷","烏拉特克領域全場壓血搭配暴風推擠，提前預留位移技與團減","黏稠囊腫需及時轉火或依規定引爆，避免與暴風重疊崩盤"],"sizeNote":"普通／英雄為 10–30 人彈性團隊；傳奇難度為固定 20 人。","insights":[{"title":"壓低擊殺場減員（擊殺場 5 死）","body":"擊殺場（#30，耗時 3:43）共陣亡 5 人，主要致死為「環境／重置死亡」（3 死）。針對高致死招式提前交個人減傷即可邁向零死亡擊殺。"},{"title":"頭號承傷來源：「烏拉特克領域」1.39億","body":"全團承傷最高為「烏拉特克領域」（1.39億），其次為「致殘劈砍」（1.36億）。全場脈衝式超高額毒能壓血，與致殘劈砍並列本戰兩大治療檢核。"},{"title":"全團輸出與治療節奏穩健（總輸出 487.8萬/秒）","body":"輸出前三：型煌 31.6萬(99)、渦曜犬步 29.6萬(98)、Tgg 28.7萬(98)；治療主力：奪命貔貅小優 35.1萬(80)、小水鯨 34.5萬(77)。"},{"title":"本王戰術核心檢核（純硬體與走位檢核／分攤劈砍與風暴推擠）","body":"致殘劈砍為本戰超高承傷核心，嚴格執行分攤組站位與坦克減傷；烏拉特克領域全場壓血搭配暴風推擠，提前預留位移技與團減；黏稠囊腫需及時轉火或依規定引爆，避免與暴風重疊崩盤。"}],"summary":"英雄 30 人團一把擊殺（3:43），擊殺場 5 死（主因：環境／重置死亡 3死）；頭號承傷「烏拉特克領域」1.39億。","fids":[30],"wclUrl":"https://tw.warcraftlogs.com/reports/X6yYRCTHx4mMQ27d?fight=30","path":"raid/2026-12-17-sszorak-heroic.html"};
+    const PALETTE_HERO = ["#fb7185", "#fb923c", "#38bdf8", "#facc15", "#c084fc", "#4ade80", "#e879f9", "#ffffff", "#94a3b8"];
+    const PALETTE_LIGHT = ["#dc2626", "#ea580c", "#0284c7", "#ca8a04", "#7c3aed", "#15803d", "#c026d3", "#475569", "#6b7280"];
+    const CLASS_COL = {
+      DeathKnight: "#c41e3a", DemonHunter: "#a330c9", Druid: "#c25900", Evoker: "#267d6a",
+      Hunter: "#4d8a2e", Mage: "#0284c7", Monk: "#00995e", Paladin: "#c0487c",
+      Priest: "#475569", Rogue: "#b58900", Shaman: "#005bb5", Warlock: "#6d4cc2", Warrior: "#8c5c38"
+    };
+
+    const uniqueCauses = [...new Set(RUN.deaths.map(d => d.cause))];
+    const heroColor = {}, lightColor = {};
+    uniqueCauses.forEach((c, i) => {
+      heroColor[c] = PALETTE_HERO[i % PALETTE_HERO.length];
+      lightColor[c] = PALETTE_LIGHT[i % PALETTE_LIGHT.length];
+    });
+
+    const state = { pullMode: "KILL", cause: "ALL", player: "ALL", roleTab: "ALL", sortKey: "totalDamage", sortDir: -1, hiId: null };
+    const fmtT = (sec) => Math.floor(sec / 60) + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
+    const fmtNum = (n) => !n ? "-" : n >= 100000000 ? (n / 100000000).toFixed(2) + "億" : (n / 10000).toFixed(1) + "萬";
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    function wclStyle(pct) {
+      if (pct == null) return { fg: "#1f2937", bg: "#f3f4f6", border: "#e5e7eb" };
+      if (pct >= 100) return { fg: "#9a6b00", bg: "#fef9c3", border: "#fde047" };
+      if (pct >= 99)  return { fg: "#be185d", bg: "#fce7f3", border: "#f9a8d4" };
+      if (pct >= 95)  return { fg: "#c2410c", bg: "#ffedd5", border: "#fdba74" };
+      if (pct >= 75)  return { fg: "#7e22ce", bg: "#f3e8ff", border: "#d8b4fe" };
+      if (pct >= 50)  return { fg: "#0369a1", bg: "#e0f2fe", border: "#7dd3fc" };
+      if (pct >= 25)  return { fg: "#15803d", bg: "#dcfce7", border: "#86efac" };
+      return { fg: "#4b5563", bg: "#f3f4f6", border: "#d1d5db" };
+    }
+
+    const tooltipEl = document.getElementById("tooltip");
+    function showRawTip(ev, html) { tooltipEl.innerHTML = html; tooltipEl.classList.remove("hidden"); moveTip(ev); }
+    function moveTip(ev) {
+      let x = ev.clientX + 14, y = ev.clientY + 14;
+      const w = Math.min(360, tooltipEl.offsetWidth || 300), h = tooltipEl.offsetHeight || 110;
+      if (x + w + 12 > window.innerWidth) x = ev.clientX - w - 14;
+      if (y + h + 12 > window.innerHeight) y = ev.clientY - h - 14;
+      tooltipEl.style.left = Math.max(8, x) + "px";
+      tooltipEl.style.top = Math.max(8, y) + "px";
+    }
+    function hideTip() { tooltipEl.classList.add("hidden"); }
+
+    function bindTooltips(root) {
+      root.querySelectorAll("[data-ab-tip]").forEach(el => {
+        el.addEventListener("mouseenter", ev => {
+          const name = el.dataset.abTip;
+          const info = RUN.abilityMap[name] || null;
+          if (!info) return;
+          const prioBadge = info.priority === "high"
+            ? '<span class="px-1.5 py-0.5 rounded bg-[#dc2626] text-white font-semibold ml-1">' + esc(info.tag) + '</span>'
+            : info.priority === "low"
+              ? '<span class="px-1.5 py-0.5 rounded bg-[#4b5563] text-[#e5e7eb] font-semibold ml-1">' + esc(info.tag) + '</span>'
+              : '<span class="px-1.5 py-0.5 rounded bg-[#2563eb] text-white font-semibold ml-1">' + esc(info.tag) + '</span>';
+          showRawTip(ev,
+            '<div class="flex items-center flex-wrap gap-1"><span class="font-bold text-[#a3e635]">' + esc(name) + '</span>' + prioBadge + '</div>' +
+            '<div class="text-[#cbd5e1] mt-1">施放來源：<span class="text-white font-semibold">' + esc(info.mob) + '</span></div>' +
+            '<div class="text-[#e5e7eb] mt-1">' + esc(info.desc) + '</div>'
+          );
+        });
+        el.addEventListener("mousemove", moveTip);
+        el.addEventListener("mouseleave", hideTip);
+      });
+      root.querySelectorAll("[data-wcl-tip]").forEach(el => {
+        el.addEventListener("mouseenter", ev => showRawTip(ev, el.dataset.wclTip));
+        el.addEventListener("mousemove", moveTip);
+        el.addEventListener("mouseleave", hideTip);
+      });
+    }
+
+    function getScopedDeaths() {
+      return RUN.deaths.filter(d => state.pullMode === "ALL" ? true : d.isKillPull);
+    }
+    function getFilteredDeaths() {
+      return getScopedDeaths().filter(d => {
+        if (state.cause !== "ALL" && d.cause !== state.cause) return false;
+        if (state.player !== "ALL" && d.player !== state.player) return false;
+        return true;
+      });
+    }
+
+    const copyBtn = document.getElementById("copy-page-url");
+    if (copyBtn) copyBtn.addEventListener("click", () => navigator.clipboard.writeText(window.location.href).then(() => { copyBtn.textContent = "已複製連結 ✓"; setTimeout(() => { copyBtn.textContent = "複製本頁連結"; }, 1600); }));
+
+    function initFilters() {
+      const pSel = document.getElementById("player-filter");
+      RUN.players.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.name;
+        opt.textContent = p.name + "（" + p.role + "）";
+        pSel.appendChild(opt);
+      });
+      pSel.addEventListener("change", () => { state.player = pSel.value; renderInteractive(); });
+      document.getElementById("pull-filter").addEventListener("change", (ev) => { state.pullMode = ev.target.value; state.cause = "ALL"; renderInteractive(); });
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.cause = "ALL"; state.player = "ALL"; pSel.value = "ALL"; renderInteractive();
+      });
+      document.querySelectorAll("#role-tabs .role-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.roleTab = btn.dataset.role;
+          document.querySelectorAll("#role-tabs .role-tab").forEach(b => b.classList.toggle("active", b === btn));
+          renderPlayers();
+        });
+      });
+      document.querySelectorAll("#players-thead .sortable-th").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.sort;
+          if (state.sortKey === k) state.sortDir *= -1;
+          else { state.sortKey = k; state.sortDir = -1; }
+          renderPlayers();
+        });
+      });
+    }
+
+    function renderCausePills() {
+      const scoped = getScopedDeaths();
+      const counts = {};
+      scoped.forEach(d => { counts[d.cause] = (counts[d.cause] || 0) + 1; });
+      const ordered = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const el = document.getElementById("cause-pills");
+      el.innerHTML = "";
+      const add = (k, label, cnt) => {
+        const btn = document.createElement("button");
+        btn.className = "pill-btn px-2.5 py-1 rounded-full text-xs " + (state.cause === k ? "active" : "");
+        btn.innerHTML = esc(label) + ' <span class="opacity-80 font-mono tabular-nums">' + cnt + "</span>";
+        btn.addEventListener("click", () => { state.cause = k; renderInteractive(); });
+        el.appendChild(btn);
+      };
+      add("ALL", "全部死因", scoped.length);
+      ordered.forEach(([c, cnt]) => add(c, c, cnt));
+    }
+
+    function renderTimeline() {
+      const axis = document.getElementById("timeline-axis");
+      const tracks = document.getElementById("timeline-tracks");
+      const legend = document.getElementById("timeline-legend");
+      const shownPulls = state.pullMode === "ALL" ? RUN.pulls : RUN.pulls.filter(p => p.kill);
+      const maxS = Math.max(60, ...shownPulls.map(p => p.durationSec));
+      const step = maxS > 360 ? 60 : 30;
+      let axisHtml = "";
+      for (let t = 0; t <= maxS; t += step) {
+        axisHtml += '<span class="absolute bottom-0 ' + (t === 0 ? '' : '-translate-x-1/2') + '" style="left:' + ((t / maxS) * 100) + '%">' + fmtT(t) + '</span>';
+      }
+      axis.innerHTML = axisHtml;
+      tracks.innerHTML = "";
+
+      const filteredIds = new Set(getFilteredDeaths().map(d => d.id));
+      shownPulls.forEach(p => {
+        const row = document.createElement("div");
+        row.className = "space-y-1";
+        row.innerHTML = '<div class="flex items-center justify-between text-xs"><span class="font-semibold ' + (p.kill ? 'text-[#a3e635]' : 'text-[#fda4af]') + '">' + esc(p.label) + '</span><span class="hero-muted font-mono">' + fmtT(p.durationSec) + ' · ' + p.deathsCount + ' 死</span></div>';
+        const bar = document.createElement("div");
+        bar.className = "relative h-9 flex items-center";
+        const wPct = Math.max(4, (p.durationSec / maxS) * 100);
+        bar.innerHTML = '<div class="h-3 rounded-full" style="width:' + wPct + '%; background:' + (p.kill ? 'rgba(163,230,53,0.28)' : 'rgba(251,113,133,0.25)') + '"></div>';
+        const pDeaths = RUN.deaths.filter(d => d.fid === p.fid);
+        if (!pDeaths.length) {
+          const z = document.createElement("div");
+          z.className = "absolute left-3 text-xs text-[#a3e635] font-semibold";
+          z.textContent = "零死亡完美擊殺！";
+          bar.appendChild(z);
+        } else {
+          const buckets = {};
+          pDeaths.forEach(d => {
+            const b = Math.round(d.timeSec / (maxS / 35));
+            buckets[b] = (buckets[b] || 0) + 1;
+            const off = ((buckets[b] - 1) % 3 - 1) * 7;
+            const dot = document.createElement("button");
+            const ok = filteredIds.has(d.id);
+            dot.className = "death-dot absolute w-3.5 h-3.5 rounded-full border-2 border-[#0f3a2a] cursor-pointer";
+            dot.style.left = Math.min(99, (d.timeSec / maxS) * 100) + "%";
+            dot.style.top = "calc(50% + " + off + "px)";
+            dot.style.transform = "translate(-50%, -50%)";
+            dot.style.backgroundColor = heroColor[d.cause] || "#ffffff";
+            dot.style.opacity = ok ? "1" : "0.14";
+            dot.style.zIndex = ok ? "15" : "5";
+            dot.addEventListener("mouseenter", ev => {
+              let html = '<div class="font-semibold text-white">' + esc(d.player) + ' <span class="font-normal text-[#9ca3af]">(' + esc(d.spec) + ')</span></div>' +
+                '<div class="text-[#d1d5db] mt-0.5">' + esc(d.pullLabel) + ' · ' + fmtT(d.timeSec) + ' · <span class="font-semibold text-[#a3e635]">' + esc(d.kb) + '</span></div>' +
+                '<div class="mt-1 font-mono text-[#cbd5e1]">' + esc(d.detail) + '</div>';
+              if (d.forensic) html += '<div class="mt-1.5 pt-1.5 border-t border-white/15 text-[#fde68a]"><span class="font-bold">事件鑑識：' + esc(d.forensic.tag) + '</span><br/>' + esc(d.forensic.reason) + '</div>';
+              showRawTip(ev, html);
+            });
+            dot.addEventListener("mousemove", moveTip);
+            dot.addEventListener("mouseleave", hideTip);
+            dot.addEventListener("click", () => {
+              state.hiId = d.id;
+              renderDeathLog();
+              const tr = document.getElementById("row-" + d.id);
+              if (tr) tr.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+            bar.appendChild(dot);
+          });
+        }
+        row.appendChild(bar);
+        tracks.appendChild(row);
+      });
+
+      const scopedCauses = [...new Set(getScopedDeaths().map(d => d.cause))];
+      legend.innerHTML = scopedCauses.map(c =>
+        '<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:' + heroColor[c] + '"></span>' + esc(c) + '</span>'
+      ).join("") || '<span>本範圍無死亡事件</span>';
+    }
+
+    function renderCauseChart() {
+      const el = document.getElementById("cause-chart");
+      const list = RUN.deaths.filter(d => d.isKillPull);
+      if (!list.length) {
+        el.innerHTML = '<div class="surface-card-white rounded-xl p-6 text-center text-sm text-[#15803d] font-semibold">擊殺場全員零死亡！</div>';
+        return;
+      }
+      const map = {};
+      list.forEach(d => { map[d.cause] = (map[d.cause] || 0) + 1; });
+      const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      const maxV = sorted[0][1];
+      el.innerHTML = sorted.map(([c, cnt]) => {
+        const info = RUN.abilityMap[c];
+        return '<div class="grid grid-cols-[150px_1fr_52px] items-center gap-3 text-xs">' +
+          '<div class="min-w-0">' +
+            '<button data-cause="' + esc(c) + '"' + (info ? ' data-ab-tip="' + esc(c) + '"' : '') + ' class="cj text-left font-semibold text-[#1f2937] hover:text-[#7c3aed] truncate max-w-full ' + (info ? 'ab-tip' : '') + '">' + esc(c) + '</button>' +
+            (info ? '<div class="text-[11px] ink-muted truncate">' + esc(info.mob) + '</div>' : '') +
+          '</div>' +
+          '<div class="h-5 rounded-md bg-[#f3f4f6] overflow-hidden"><div class="h-5 rounded-md bg-[#7c3aed]" style="width:' + ((cnt / maxV) * 100) + '%"></div></div>' +
+          '<div class="text-right font-mono font-bold text-[#111827]">' + cnt + ' 次</div>' +
+        '</div>';
+      }).join("");
+      el.querySelectorAll(".cj").forEach(b => b.addEventListener("click", () => {
+        state.cause = b.dataset.cause; renderInteractive(); window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      bindTooltips(el);
+    }
+
+    function renderParseCell(valWan, rk, label) {
+      if (!rk) return '<span class="text-[#52606d]">' + valWan + '萬</span>';
+      const st = wclStyle(rk.pct);
+      const tip = '<div class="font-bold text-[#a3e635]">WCL 團本 ' + esc(label) + '排行（英雄）</div>' +
+        '<div class="mt-1">全裝等 Parse %：<span class="font-bold text-white">' + rk.pct + '%</span></div>' +
+        (rk.ilvlPct != null ? '<div class="text-[#cbd5e1]">同裝等區間 ilvl %：' + rk.ilvlPct + '%</div>' : '') +
+        (rk.parses ? '<div class="text-[#9ca3af] mt-0.5">同專精總樣本數：' + Number(rk.parses).toLocaleString() + ' 筆</div>' : '');
+      return '<span class="inline-flex items-center justify-end cursor-help" data-wcl-tip="' + esc(tip) + '">' +
+        '<span style="color:' + st.fg + ';font-weight:700">' + valWan + '萬</span>' +
+        '<span class="parse-pill" style="color:' + st.fg + ';background:' + st.bg + ';border:1px solid ' + st.border + '">' + rk.pct + '</span>' +
+      '</span>';
+    }
+
+    function renderPlayers() {
+      const rows = RUN.players
+        .filter(p => state.roleTab === "ALL" ? true : p.role === state.roleTab)
+        .sort((a, b) => (a[state.sortKey] - b[state.sortKey]) * state.sortDir);
+      const tbody = document.getElementById("players-tbody");
+      tbody.innerHTML = rows.map(p =>
+        '<tr class="row-hover ' + (state.player === p.name ? 'row-highlight' : '') + '">' +
+          '<td class="py-2 px-3 whitespace-nowrap">' +
+            '<button data-p="' + esc(p.name) + '" class="pp font-bold hover:underline" style="color:' + (CLASS_COL[p.wowClass] || '#111827') + '">' + esc(p.name) + '</button>' +
+            '<span class="ml-1.5 px-1.5 py-0.5 rounded text-xs badge-role">' + esc(p.role) + '</span>' +
+            '<span class="ml-1 text-xs ink-muted hidden sm:inline">' + esc(p.spec) + '</span>' +
+          '</td>' +
+          '<td class="py-2 px-3 text-right font-mono ink-muted">' + (p.ilvl || '-') + '</td>' +
+          '<td class="py-2 px-3 text-right font-mono tabular-nums font-bold text-[#111827]">' + fmtNum(p.totalDamage) + '</td>' +
+          '<td class="py-2 px-3 text-right font-mono tabular-nums whitespace-nowrap">' + renderParseCell((p.dps / 10000).toFixed(1), p.dpsRank, '輸出 DPS ') + '</td>' +
+          '<td class="py-2 px-3 text-right font-mono tabular-nums ink-muted">' + fmtNum(p.totalHealing) + '</td>' +
+          '<td class="py-2 px-3 text-right font-mono tabular-nums whitespace-nowrap">' + renderParseCell((p.hps / 10000).toFixed(1), p.hpsRank, '治療 HPS ') + '</td>' +
+          '<td class="py-2 px-3 text-right font-mono tabular-nums ink-muted">' + fmtNum(p.damageTaken) + '</td>' +
+          '<td class="py-2 px-3 text-right font-mono tabular-nums ' + (p.deaths > 0 ? 'text-[#dc2626] font-bold' : 'ink-faint') + '">' + (p.deaths || '-') + '</td>' +
+        '</tr>'
+      ).join("");
+      tbody.querySelectorAll(".pp").forEach(b => b.addEventListener("click", () => {
+        state.player = state.player === b.dataset.p ? "ALL" : b.dataset.p;
+        document.getElementById("player-filter").value = state.player;
+        renderInteractive();
+      }));
+      document.querySelectorAll("#players-thead .sortable-th").forEach(th => th.classList.toggle("sort-active", th.dataset.sort === state.sortKey));
+      bindTooltips(tbody);
+    }
+
+    function renderDmgTaken() {
+      const list = RUN.topDamageTaken;
+      const maxV = list.length ? list[0].total : 1;
+      const el = document.getElementById("dmgtaken-chart");
+      el.innerHTML = list.map(a => {
+        const pct = (a.total / maxV) * 100;
+        const barCol = a.isMelee ? "#94a3b8" : "#dc2626";
+        const topP = a.topPlayers.map(x => x.player + " " + fmtNum(x.total)).join("、");
+        const info = a.abInfo;
+        const nameHtml = info
+          ? '<span class="ab-tip font-semibold text-[#111827]" data-ab-tip="' + esc(a.name) + '">' + esc(a.name) + '</span><div class="text-[11px] ink-muted truncate">' + esc(info.mob) + '</div>'
+          : '<div class="font-semibold text-[#475569]">' + esc(a.name) + '</div>';
+        return '<div class="grid grid-cols-1 sm:grid-cols-[190px_1fr_90px] items-center gap-2 sm:gap-3 text-xs py-1">' +
+          '<div class="min-w-0">' + nameHtml + '</div>' +
+          '<div><div class="h-4 rounded-md bg-[#f3f4f6] overflow-hidden"><div class="h-4 rounded-md" style="width:' + pct + '%; background:' + barCol + '; opacity:' + (a.isMelee ? '0.65' : '0.85') + '"></div></div><div class="text-xs ink-muted mt-0.5 truncate">' + esc(topP) + '</div></div>' +
+          '<div class="text-right font-mono tabular-nums font-bold text-[#111827]">' + fmtNum(a.total) + '</div>' +
+        '</div>';
+      }).join("");
+      bindTooltips(el);
+    }
+
+    function renderUtilTables() {
+      const iBody = document.getElementById("interrupts-tbody");
+      if (iBody) {
+        iBody.innerHTML = RUN.interruptAbilities.map(a =>
+          '<tr class="row-hover ' + (a.priority === 'low' ? 'row-muted' : '') + '">' +
+            '<td class="py-2 px-3"><span class="ab-tip font-semibold text-[#111827]" data-ab-tip="' + esc(a.name) + '">' + esc(a.name) + '</span><span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold ' + (a.priority === 'high' ? 'badge-danger' : a.priority === 'low' ? 'badge-skip' : 'badge-mid') + '">' + esc(a.tag) + '</span><div class="text-[11px] ink-muted mt-0.5">' + esc(a.mob) + '</div></td>' +
+            '<td class="py-2 px-3 text-right font-mono text-[#15803d] font-semibold">' + (a.interrupted || '-') + '</td>' +
+            '<td class="py-2 px-3 text-right font-mono ' + (a.missed && a.priority === 'high' ? 'text-[#dc2626] font-bold' : 'ink-faint') + '">' + (a.missed || '-') + '</td>' +
+            '<td class="py-2 px-3 ink-muted">' + (a.byPlayer.slice(0, 4).map(x => esc(x.name) + '(' + x.total + ')').join('、') || '-') + '</td>' +
+          '</tr>'
+        ).join("");
+        bindTooltips(iBody);
+      }
+      const dBody = document.getElementById("dispels-tbody");
+      if (dBody) {
+        dBody.innerHTML = RUN.dispelAbilities.map(a =>
+          '<tr class="row-hover ' + (a.priority === 'low' ? 'row-muted' : '') + '">' +
+            '<td class="py-2 px-3"><span class="ab-tip font-semibold text-[#111827]" data-ab-tip="' + esc(a.name) + '">' + esc(a.name) + '</span><span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold ' + (a.priority === 'high' ? 'badge-danger' : a.priority === 'low' ? 'badge-skip' : 'badge-mid') + '">' + esc(a.tag) + '</span><div class="text-[11px] ink-muted mt-0.5">' + esc(a.mob) + '</div></td>' +
+            '<td class="py-2 px-3 text-right font-mono text-[#15803d] font-semibold">' + (a.dispelled || '-') + '</td>' +
+            '<td class="py-2 px-3 text-right font-mono ' + (a.missed && a.priority === 'high' ? 'text-[#dc2626] font-bold' : 'ink-faint') + '">' + (a.missed || '-') + '</td>' +
+            '<td class="py-2 px-3 ink-muted">' + (a.byPlayer.slice(0, 4).map(x => esc(x.name) + '(' + x.total + ')').join('、') || '-') + '</td>' +
+          '</tr>'
+        ).join("");
+        bindTooltips(dBody);
+      }
+    }
+
+    function renderInsights() {
+      document.getElementById("insights-grid").innerHTML = RUN.insights.map((c, idx) =>
+        '<div class="surface-card-white rounded-xl p-4 flex gap-3.5">' +
+          '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 bg-[#0f3a2a] text-[#a3e635]">' + (idx + 1) + '</div>' +
+          '<div class="min-w-0"><h3 class="text-sm font-bold text-[#111827]">' + esc(c.title) + '</h3><p class="text-xs ink-muted mt-1 leading-relaxed">' + esc(c.body) + '</p></div>' +
+        '</div>'
+      ).join("");
+    }
+
+    function renderDeathLog() {
+      const list = getFilteredDeaths();
+      const hasF = state.cause !== "ALL" || state.player !== "ALL";
+      document.getElementById("reset-filters-btn").classList.toggle("hidden", !hasF);
+      document.getElementById("death-log-count").textContent = "顯示 " + list.length + " 筆（目前範圍共 " + getScopedDeaths().length + " 筆）";
+      const tbody = document.getElementById("death-log-tbody");
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-[#15803d] font-semibold">本篩選範圍無死亡紀錄！</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(d => {
+        const hasAb = d.abInfo && d.kb !== '近戰攻擊' && d.kb !== '環境／重置死亡';
+        const kbHtml = hasAb ? '<span class="ab-tip font-semibold text-[#111827]" data-ab-tip="' + esc(d.kb) + '">' + esc(d.kb) + '</span>' : '<span class="font-semibold text-[#111827]">' + esc(d.kb) + '</span>';
+        const fBadge = d.forensic ? '<div class="mt-1"><span class="px-1.5 py-0.5 rounded text-[11px] font-semibold ' + d.forensic.badgeClass + '">' + esc(d.forensic.tag) + '</span></div>' : '';
+        const fDet = d.forensic ? '<div class="text-[11px] text-[#92400e] bg-[#fffbeb] border border-[#fde68a] rounded px-2 py-1 mt-1 font-sans">鑑識：' + esc(d.forensic.reason) + '</div>' : '';
+        return '<tr id="row-' + d.id + '" class="row-hover ' + (state.hiId === d.id ? 'row-highlight' : '') + '">' +
+          '<td class="py-2 px-3 whitespace-nowrap align-top"><span class="px-1.5 py-0.5 rounded text-[11px] font-semibold ' + (d.isKillPull ? 'badge-ok' : 'badge-danger') + '">#' + d.fid + (d.isKillPull ? ' 擊殺' : ' 滅團') + '</span></td>' +
+          '<td class="py-2 px-3 text-right font-mono tabular-nums font-semibold text-[#111827] whitespace-nowrap align-top">' + fmtT(d.timeSec) + '</td>' +
+          '<td class="py-2 px-3 whitespace-nowrap align-top"><span class="font-bold text-[#111827]">' + esc(d.player) + '</span><span class="ml-1 px-1.5 py-0.5 rounded text-xs badge-role">' + esc(d.role) + '</span></td>' +
+          '<td class="py-2 px-3 whitespace-nowrap align-top"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full inline-block" style="background:' + (lightColor[d.cause] || '#6b7280') + '"></span>' + kbHtml + '</span>' + fBadge + '</td>' +
+          '<td class="py-2 px-3 whitespace-nowrap ink-muted align-top">' + esc(d.source || '-') + '</td>' +
+          '<td class="py-2 px-3 font-mono ink-muted align-top">' + esc(d.detail) + fDet + '</td>' +
+        '</tr>';
+      }).join("");
+      bindTooltips(tbody);
+    }
+
+    function renderInteractive() { renderCausePills(); renderTimeline(); renderPlayers(); renderDeathLog(); }
+    initFilters(); renderCauseChart(); renderDmgTaken(); renderUtilTables(); renderInsights(); renderInteractive();
+  </script>
+</body>
+</html>

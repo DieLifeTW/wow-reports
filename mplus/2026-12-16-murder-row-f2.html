@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-16-兇殺路（+18 限時 +1）｜五人 M+ 戰報</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #ffffff; color: #1f2937; }
+    .hero-band { background-color: #0f3a2a; color: #ffffff; }
+    .hero-card { background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .hero-panel { background-color: rgba(7, 29, 21, 0.55); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .hero-muted { color: #a7c4b5; }
+    .hero-select { background-color: #0b2b1f; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .band-white { background-color: #ffffff; color: #1f2937; }
+    .band-sage { background-color: #eef4e2; color: #1f2937; }
+    .surface-card { background-color: #ffffff; border: 1px solid #d9e2ce; }
+    .surface-card-white { background-color: #ffffff; border: 1px solid #e5e7eb; }
+    .ink-muted { color: #52606d; }
+    .ink-faint { color: #9ca3af; }
+    .pill-btn { background-color: rgba(255, 255, 255, 0.08); color: #e2f5eb; border: 1px solid rgba(255, 255, 255, 0.16); transition: all 140ms ease; }
+    .pill-btn:hover { background-color: rgba(255, 255, 255, 0.16); }
+    .pill-btn.active { background-color: #a3e635; color: #0f3a2a; border-color: #a3e635; font-weight: 700; }
+    .badge-danger { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-warn { background-color: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .badge-ok { background-color: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .badge-skip { background-color: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb; }
+    .badge-mid { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
+    .badge-role { background-color: #edf2f7; color: #4b5563; }
+    .sortable-th { cursor: pointer; user-select: none; }
+    .sortable-th:hover { color: #111827; }
+    .sortable-th.sort-active { color: #111827; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: #7c3aed; }
+    .death-dot { transition: transform 120ms ease, opacity 120ms ease; }
+    .death-dot:hover { transform: translate(-50%, -50%) scale(1.45); z-index: 30; }
+    .row-highlight { background-color: #ede9fe !important; }
+    .row-hover:hover { background-color: #f8faf5; }
+    .row-muted { opacity: 0.72; background-color: #fafafa; }
+    .hairline { border-color: #e2e8dc; }
+    .ab-tip { border-bottom: 1px dashed #9ca3af; cursor: help; }
+    .ab-tip:hover { border-bottom-color: #0f3a2a; color: #0f3a2a; }
+    .parse-pill { display: inline-block; min-width: 24px; text-align: center; padding: 1px 5px; border-radius: 9999px; font-size: 11px; font-weight: 700; line-height: 1.3; margin-left: 5px; }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+
+  <!-- ==================== 1. HERO + KPI + 死亡時間軸 ==================== -->
+  <section class="hero-band">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-4 pb-3 border-b border-white/15">
+        <div class="flex flex-wrap items-center gap-2 hero-muted">
+          <a href="../" class="hover:text-white underline">總目錄</a>
+          <span>/</span>
+          <a href="./" class="hover:text-white underline">← 五人 M+ 目錄</a>
+          <span>/</span>
+          <span class="text-[#a3e635] font-semibold">2026-12-16-兇殺路（+18）</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="copy-page-url" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium">複製本頁連結</button>
+          <a href="https://tw.warcraftlogs.com/reports/VGBKpYx3m9Ryhav2?fight=2" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[#d9f99d] border border-[#a3e635]/40 bg-[#a3e635]/10 hover:bg-[#a3e635]/20 font-medium">WCL 原始報告 ↗</a>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <div class="flex flex-wrap items-center gap-2 text-xs hero-muted mb-2">
+          <span class="px-2.5 py-0.5 rounded-full font-semibold border bg-[#a3e635]/20 text-[#d9f99d] border-[#a3e635]/40">五人 M+｜+18 限時 +1</span>
+          <span>第 2 戰</span>
+          <span>·</span>
+          <span>平均裝等 334.4</span>
+          <span>·</span>
+          <span>小怪進度 101.37%（664/655）</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">2026-12-16-兇殺路</h1>
+        <p class="text-xs sm:text-sm hero-muted mt-1.5">陣容：沉默之殤(增強)、酸抽痛大正光(平衡)、抓狂中的(元素)、Hlin(防護)、傻黛(恢復)</p>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="hero-card rounded-xl p-4">
+          <div class="text-xs hero-muted">鑰石層數／結果</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-[#a3e635]">+18 <span class="text-base font-semibold">限時 +1</span></div>
+          <div class="text-xs hero-muted mt-1.5">耗時 32:17 · 評分 456.9</div>
+        </div>
+        <div class="hero-card rounded-xl p-4">
+          <div class="text-xs hero-muted">全隊死亡次數</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-[#fda4af]">7 <span class="text-sm font-normal hero-muted">次</span></div>
+          <div class="text-xs hero-muted mt-1.5">小怪進度 101.37%</div>
+        </div>
+        <div class="hero-card rounded-xl p-4">
+          <div class="text-xs hero-muted">全隊每秒輸出／補師治療</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-white">114.1<span class="text-sm font-normal hero-muted">萬/秒</span></div>
+          <div class="text-xs hero-muted mt-1.5">傻黛 每秒治療 17.9 萬</div>
+        </div>
+        <div class="hero-card rounded-xl p-4">
+          <div class="text-xs hero-muted">全隊斷法／驅散</div>
+          <div class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-[#67e8f9]">221 <span class="text-sm font-normal hero-muted">斷 / 35 驅</span></div>
+          <div class="text-xs hero-muted mt-1.5">依高層機制區分高危／可略過</div>
+        </div>
+      </div>
+
+      <!-- Interactive Death Timeline -->
+      <div class="hero-panel rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="cause-pills" class="flex flex-wrap gap-1.5"></div>
+          <select id="player-filter" class="hero-select text-xs px-2.5 py-1.5 rounded-lg shrink-0">
+            <option value="ALL">全部隊員 (5)</option>
+          </select>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold text-white">全程死亡時間軸（0:00 ～ 30:41）</h2>
+            <span class="text-xs hero-muted">懸停看死前明細與鑑識歸因 · 點圓點跳轉逐筆紀錄</span>
+          </div>
+          <div class="w-full overflow-x-auto pb-1">
+            <div class="min-w-[600px]">
+              <div id="timeline-axis" class="relative h-5 text-xs font-mono hero-muted border-b border-white/15 mb-2"></div>
+              <div id="timeline-track" class="relative h-12 flex items-center"></div>
+            </div>
+          </div>
+          <div id="timeline-legend" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2 pt-2.5 border-t border-white/10 text-xs hero-muted"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="tooltip" class="fixed hidden pointer-events-none z-50 max-w-sm px-3.5 py-2.5 rounded-xl text-xs bg-[#111827] text-white border border-white/20 shadow-2xl leading-relaxed"></div>
+
+  <!-- ==================== 2. 大家是怎麼死的（白底） ==================== -->
+  <section class="band-white border-b hairline">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-5">
+        <h2 class="text-xl font-bold text-[#111827]">大家是怎麼死的</h2>
+        <p class="text-xs ink-muted mt-1">依致死技能排行（懸停技能可查看施放怪物與機制說明；點擊技能可篩選時間軸與死亡紀錄）</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="cause-chart" class="lg:col-span-7 space-y-2.5"></div>
+        <div class="lg:col-span-5 surface-card-white rounded-xl p-4 space-y-2.5 text-xs leading-relaxed">
+          <div class="font-bold text-sm text-[#111827]">本場摘要</div>
+          <p class="ink-muted">限時 +1（32:17，小怪 101.37%），全隊 7 死（主因：煉獄潰擊 2死、惡魔之怒 2死）；斷法 221 次（高危 生命通道 漏 15），驅散 35 次。</p>
+          <div id="death-summary-bullets" class="space-y-1.5 ink-muted"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 五人綜合表現統計（淺鼠尾草綠，可排序 + WCL 排行色） ==================== -->
+  <section class="band-sage border-b hairline">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#111827]">五人綜合表現統計</h2>
+          <p class="text-xs ink-muted mt-1">點擊任意欄位標題排序；點擊隊員名稱可連動篩選時間軸與逐筆死亡紀錄</p>
+        </div>
+        <div class="text-xs ink-muted">
+          WCL 同層數（+18）同專精 Parse %：<span style="color:#b48900;font-weight:700">100金</span> · <span style="color:#d63384;font-weight:700">99粉</span> · <span style="color:#ea580c;font-weight:700">95–98橘</span> · <span style="color:#9333ea;font-weight:700">75–94紫</span> · <span style="color:#0070dd;font-weight:700">50–74藍</span> · <span style="color:#15803d;font-weight:700">25–49綠</span> · <span style="color:#6b7280;font-weight:700">&lt;25灰</span>
+        </div>
+      </div>
+      <div class="surface-card rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr id="players-thead" class="border-b hairline bg-[#f8faf5] ink-muted">
+                <th class="py-3 px-3 font-semibold">隊員</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th sort-active" data-sort="totalDamage">總傷害</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="dps">每秒輸出 (WCL%)</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="totalHealing">總治療</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="hps">每秒治療 (WCL%)</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="damageTaken">承受傷害</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="deaths">死亡</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="interrupts">斷法</th>
+                <th class="py-3 px-3 font-semibold text-right sortable-th" data-sort="dispels">驅散</th>
+              </tr>
+            </thead>
+            <tbody id="players-tbody" class="divide-y hairline bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 主要承受傷害來源排行（白底） ==================== -->
+  <section class="band-white border-b hairline">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-5">
+        <h2 class="text-xl font-bold text-[#111827]">主要承受傷害來源排行</h2>
+        <p class="text-xs ink-muted mt-1">列出全隊承傷最高的前 12 項技能與主要受擊成員；非近戰技能皆標註施放怪物，懸停技能可查看完整機制說明</p>
+      </div>
+      <div id="dmgtaken-chart" class="space-y-2.5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 關鍵斷法與驅散檢視（淺鼠尾草綠） ==================== -->
+  <section class="band-sage border-b hairline">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-5">
+        <h2 class="text-xl font-bold text-[#111827]">關鍵斷法與驅散檢視</h2>
+        <p class="text-xs ink-muted mt-1">依高層副本實戰優先級排序：高危必斷／必驅排最上方並以紅字警示，低優先／不需浪費 GCD 處理的技能標註「可略過」；懸停技能看施放怪物與機制</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="surface-card rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b hairline bg-[#f8faf5] font-bold text-sm text-[#111827]">斷法統計（高危優先排序）</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b hairline ink-muted">
+                  <th class="py-2.5 px-3 font-semibold">技能與施放怪物</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">成功斷</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">漏斷</th>
+                  <th class="py-2.5 px-3 font-semibold">主要負責隊員</th>
+                </tr>
+              </thead>
+              <tbody id="interrupts-tbody" class="divide-y hairline bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="surface-card rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b hairline bg-[#f8faf5] font-bold text-sm text-[#111827]">驅散與淨魔統計（高危優先排序）</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b hairline ink-muted">
+                  <th class="py-2.5 px-3 font-semibold">效果與施放怪物</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">已驅散</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">未驅散</th>
+                  <th class="py-2.5 px-3 font-semibold">主要負責隊員</th>
+                </tr>
+              </thead>
+              <tbody id="dispels-tbody" class="divide-y hairline bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 本場重點復盤（白底，2x2 行動卡） ==================== -->
+  <section class="band-white border-b hairline">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-5">
+        <h2 class="text-xl font-bold text-[#111827]">本場重點復盤與下次改進</h2>
+        <p class="text-xs ink-muted mt-1">依據死亡事件流鑑識、主要承傷與高危斷法／驅散優先權彙整（已排除低優先填充技能雜訊）</p>
+      </div>
+      <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. 逐筆死亡紀錄（淺鼠尾草綠） ==================== -->
+  <section class="band-sage">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-12">
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#111827]">逐筆死亡紀錄</h2>
+          <p id="death-log-count" class="text-xs ink-muted mt-1">與上方篩選器即時連動；非坦近戰死亡皆附事件流仇恨／走位鑑識</p>
+        </div>
+        <button id="reset-filters-btn" class="text-xs px-3 py-1 rounded-lg border border-[#cbd5c0] bg-white text-[#1f2937] hover:bg-[#f8faf5] font-medium hidden">重設篩選條件</button>
+      </div>
+      <div class="surface-card rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b hairline bg-[#f8faf5] ink-muted">
+                <th class="py-2.5 px-3 font-semibold text-right">#</th>
+                <th class="py-2.5 px-3 font-semibold text-right">時間</th>
+                <th class="py-2.5 px-3 font-semibold">隊員</th>
+                <th class="py-2.5 px-3 font-semibold">致死技能／鑑識歸因</th>
+                <th class="py-2.5 px-3 font-semibold">施放怪物</th>
+                <th class="py-2.5 px-3 font-semibold">死前傷害明細（最新在左）</th>
+              </tr>
+            </thead>
+            <tbody id="death-log-tbody" class="divide-y hairline bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 surface-card rounded-xl p-4 text-xs ink-muted space-y-1 leading-relaxed">
+        <div class="font-bold text-[#111827]">資料來源與分析口徑</div>
+        <p>• 資料來源：Warcraft Logs 報告 <a class="text-[#0f3a2a] font-semibold underline" href="https://tw.warcraftlogs.com/reports/VGBKpYx3m9Ryhav2?fight=2" target="_blank" rel="noopener noreferrer">VGBKpYx3m9Ryhav2（第 2 戰）</a>，所有副本、怪物與技能名稱皆取自台服原始戰鬥紀錄。</p>
+        <p>• 輸出／治療顏色：通關場次直接取自 WCL 官方單場報告排行（<code>report.rankings</code>）之<strong>同層數同專精 <code>bracketPercent</code></strong>，與 WCL 網頁版報告頁顯示完全一致；每秒數值以實際戰鬥時間計算。未通關場次無 WCL 排行則維持中性色顯示。</p>
+        <p>• 非坦近戰死亡：皆經 WCL 毫秒級戰鬥事件流（DamageDone / DamageTaken）比對開怪時序、坦克仇恨與陣亡時間，確認為過早出手、走位 ADD、開怪靠前或倒坦散怪。</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const RUN = {"id":"2026-12-16-murder-row-f2","date":"2026-12-16","code":"VGBKpYx3m9Ryhav2","fid":2,"dungeon":"兇殺路","title":"2026-12-16-兇殺路","keyLevel":"+18","keyLevelNum":18,"completed":true,"keystoneBonus":1,"resultLabel":"限時 +1","resultType":"timed","durationSec":1841,"keyTimeSec":1937.9,"fightStartMs":2371551,"avgIlvl":334.4,"rating":456.9,"enemyForces":{"reached":664,"required":655,"percent":101.37},"totalDeaths":7,"totalInterrupts":221,"totalDispels":35,"totalDps":1141153,"healerName":"傻黛","healerHps":178617,"players":[{"name":"沉默之殤","spec":"增強薩滿","role":"近戰","ilvl":332,"totalDamage":586364888,"dps":318500,"totalHealing":25616761,"hps":13914,"damageTaken":82055265,"deaths":0,"interrupts":63,"dispels":3,"dpsRank":{"pct":53,"overallPct":94,"parses":42268,"keyLevel":18},"hpsRank":{"pct":94,"overallPct":95,"parses":42268,"keyLevel":18},"wowClass":"Shaman"},{"name":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","ilvl":336,"totalDamage":573094725,"dps":311292,"totalHealing":7130821,"hps":3873,"damageTaken":81404046,"deaths":4,"interrupts":2,"dispels":2,"dpsRank":{"pct":48,"overallPct":97,"parses":80474,"keyLevel":18},"hpsRank":{"pct":2,"overallPct":96,"parses":80474,"keyLevel":18},"wowClass":"Druid"},{"name":"抓狂中的","spec":"元素薩滿","role":"遠程","ilvl":336,"totalDamage":518660291,"dps":281724,"totalHealing":27622408,"hps":15004,"damageTaken":90106742,"deaths":2,"interrupts":61,"dispels":2,"dpsRank":{"pct":12,"overallPct":89,"parses":208809,"keyLevel":18},"hpsRank":{"pct":98,"overallPct":90,"parses":208809,"keyLevel":18},"wowClass":"Shaman"},{"name":"Hlin","spec":"防護聖騎士","role":"坦克","ilvl":335,"totalDamage":329403137,"dps":178924,"totalHealing":169207527,"hps":91910,"damageTaken":225910086,"deaths":0,"interrupts":71,"dispels":8,"dpsRank":{"pct":77,"overallPct":97,"parses":178289,"keyLevel":18},"hpsRank":{"pct":67,"overallPct":97,"parses":178289,"keyLevel":18},"wowClass":"Paladin"},{"name":"傻黛","spec":"恢復薩滿","role":"補師","ilvl":333,"totalDamage":93363143,"dps":50713,"totalHealing":328837289,"hps":178617,"damageTaken":83117547,"deaths":1,"interrupts":24,"dispels":20,"dpsRank":{"pct":92,"overallPct":95,"parses":206993,"keyLevel":18},"hpsRank":{"pct":55,"overallPct":94,"parses":206993,"keyLevel":18},"wowClass":"Shaman"}],"deaths":[{"id":"d-1","order":1,"timeSec":223,"absMs":2594529,"player":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","kb":"魔化引爆","cause":"魔化引爆","source":"小小魔化龍鰻","windowDmg":1348756,"detail":"魔化引爆 53.5萬 ← 近戰攻擊 5.7萬 ← 魔化引爆 34.9萬","forensic":null,"abInfo":{"mob":"小小魔化龍鰻","tag":"亡語爆炸必躲","priority":"high","desc":"小魔化龍鰻死亡或蓄力後的大範圍魔能自爆，收尾前近戰務必拉開距離避免暴斃。"}},{"id":"d-2","order":2,"timeSec":1213.3,"absMs":3584887,"player":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","kb":"魔化之光","cause":"魔化之光","source":"軍團之斧","windowDmg":2430492,"detail":"魔化之光 23.3萬 ← 虛無污化護盾符文 0.1萬 ← 魔化之光 24.3萬","forensic":null,"abInfo":{"mob":"軍團之斧（三王）","tag":"轉火斧頭／必躲","priority":"high","desc":"三王召喚之軍團之斧釋放的高傷魔能射線／爆發，DPS 須第一時間轉火摧毀斧頭並避開路徑。"}},{"id":"d-3","order":3,"timeSec":1213.7,"absMs":3585254,"player":"抓狂中的","spec":"元素薩滿","role":"遠程","kb":"煉獄潰擊","cause":"煉獄潰擊","source":"軍團之斧","windowDmg":2689016,"detail":"煉獄潰擊 33.8萬 ← 魔化之光 23.3萬 ← 魔化之光 25.5萬","forensic":null,"abInfo":{"mob":"『殲滅者』薩索克斯（三王）","tag":"高傷砸擊必躲","priority":"high","desc":"三王與軍團之斧連動的高傷魔焰砸擊，看到落點紅圈立刻撤離並覆蓋個人減傷。"}},{"id":"d-4","order":4,"timeSec":1221.5,"absMs":3593047,"player":"傻黛","spec":"恢復薩滿","role":"補師","kb":"惡魔之怒","cause":"惡魔之怒","source":"『殲滅者』薩索克斯","windowDmg":3550005,"detail":"惡魔之怒 52.1萬 ← 煉獄潰擊 9.6萬 ← 煉獄潰擊 9.0萬","forensic":null,"abInfo":{"mob":"憤怒守衛撕掠者","tag":"高危必斷／可安撫","priority":"high","desc":"大幅強化惡魔攻速與傷害的激怒讀條，坦克硬扛極痛；必須打斷或由德魯伊／獵人立即安撫。"}},{"id":"d-5","order":5,"timeSec":1278.6,"absMs":3650200,"player":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","kb":"惡魔之怒","cause":"惡魔之怒","source":"『殲滅者』薩索克斯","windowDmg":1733483,"detail":"惡魔之怒 56.6萬 ← 煉獄潰擊 10.6萬 ← 煉獄潰擊 10.6萬","forensic":null,"abInfo":{"mob":"憤怒守衛撕掠者","tag":"高危必斷／可安撫","priority":"high","desc":"大幅強化惡魔攻速與傷害的激怒讀條，坦克硬扛極痛；必須打斷或由德魯伊／獵人立即安撫。"}},{"id":"d-6","order":6,"timeSec":1279.3,"absMs":3650849,"player":"抓狂中的","spec":"元素薩滿","role":"遠程","kb":"煉獄潰擊","cause":"煉獄潰擊","source":"『殲滅者』薩索克斯","windowDmg":1454195,"detail":"煉獄潰擊 10.2萬 ← 惡魔之怒 59.1萬 ← 煉獄潰擊 10.2萬","forensic":null,"abInfo":{"mob":"『殲滅者』薩索克斯（三王）","tag":"高傷砸擊必躲","priority":"high","desc":"三王與軍團之斧連動的高傷魔焰砸擊，看到落點紅圈立刻撤離並覆蓋個人減傷。"}},{"id":"d-7","order":7,"timeSec":1437.7,"absMs":3809286,"player":"酸抽痛大正光","spec":"平衡德魯伊","role":"遠程","kb":"魔化火焰爆發","cause":"魔化火焰爆發","source":"無拘小鬼","windowDmg":1261354,"detail":"魔化火焰爆發 15.7萬 ← 魔化火焰爆發 15.7萬 ← 魔化火焰爆發 15.7萬","forensic":null,"abInfo":{"mob":"無拘小鬼／狂野小鬼","tag":"可略過","priority":"low","desc":"大量小鬼群高頻齊射的火焰箭（單場可達數百次），實戰應以群控與快速 AOE 融掉小鬼，絕不應把單體漏斷次數列為失誤！"}}],"topDamageTaken":[{"name":"近戰攻擊","total":130242877,"isMelee":true,"topPlayers":[{"player":"Hlin","total":130242877}],"abInfo":null},{"name":"灼熱魔焰","total":50980155,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":12205474},{"player":"抓狂中的","total":11371981},{"player":"傻黛","total":10414169}],"abInfo":{"mob":"莉希爾‧燼怒（尾王）／魔火機制","tag":"全團持續高壓","priority":"high","desc":"高強度魔化火焰持續壓血，後半段壓力極大，補師與隊員須排好減傷與團隊大招。"}},{"name":"魔化火焰爆發","total":28211727,"isMelee":false,"topPlayers":[{"player":"Hlin","total":11494199},{"player":"傻黛","total":6192478},{"player":"抓狂中的","total":5520264}],"abInfo":{"mob":"無拘小鬼／狂野小鬼","tag":"可略過","priority":"low","desc":"大量小鬼群高頻齊射的火焰箭（單場可達數百次），實戰應以群控與快速 AOE 融掉小鬼，絕不應把單體漏斷次數列為失誤！"}},{"name":"灌魔貨物","total":23343903,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":6167741},{"player":"抓狂中的","total":6102979},{"player":"沉默之殤","total":5675847}],"abInfo":{"mob":"巨型魔龍／走私貨物","tag":"亡語／場地爆炸","priority":"high","desc":"怪物陣亡或觸發時引爆的大範圍魔能爆炸，倒怪前近戰務必拉開安全距離。"}},{"name":"暗影撕咬","total":17310109,"isMelee":false,"topPlayers":[{"player":"Hlin","total":17310109}],"abInfo":{"mob":"惡魔犬／暗影怪","tag":"重擊傷害","priority":"normal","desc":"高額暗影單體撕咬，坦克與近戰留意血線。"}},{"name":"劍刃之舞","total":15315125,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":5464699},{"player":"傻黛","total":5003060},{"player":"沉默之殤","total":4847366}],"abInfo":{"mob":"贊恩‧刃愁（二王）","tag":"全團高速斬擊","priority":"high","desc":"二王高頻物理範圍斬擊，須交減傷與補師群抬。"}},{"name":"惡魔狂亂","total":10963112,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":5562920},{"player":"抓狂中的","total":5400192}],"abInfo":{"mob":"薩蘇克斯（三王）／惡魔大怪","tag":"高壓物理爆發","priority":"normal","desc":"強化攻擊頻率與傷害，坦克預留減傷並快速轉火召喚斧頭。"}},{"name":"狂舞殘殺","total":10187886,"isMelee":false,"topPlayers":[{"player":"抓狂中的","total":5421485},{"player":"沉默之殤","total":4766401}],"abInfo":{"mob":"贊恩‧刃愁（二王）","tag":"必躲視角／高壓爆發","priority":"high","desc":"二王招牌必殺階段，配合「連環謀殺」躲到貨物後方卡視角並開啟減傷保命。"}},{"name":"混沌彈幕","total":9597436,"isMelee":false,"topPlayers":[{"player":"Hlin","total":9597436}],"abInfo":{"mob":"克絲提雅‧法心（一王）","tag":"無法常規斷／減傷走位","intTag":"無法常規斷","priority":"low","desc":"一王階段性發射的多重魔化彈幕，屬走位與減傷處理機制，WCL 斷法表統計未斷屬正常現象。"}},{"name":"魔化飛彈","total":5721258,"isMelee":false,"topPlayers":[{"player":"傻黛","total":5721258}],"abInfo":{"mob":"魔能法師","tag":"單體高頻飛彈","priority":"normal","desc":"魔能法師連續引導的火焰飛彈，單場施法次數極多；保留主斷給高危技後，優先靠群控打斷或餘裕補斷。"}},{"name":"褻瀆猛擊","total":5029169,"isMelee":false,"topPlayers":[{"player":"酸抽痛大正光","total":5029169}],"abInfo":{"mob":"薩蘇克斯（三王）／軍團衛兵","tag":"頭前／坦克重擊","priority":"normal","desc":"高傷物理與致死減療打擊，坦克開主動減傷並背對人群。"}}],"interruptAbilities":[{"name":"生命通道","begun":0,"interrupted":9,"missed":15,"byPlayer":[{"name":"Hlin","total":4},{"name":"沉默之殤","total":3},{"name":"抓狂中的","total":1},{"name":"傻黛","total":1}],"mob":"墮落術士／惡魔施法者","tag":"高危必斷","priority":"high","desc":"替敵方大量回復血量，拖慢 34 分鐘緊湊限時，必須打斷。"},{"name":"魔化風暴","begun":0,"interrupted":9,"missed":10,"byPlayer":[{"name":"Hlin","total":4},{"name":"抓狂中的","total":2},{"name":"酸抽痛大正光","total":1},{"name":"沉默之殤","total":1},{"name":"傻黛","total":1}],"mob":"克絲提雅鏡像（一王）","tag":"最高必斷／群控秒殺","priority":"high","desc":"一王招出的鏡像施放高傷魔化風暴，只要即時斷法或吃任何硬控即可直接摧毀鏡像。"},{"name":"混沌箭","begun":18,"interrupted":13,"missed":5,"byPlayer":[{"name":"Hlin","total":7},{"name":"沉默之殤","total":5},{"name":"傻黛","total":1}],"mob":"莉希爾‧燼怒（尾王）","tag":"高危必斷","priority":"high","desc":"尾王對隨機目標讀條超高傷混沌箭，高層必排專人輪斷，漏斷極易秒殺脆皮。"},{"name":"刻薄評價","begun":3,"interrupted":3,"missed":3,"byPlayer":[{"name":"抓狂中的","total":1},{"name":"Hlin","total":1},{"name":"傻黛","total":1}],"mob":"重量級評論家","tag":"高危必斷","priority":"high","desc":"對隊員施加高傷負面打擊與干擾，應納入斷法順位。"},{"name":"惡魔之怒","begun":35,"interrupted":30,"missed":2,"byPlayer":[{"name":"Hlin","total":10},{"name":"抓狂中的","total":9},{"name":"沉默之殤","total":7},{"name":"傻黛","total":4}],"mob":"憤怒守衛撕掠者","tag":"高危必斷／可安撫","priority":"high","desc":"大幅強化惡魔攻速與傷害的激怒讀條，坦克硬扛極痛；必須打斷或由德魯伊／獵人立即安撫。"},{"name":"誘惑","begun":9,"interrupted":8,"missed":0,"byPlayer":[{"name":"Hlin","total":4},{"name":"沉默之殤","total":3},{"name":"抓狂中的","total":1}],"mob":"魅惑薩亞德","tag":"最高必斷","priority":"high","desc":"魅惑一名隊員使其失控，高層放出來極易害補師或坦克斷檔，必須 100% 打斷或群控。"},{"name":"魔化飛彈","begun":0,"interrupted":30,"missed":94,"byPlayer":[{"name":"Hlin","total":15},{"name":"沉默之殤","total":8},{"name":"抓狂中的","total":4},{"name":"傻黛","total":3}],"mob":"魔能法師","tag":"單體高頻飛彈","priority":"normal","desc":"魔能法師連續引導的火焰飛彈，單場施法次數極多；保留主斷給高危技後，優先靠群控打斷或餘裕補斷。"},{"name":"魔化火焰爆發","begun":441,"interrupted":118,"missed":270,"byPlayer":[{"name":"抓狂中的","total":43},{"name":"沉默之殤","total":36},{"name":"Hlin","total":26},{"name":"傻黛","total":13}],"mob":"無拘小鬼／狂野小鬼","tag":"可略過","priority":"low","desc":"大量小鬼群高頻齊射的火焰箭（單場可達數百次），實戰應以群控與快速 AOE 融掉小鬼，絕不應把單體漏斷次數列為失誤！"},{"name":"混沌彈幕","begun":16,"interrupted":1,"missed":15,"byPlayer":[{"name":"酸抽痛大正光","total":1}],"mob":"克絲提雅‧法心（一王）","tag":"無法常規斷","priority":"low","desc":"一王階段性發射的多重魔化彈幕，屬走位與減傷處理機制，WCL 斷法表統計未斷屬正常現象。"}],"dispelAbilities":[{"name":"擰心毒藥","begun":8,"dispelled":6,"missed":2,"byPlayer":[{"name":"Hlin","total":4},{"name":"傻黛","total":2}],"mob":"街頭潛行者","tag":"高危解毒","priority":"high","desc":"高壓劇毒減益，騎士／薩滿／德魯伊應即時解毒以減輕血線壓力。"},{"name":"侵蝕噴吐","begun":7,"dispelled":7,"missed":0,"byPlayer":[{"name":"傻黛","total":7}],"mob":"巨型魔龍／啃咬（一王寵物）","tag":"高危必驅","priority":"high","desc":"高額腐蝕魔法 DoT 與易傷，補師必須第一時間驅散。"},{"name":"魔化癲狂","begun":1,"dispelled":7,"missed":0,"byPlayer":[{"name":"沉默之殤","total":3},{"name":"抓狂中的","total":2},{"name":"傻黛","total":2}],"mob":"魔能法師","tag":"進攻淨魔","priority":"high","desc":"大幅提高魔能法師施法速度與傷害的魔法增益，薩滿／牧師／法師應立即淨魔或偷取。"},{"name":"侵蝕噴吐","begun":5,"dispelled":5,"missed":0,"byPlayer":[{"name":"傻黛","total":5}],"mob":"巨型魔龍／啃咬（一王寵物）","tag":"高危必驅","priority":"high","desc":"高額腐蝕魔法 DoT 與易傷，補師必須第一時間驅散。"},{"name":"末日詛咒","begun":4,"dispelled":4,"missed":0,"byPlayer":[{"name":"傻黛","total":4}],"mob":"墮落術士","tag":"詛咒必驅","priority":"high","desc":"倒數結束造成巨額暗影爆發的詛咒，隊內解詛咒職業務必立刻清除。"},{"name":"擰心毒藥","begun":4,"dispelled":4,"missed":0,"byPlayer":[{"name":"Hlin","total":4}],"mob":"街頭潛行者","tag":"高危解毒","priority":"high","desc":"高壓劇毒減益，騎士／薩滿／德魯伊應即時解毒以減輕血線壓力。"},{"name":"惡魔之怒","begun":1,"dispelled":2,"missed":0,"byPlayer":[{"name":"酸抽痛大正光","total":2}],"mob":"憤怒守衛撕掠者","tag":"高危必斷／可安撫","priority":"high","desc":"大幅強化惡魔攻速與傷害的激怒讀條，坦克硬扛極痛；必須打斷或由德魯伊／獵人立即安撫。"}],"wclUrl":"https://tw.warcraftlogs.com/reports/VGBKpYx3m9Ryhav2?fight=2","path":"mplus/2026-12-16-murder-row-f2.html","abilityMap":{"誘惑":{"mob":"魅惑薩亞德","tag":"最高必斷","priority":"high","desc":"魅惑一名隊員使其失控，高層放出來極易害補師或坦克斷檔，必須 100% 打斷或群控。"},"惡魔之怒":{"mob":"憤怒守衛撕掠者","tag":"高危必斷／可安撫","priority":"high","desc":"大幅強化惡魔攻速與傷害的激怒讀條，坦克硬扛極痛；必須打斷或由德魯伊／獵人立即安撫。"},"魔化風暴":{"mob":"克絲提雅鏡像（一王）","tag":"最高必斷／群控秒殺","priority":"high","desc":"一王招出的鏡像施放高傷魔化風暴，只要即時斷法或吃任何硬控即可直接摧毀鏡像。"},"混沌箭":{"mob":"莉希爾‧燼怒（尾王）","tag":"高危必斷","priority":"high","desc":"尾王對隨機目標讀條超高傷混沌箭，高層必排專人輪斷，漏斷極易秒殺脆皮。"},"生命通道":{"mob":"墮落術士／惡魔施法者","tag":"高危必斷","priority":"high","desc":"替敵方大量回復血量，拖慢 34 分鐘緊湊限時，必須打斷。"},"刻薄評價":{"mob":"重量級評論家","tag":"高危必斷","priority":"high","desc":"對隊員施加高傷負面打擊與干擾，應納入斷法順位。"},"魔化飛彈":{"mob":"魔能法師","tag":"單體高頻飛彈","priority":"normal","desc":"魔能法師連續引導的火焰飛彈，單場施法次數極多；保留主斷給高危技後，優先靠群控打斷或餘裕補斷。"},"魔化火焰爆發":{"mob":"無拘小鬼／狂野小鬼","tag":"可略過","priority":"low","desc":"大量小鬼群高頻齊射的火焰箭（單場可達數百次），實戰應以群控與快速 AOE 融掉小鬼，絕不應把單體漏斷次數列為失誤！"},"混沌彈幕":{"mob":"克絲提雅‧法心（一王）","tag":"無法常規斷／減傷走位","intTag":"無法常規斷","priority":"low","desc":"一王階段性發射的多重魔化彈幕，屬走位與減傷處理機制，WCL 斷法表統計未斷屬正常現象。"},"擰心毒藥":{"mob":"街頭潛行者","tag":"高危解毒","priority":"high","desc":"高壓劇毒減益，騎士／薩滿／德魯伊應即時解毒以減輕血線壓力。"},"侵蝕噴吐":{"mob":"巨型魔龍／啃咬（一王寵物）","tag":"高危必驅","priority":"high","desc":"高額腐蝕魔法 DoT 與易傷，補師必須第一時間驅散。"},"末日詛咒":{"mob":"墮落術士","tag":"詛咒必驅","priority":"high","desc":"倒數結束造成巨額暗影爆發的詛咒，隊內解詛咒職業務必立刻清除。"},"魔化癲狂":{"mob":"魔能法師","tag":"進攻淨魔","priority":"high","desc":"大幅提高魔能法師施法速度與傷害的魔法增益，薩滿／牧師／法師應立即淨魔或偷取。"},"灼熱魔焰":{"mob":"莉希爾‧燼怒（尾王）／魔火機制","tag":"全團持續高壓","priority":"high","desc":"高強度魔化火焰持續壓血，後半段壓力極大，補師與隊員須排好減傷與團隊大招。"},"灌魔貨物":{"mob":"巨型魔龍／走私貨物","tag":"亡語／場地爆炸","priority":"high","desc":"怪物陣亡或觸發時引爆的大範圍魔能爆炸，倒怪前近戰務必拉開安全距離。"},"暗影撕咬":{"mob":"惡魔犬／暗影怪","tag":"重擊傷害","priority":"normal","desc":"高額暗影單體撕咬，坦克與近戰留意血線。"},"劍刃之舞":{"mob":"贊恩‧刃愁（二王）","tag":"全團高速斬擊","priority":"high","desc":"二王高頻物理範圍斬擊，須交減傷與補師群抬。"},"狂舞殘殺":{"mob":"贊恩‧刃愁（二王）","tag":"必躲視角／高壓爆發","priority":"high","desc":"二王招牌必殺階段，配合「連環謀殺」躲到貨物後方卡視角並開啟減傷保命。"},"惡魔狂亂":{"mob":"薩蘇克斯（三王）／惡魔大怪","tag":"高壓物理爆發","priority":"normal","desc":"強化攻擊頻率與傷害，坦克預留減傷並快速轉火召喚斧頭。"},"褻瀆猛擊":{"mob":"薩蘇克斯（三王）／軍團衛兵","tag":"頭前／坦克重擊","priority":"normal","desc":"高傷物理與致死減療打擊，坦克開主動減傷並背對人群。"},"魔化引爆":{"mob":"小小魔化龍鰻","tag":"亡語爆炸必躲","priority":"high","desc":"小魔化龍鰻死亡或蓄力後的大範圍魔能自爆，收尾前近戰務必拉開距離避免暴斃。"},"魔化之光":{"mob":"軍團之斧（三王）","tag":"轉火斧頭／必躲","priority":"high","desc":"三王召喚之軍團之斧釋放的高傷魔能射線／爆發，DPS 須第一時間轉火摧毀斧頭並避開路徑。"},"煉獄潰擊":{"mob":"『殲滅者』薩索克斯（三王）","tag":"高傷砸擊必躲","priority":"high","desc":"三王與軍團之斧連動的高傷魔焰砸擊，看到落點紅圈立刻撤離並覆蓋個人減傷。"}},"insights":[{"title":"止血 20:13 關鍵崩盤波段（連死 3 人）","body":"本場在 20:13～20:21 集中陣亡 3 人（酸抽痛大正光、抓狂中的、傻黛），頭號致死招式為「煉獄潰擊」（2 死）。此波務必預留團隊減傷、控場鍊與個人自保。"},{"title":"高壓承傷來源：「灼熱魔焰」5098.0萬","body":"扣除近戰普攻後，全隊承傷最高為「灼熱魔焰」（莉希爾‧燼怒（尾王）／魔火機制） 5098.0萬，其次為「魔化火焰爆發」（無拘小鬼／狂野小鬼） 2821.2萬。高強度魔化火焰持續壓血，後半段壓力極大，補師與隊員須排好減傷與團隊大招。"},{"title":"補齊高危必斷：「生命通道」漏斷 15 次","body":"「生命通道」（墮落術士／惡魔施法者）屬本副本高優先必斷技，全場共出現 24 次、仍有 15 次漏斷。輸出端 酸抽痛大正光(2次) 可多協防群控或補斷。"},{"title":"高危驅散到位、路線節奏流暢（小怪 101.37%）","body":"本場以 32:17 達成 限時 +1（評分 456.9），全隊每秒輸出合計 114.1 萬、高危驅散處理良好（共 35 次）。"}],"summaryText":"限時 +1（32:17，小怪 101.37%），全隊 7 死（主因：煉獄潰擊 2死、惡魔之怒 2死）；斷法 221 次（高危 生命通道 漏 15），驅散 35 次。"};
+    const PALETTE_HERO = ["#fb7185", "#fb923c", "#38bdf8", "#facc15", "#c084fc", "#4ade80", "#e879f9", "#ffffff", "#94a3b8"];
+    const PALETTE_LIGHT = ["#dc2626", "#ea580c", "#0284c7", "#ca8a04", "#7c3aed", "#15803d", "#c026d3", "#475569", "#6b7280"];
+
+    const uniqueCauses = [...new Set(RUN.deaths.map(d => d.cause))];
+    const heroColor = {};
+    const lightColor = {};
+    uniqueCauses.forEach((c, i) => {
+      heroColor[c] = PALETTE_HERO[i % PALETTE_HERO.length];
+      lightColor[c] = PALETTE_LIGHT[i % PALETTE_LIGHT.length];
+    });
+
+    const state = { cause: "ALL", player: "ALL", sortKey: "totalDamage", sortDir: -1, hiId: null };
+
+    const fmtT = (sec) => {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ":" + String(s).padStart(2, "0");
+    };
+    const fmtNum = (n) => {
+      if (!n) return "-";
+      if (n >= 100000000) return (n / 100000000).toFixed(2) + "億";
+      return (n / 10000).toFixed(1) + "萬";
+    };
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    function wclStyle(pct) {
+      if (pct == null) return { fg: "#1f2937", bg: "#f3f4f6", border: "#e5e7eb", label: "" };
+      if (pct >= 100) return { fg: "#9a6b00", bg: "#fef9c3", border: "#fde047", label: "傳奇金" };
+      if (pct >= 99)  return { fg: "#be185d", bg: "#fce7f3", border: "#f9a8d4", label: "粉" };
+      if (pct >= 95)  return { fg: "#c2410c", bg: "#ffedd5", border: "#fdba74", label: "橘" };
+      if (pct >= 75)  return { fg: "#7e22ce", bg: "#f3e8ff", border: "#d8b4fe", label: "紫" };
+      if (pct >= 50)  return { fg: "#0369a1", bg: "#e0f2fe", border: "#7dd3fc", label: "藍" };
+      if (pct >= 25)  return { fg: "#15803d", bg: "#dcfce7", border: "#86efac", label: "綠" };
+      return { fg: "#4b5563", bg: "#f3f4f6", border: "#d1d5db", label: "灰" };
+    }
+
+    function getFilteredDeaths() {
+      return RUN.deaths.filter(d => {
+        if (state.cause !== "ALL" && d.cause !== state.cause) return false;
+        if (state.player !== "ALL" && d.player !== state.player) return false;
+        return true;
+      });
+    }
+
+    const copyBtn = document.getElementById("copy-page-url");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          copyBtn.textContent = "已複製連結 ✓";
+          setTimeout(() => { copyBtn.textContent = "複製本頁連結"; }, 1600);
+        });
+      });
+    }
+
+    const tooltipEl = document.getElementById("tooltip");
+    function showRawTip(ev, html) {
+      tooltipEl.innerHTML = html;
+      tooltipEl.classList.remove("hidden");
+      moveTip(ev);
+    }
+    function moveTip(ev) {
+      let x = ev.clientX + 14, y = ev.clientY + 14;
+      const w = Math.min(360, tooltipEl.offsetWidth || 300);
+      const h = tooltipEl.offsetHeight || 110;
+      if (x + w + 12 > window.innerWidth) x = ev.clientX - w - 14;
+      if (y + h + 12 > window.innerHeight) y = ev.clientY - h - 14;
+      tooltipEl.style.left = Math.max(8, x) + "px";
+      tooltipEl.style.top = Math.max(8, y) + "px";
+    }
+    function hideTip() { tooltipEl.classList.add("hidden"); }
+
+    function showDeathTip(ev, d) {
+      let html =
+        '<div class="font-semibold text-white">' + esc(d.player) + ' <span class="font-normal text-[#9ca3af]">(' + esc(d.spec) + ')</span></div>' +
+        '<div class="text-[#d1d5db] mt-0.5">' + fmtT(d.timeSec) + ' · <span class="font-semibold text-[#a3e635]">' + esc(d.kb) + '</span>' + (d.source ? '（' + esc(d.source) + '）' : '') + '</div>' +
+        '<div class="mt-1 font-mono text-[#cbd5e1]">' + esc(d.detail) + '</div>';
+      if (d.forensic) {
+        html += '<div class="mt-1.5 pt-1.5 border-t border-white/15 text-[#fde68a]"><span class="font-bold">事件鑑識：' + esc(d.forensic.tag) + '</span><br/>' + esc(d.forensic.reason) + '</div>';
+      } else if (d.abInfo) {
+        html += '<div class="mt-1.5 pt-1.5 border-t border-white/15 text-[#cbd5e1]"><span class="text-[#a3e635] font-semibold">' + esc(d.abInfo.tag) + '</span> · ' + esc(d.abInfo.desc) + '</div>';
+      }
+      showRawTip(ev, html);
+    }
+
+    function bindTooltips(root) {
+      root.querySelectorAll("[data-ab-tip]").forEach(el => {
+        el.addEventListener("mouseenter", ev => {
+          const name = el.dataset.abTip;
+          const info = RUN.abilityMap[name] || null;
+          if (!info) return;
+          const prioBadge = info.priority === "high"
+            ? '<span class="px-1.5 py-0.5 rounded bg-[#dc2626] text-white font-semibold ml-1">' + esc(info.tag) + '</span>'
+            : info.priority === "low"
+              ? '<span class="px-1.5 py-0.5 rounded bg-[#4b5563] text-[#e5e7eb] font-semibold ml-1">' + esc(info.tag) + '</span>'
+              : '<span class="px-1.5 py-0.5 rounded bg-[#2563eb] text-white font-semibold ml-1">' + esc(info.tag) + '</span>';
+          const html =
+            '<div class="flex items-center flex-wrap gap-1"><span class="font-bold text-[#a3e635]">' + esc(name) + '</span>' + prioBadge + '</div>' +
+            '<div class="text-[#cbd5e1] mt-1">施放來源：<span class="text-white font-semibold">' + esc(info.mob) + '</span></div>' +
+            '<div class="text-[#e5e7eb] mt-1">' + esc(info.desc) + '</div>';
+          showRawTip(ev, html);
+        });
+        el.addEventListener("mousemove", moveTip);
+        el.addEventListener("mouseleave", hideTip);
+      });
+
+      root.querySelectorAll("[data-wcl-tip]").forEach(el => {
+        el.addEventListener("mouseenter", ev => {
+          showRawTip(ev, el.dataset.wclTip);
+        });
+        el.addEventListener("mousemove", moveTip);
+        el.addEventListener("mouseleave", hideTip);
+      });
+    }
+
+    function initFilters() {
+      const sel = document.getElementById("player-filter");
+      RUN.players.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.name;
+        opt.textContent = p.name + "（" + p.role + " · 死 " + p.deaths + "）";
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", () => { state.player = sel.value; renderInteractive(); });
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.cause = "ALL"; state.player = "ALL"; sel.value = "ALL";
+        renderInteractive();
+      });
+    }
+
+    function renderCausePills() {
+      const counts = {};
+      RUN.deaths.forEach(d => { counts[d.cause] = (counts[d.cause] || 0) + 1; });
+      const ordered = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const el = document.getElementById("cause-pills");
+      el.innerHTML = "";
+      const add = (k, label, cnt) => {
+        const btn = document.createElement("button");
+        btn.className = "pill-btn px-2.5 py-1 rounded-full text-xs " + (state.cause === k ? "active" : "");
+        btn.innerHTML = esc(label) + ' <span class="opacity-80 font-mono tabular-nums">' + cnt + "</span>";
+        btn.addEventListener("click", () => { state.cause = k; renderInteractive(); });
+        el.appendChild(btn);
+      };
+      add("ALL", "全部死因", RUN.deaths.length);
+      ordered.forEach(([c, cnt]) => add(c, c, cnt));
+    }
+
+    function renderTimeline() {
+      const axis = document.getElementById("timeline-axis");
+      const track = document.getElementById("timeline-track");
+      const legend = document.getElementById("timeline-legend");
+      const maxS = Math.max(60, RUN.durationSec);
+      const step = maxS > 1200 ? 300 : maxS > 600 ? 180 : 60;
+      let axisHtml = "";
+      for (let t = 0; t <= maxS; t += step) {
+        const left = (t / maxS) * 100;
+        axisHtml += '<span class="absolute bottom-0 ' + (t === 0 ? '' : '-translate-x-1/2') + '" style="left:' + left + '%">' + fmtT(t) + '</span>';
+      }
+      axis.innerHTML = axisHtml;
+
+      const filteredIds = new Set(getFilteredDeaths().map(d => d.id));
+      track.innerHTML = '<div class="h-3 rounded-full w-full" style="background:rgba(163,230,53,0.22)"></div>';
+
+      for (let t = step; t < maxS; t += step) {
+        const g = document.createElement("div");
+        g.className = "absolute top-0 bottom-0 border-l border-dashed pointer-events-none";
+        g.style.left = (t / maxS) * 100 + "%";
+        g.style.borderColor = "rgba(255,255,255,0.18)";
+        track.appendChild(g);
+      }
+
+      if (!RUN.deaths.length) {
+        const msg = document.createElement("div");
+        msg.className = "absolute inset-0 flex items-center justify-center text-xs text-[#a3e635] font-semibold";
+        msg.textContent = "本場全程零死亡！";
+        track.appendChild(msg);
+      } else {
+        const buckets = {};
+        RUN.deaths.forEach(d => {
+          const b = Math.round(d.timeSec / (maxS / 40));
+          buckets[b] = (buckets[b] || 0) + 1;
+          const off = ((buckets[b] - 1) % 3 - 1) * 9;
+          const dot = document.createElement("button");
+          const ok = filteredIds.has(d.id);
+          dot.className = "death-dot absolute w-4 h-4 rounded-full border-2 border-[#0f3a2a] cursor-pointer";
+          dot.style.left = Math.min(99, (d.timeSec / maxS) * 100) + "%";
+          dot.style.top = "calc(50% + " + off + "px)";
+          dot.style.transform = "translate(-50%, -50%)";
+          dot.style.backgroundColor = heroColor[d.cause] || "#ffffff";
+          dot.style.opacity = ok ? "1" : "0.14";
+          dot.style.zIndex = ok ? "15" : "5";
+          dot.addEventListener("mouseenter", ev => showDeathTip(ev, d));
+          dot.addEventListener("mousemove", moveTip);
+          dot.addEventListener("mouseleave", hideTip);
+          dot.addEventListener("click", () => {
+            state.hiId = d.id;
+            renderDeathLog();
+            const el = document.getElementById("row-" + d.id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+          track.appendChild(dot);
+        });
+      }
+
+      legend.innerHTML = uniqueCauses.map(c =>
+        '<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:' + heroColor[c] + '"></span>' + esc(c) + '</span>'
+      ).join("") || '<span>無死亡事件</span>';
+    }
+
+    function renderCauseChart() {
+      const el = document.getElementById("cause-chart");
+      if (!RUN.deaths.length) {
+        el.innerHTML = '<div class="surface-card-white rounded-xl p-6 text-center text-sm text-[#15803d] font-semibold">本場零死亡，無死因統計。</div>';
+        return;
+      }
+      const map = {};
+      RUN.deaths.forEach(d => { map[d.cause] = (map[d.cause] || 0) + 1; });
+      const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      const maxV = sorted[0][1];
+      el.innerHTML = sorted.map(([c, cnt]) => {
+        const info = RUN.abilityMap[c];
+        const tipAttr = info ? ' data-ab-tip="' + esc(c) + '"' : '';
+        const mobSub = info ? '<div class="text-[11px] ink-muted truncate">' + esc(info.mob) + '</div>' : '';
+        return '<div class="grid grid-cols-[150px_1fr_52px] items-center gap-3 text-xs">' +
+          '<div class="min-w-0">' +
+            '<button data-cause="' + esc(c) + '"' + tipAttr + ' class="cj text-left font-semibold text-[#1f2937] hover:text-[#7c3aed] truncate max-w-full ' + (info ? 'ab-tip' : '') + '">' + esc(c) + '</button>' +
+            mobSub +
+          '</div>' +
+          '<div class="h-5 rounded-md bg-[#f3f4f6] overflow-hidden"><div class="h-5 rounded-md bg-[#7c3aed]" style="width:' + ((cnt / maxV) * 100) + '%"></div></div>' +
+          '<div class="text-right font-mono font-bold text-[#111827]">' + cnt + ' 次</div>' +
+        '</div>';
+      }).join("");
+      el.querySelectorAll(".cj").forEach(b => b.addEventListener("click", () => {
+        state.cause = b.dataset.cause; renderInteractive(); window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
+      bindTooltips(el);
+
+      // Summary bullets for melee forensics if any
+      const meleeList = RUN.deaths.filter(d => d.forensic);
+      const bEl = document.getElementById("death-summary-bullets");
+      if (meleeList.length) {
+        bEl.innerHTML = '<div class="pt-2 border-t hairline font-semibold text-[#111827]">非坦近戰死亡事件鑑識</div>' +
+          meleeList.map(d =>
+            '<div>• <span class="font-mono text-[#111827]">' + fmtT(d.timeSec) + '</span> <span class="font-semibold text-[#111827]">' + esc(d.player) + '</span> — <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold ' + d.forensic.badgeClass + '">' + esc(d.forensic.tag) + '</span></div>'
+          ).join("");
+      }
+    }
+
+    function renderParseCell(valWan, rk, label) {
+      if (!rk) {
+        return '<span class="text-[#1f2937]">' + valWan + '萬</span>';
+      }
+      const st = wclStyle(rk.pct);
+      const tip = '<div class="font-bold text-[#a3e635]">WCL ' + esc(label) + '同層數 Parse %（+' + rk.keyLevel + ' 層）</div>' +
+        '<div class="mt-1">同層數同專精百分位：<span class="font-bold text-white">' + rk.pct + '%</span>（與 WCL 網頁報告一致）</div>' +
+        (rk.overallPct != null ? '<div class="text-[#cbd5e1]">跨全層數綜合百分位：' + rk.overallPct + '%</div>' : '') +
+        (rk.parses ? '<div class="text-[#9ca3af] mt-0.5">同專精總樣本數：' + Number(rk.parses).toLocaleString() + ' 筆</div>' : '');
+      return '<span class="inline-flex items-center justify-end cursor-help" data-wcl-tip="' + esc(tip) + '">' +
+        '<span style="color:' + st.fg + ';font-weight:700">' + valWan + '萬</span>' +
+        '<span class="parse-pill" style="color:' + st.fg + ';background:' + st.bg + ';border:1px solid ' + st.border + '">' + rk.pct + '</span>' +
+      '</span>';
+    }
+
+    function renderPlayers() {
+      const rows = [...RUN.players].sort((a, b) => (a[state.sortKey] - b[state.sortKey]) * state.sortDir);
+      const tbody = document.getElementById("players-tbody");
+      tbody.innerHTML = rows.map(p =>
+        '<tr class="row-hover ' + (state.player === p.name ? 'row-highlight' : '') + '">' +
+          '<td class="py-2.5 px-3 whitespace-nowrap">' +
+            '<button data-p="' + esc(p.name) + '" class="pp font-bold text-[#111827] hover:text-[#7c3aed] hover:underline">' + esc(p.name) + '</button>' +
+            '<span class="ml-1.5 px-1.5 py-0.5 rounded text-xs badge-role">' + esc(p.role) + '</span>' +
+            '<span class="ml-1 text-xs ink-muted hidden sm:inline">' + esc(p.spec) + '</span>' +
+          '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums font-bold text-[#111827]">' + fmtNum(p.totalDamage) + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">' + renderParseCell((p.dps / 10000).toFixed(1), p.dpsRank, '輸出 DPS ') + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums ink-muted">' + fmtNum(p.totalHealing) + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">' + renderParseCell((p.hps / 10000).toFixed(1), p.hpsRank, '治療 HPS ') + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums ink-muted">' + fmtNum(p.damageTaken) + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums ' + (p.deaths >= 3 ? 'text-[#dc2626] font-bold' : p.deaths > 0 ? 'text-[#b45309] font-semibold' : 'ink-faint') + '">' + (p.deaths || '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums ' + (p.interrupts >= 20 ? 'text-[#15803d] font-bold' : p.interrupts > 0 ? 'text-[#111827]' : 'ink-faint') + '">' + (p.interrupts || '-') + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums ' + (p.dispels >= 10 ? 'text-[#15803d] font-bold' : p.dispels > 0 ? 'text-[#111827]' : 'ink-faint') + '">' + (p.dispels || '-') + '</td>' +
+        '</tr>'
+      ).join("");
+      tbody.querySelectorAll(".pp").forEach(b => b.addEventListener("click", () => {
+        state.player = state.player === b.dataset.p ? "ALL" : b.dataset.p;
+        document.getElementById("player-filter").value = state.player;
+        renderInteractive();
+      }));
+      document.querySelectorAll("#players-thead .sortable-th").forEach(th => {
+        th.classList.toggle("sort-active", th.dataset.sort === state.sortKey);
+      });
+      bindTooltips(tbody);
+    }
+
+    document.querySelectorAll("#players-thead .sortable-th").forEach(th => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.sort;
+        if (state.sortKey === k) state.sortDir *= -1;
+        else { state.sortKey = k; state.sortDir = -1; }
+        renderPlayers();
+      });
+    });
+
+    function renderDmgTaken() {
+      const list = RUN.topDamageTaken.slice(0, 12);
+      const maxV = list.length ? list[0].total : 1;
+      const el = document.getElementById("dmgtaken-chart");
+      el.innerHTML = list.map(a => {
+        const pct = (a.total / maxV) * 100;
+        const barCol = a.isMelee ? "#94a3b8" : "#dc2626";
+        const topP = a.topPlayers.map(x => x.player + " " + fmtNum(x.total)).join("、");
+        const info = a.abInfo;
+        const nameHtml = info
+          ? '<span class="ab-tip font-semibold text-[#111827]" data-ab-tip="' + esc(a.name) + '">' + esc(a.name) + '</span>' +
+            '<div class="text-[11px] ink-muted truncate">' + esc(info.mob) + '</div>'
+          : '<div class="font-semibold text-[#475569]">' + esc(a.name) + '</div>';
+        return '<div class="grid grid-cols-1 sm:grid-cols-[190px_1fr_90px] items-center gap-2 sm:gap-3 text-xs py-1">' +
+          '<div class="min-w-0">' + nameHtml + '</div>' +
+          '<div>' +
+            '<div class="h-4 rounded-md bg-[#f3f4f6] overflow-hidden"><div class="h-4 rounded-md" style="width:' + pct + '%; background:' + barCol + '; opacity:' + (a.isMelee ? '0.65' : '0.85') + '"></div></div>' +
+            '<div class="text-xs ink-muted mt-0.5 truncate">' + esc(topP) + '</div>' +
+          '</div>' +
+          '<div class="text-right font-mono tabular-nums font-bold text-[#111827]">' + fmtNum(a.total) + '</div>' +
+        '</div>';
+      }).join("");
+      bindTooltips(el);
+    }
+
+    function prioBadgeHtml(a) {
+      if (a.priority === "high") return '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold badge-danger">' + esc(a.tag) + '</span>';
+      if (a.priority === "low")  return '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold badge-skip">' + esc(a.tag || '可略過') + '</span>';
+      return '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold badge-mid">' + esc(a.tag || '次優先') + '</span>';
+    }
+
+    function missColorCls(a, highThresh) {
+      if (!a.missed) return 'ink-faint';
+      if (a.priority === 'low') return 'text-[#9ca3af]';
+      if (a.priority === 'high') return a.missed >= highThresh ? 'text-[#dc2626] font-bold' : 'text-[#b45309] font-semibold';
+      return 'text-[#64748b] font-medium';
+    }
+
+    function renderUtilTables() {
+      const iBody = document.getElementById("interrupts-tbody");
+      iBody.innerHTML = RUN.interruptAbilities.length ? RUN.interruptAbilities.slice(0, 14).map(a =>
+        '<tr class="row-hover ' + (a.priority === 'low' ? 'row-muted' : '') + '">' +
+          '<td class="py-2 px-3">' +
+            '<div class="flex items-center flex-wrap">' +
+              '<span class="ab-tip font-semibold text-[#111827]" data-ab-tip="' + esc(a.name) + '">' + esc(a.name) + '</span>' +
+              prioBadgeHtml(a) +
+            '</div>' +
+            (a.mob ? '<div class="text-[11px] ink-muted mt-0.5">' + esc(a.mob) + '</div>' : '') +
+          '</td>' +
+          '<td class="py-2 px-3 text-right font-mono text-[#15803d] font-semibold">' + (a.interrupted || '-') + '</td>' +
+          '<td class="py-2 px-3 text-right font-mono ' + missColorCls(a, 2) + '">' + (a.missed || '-') + '</td>' +
+          '<td class="py-2 px-3 ink-muted">' + (a.byPlayer.slice(0, 3).map(x => esc(x.name) + '(' + x.total + ')').join('、') || '-') + '</td>' +
+        '</tr>'
+      ).join("") : '<tr><td colspan="4" class="py-5 text-center ink-muted">無斷法紀錄</td></tr>';
+      bindTooltips(iBody);
+
+      const dBody = document.getElementById("dispels-tbody");
+      dBody.innerHTML = RUN.dispelAbilities.length ? RUN.dispelAbilities.slice(0, 14).map(a =>
+        '<tr class="row-hover ' + (a.priority === 'low' ? 'row-muted' : '') + '">' +
+          '<td class="py-2 px-3">' +
+            '<div class="flex items-center flex-wrap">' +
+              '<span class="ab-tip font-semibold text-[#111827]" data-ab-tip="' + esc(a.name) + '">' + esc(a.name) + '</span>' +
+              prioBadgeHtml(a) +
+            '</div>' +
+            (a.mob ? '<div class="text-[11px] ink-muted mt-0.5">' + esc(a.mob) + '</div>' : '') +
+          '</td>' +
+          '<td class="py-2 px-3 text-right font-mono text-[#15803d] font-semibold">' + (a.dispelled || '-') + '</td>' +
+          '<td class="py-2 px-3 text-right font-mono ' + missColorCls(a, 3) + '">' + (a.missed || '-') + '</td>' +
+          '<td class="py-2 px-3 ink-muted">' + (a.byPlayer.slice(0, 3).map(x => esc(x.name) + '(' + x.total + ')').join('、') || '-') + '</td>' +
+        '</tr>'
+      ).join("") : '<tr><td colspan="4" class="py-5 text-center ink-muted">無驅散紀錄</td></tr>';
+      bindTooltips(dBody);
+    }
+
+    function renderInsights() {
+      document.getElementById("insights-grid").innerHTML = RUN.insights.map((c, idx) =>
+        '<div class="surface-card-white rounded-xl p-4 flex gap-3.5">' +
+          '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 bg-[#0f3a2a] text-[#a3e635]">' + (idx + 1) + '</div>' +
+          '<div class="min-w-0">' +
+            '<h3 class="text-sm font-bold text-[#111827]">' + esc(c.title) + '</h3>' +
+            '<p class="text-xs ink-muted mt-1 leading-relaxed">' + esc(c.body) + '</p>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+    }
+
+    function renderDeathLog() {
+      const list = getFilteredDeaths();
+      const hasF = state.cause !== "ALL" || state.player !== "ALL";
+      document.getElementById("reset-filters-btn").classList.toggle("hidden", !hasF);
+      document.getElementById("death-log-count").textContent = hasF
+        ? "篩選結果：共 " + list.length + " 筆（全部 " + RUN.deaths.length + " 筆）"
+        : "顯示全部 " + list.length + " 筆（與上方篩選器即時連動；非坦近戰死亡皆附事件流仇恨／走位鑑識）";
+
+      const tbody = document.getElementById("death-log-tbody");
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center ink-muted">無符合的死亡紀錄</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(d => {
+        const hasAb = d.abInfo && d.kb !== '近戰攻擊' && d.kb !== '環境／墜落重置';
+        const kbHtml = hasAb
+          ? '<span class="ab-tip font-semibold text-[#111827]" data-ab-tip="' + esc(d.kb) + '">' + esc(d.kb) + '</span>'
+          : '<span class="font-semibold text-[#111827]">' + esc(d.kb) + '</span>';
+        const forensicBadge = d.forensic
+          ? '<div class="mt-1"><span class="px-1.5 py-0.5 rounded text-[11px] font-semibold ' + d.forensic.badgeClass + '">' + esc(d.forensic.tag) + '</span></div>'
+          : '';
+        const forensicDetail = d.forensic
+          ? '<div class="text-[11px] text-[#92400e] bg-[#fffbeb] border border-[#fde68a] rounded px-2 py-1 mt-1 font-sans">鑑識：' + esc(d.forensic.reason) + '</div>'
+          : '';
+        return '<tr id="row-' + d.id + '" class="row-hover ' + (state.hiId === d.id ? 'row-highlight' : '') + '">' +
+          '<td class="py-2.5 px-3 text-right font-mono ink-muted align-top">' + d.order + '</td>' +
+          '<td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-[#111827] whitespace-nowrap align-top">' + fmtT(d.timeSec) + '</td>' +
+          '<td class="py-2.5 px-3 whitespace-nowrap align-top"><span class="font-bold text-[#111827]">' + esc(d.player) + '</span><span class="ml-1 px-1.5 py-0.5 rounded text-xs badge-role">' + esc(d.role) + '</span></td>' +
+          '<td class="py-2.5 px-3 whitespace-nowrap align-top">' +
+            '<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full inline-block shrink-0" style="background:' + (lightColor[d.cause] || '#6b7280') + '"></span>' + kbHtml + '</span>' +
+            forensicBadge +
+          '</td>' +
+          '<td class="py-2.5 px-3 whitespace-nowrap ink-muted align-top">' + esc(d.source || '-') + '</td>' +
+          '<td class="py-2.5 px-3 font-mono ink-muted align-top">' + esc(d.detail) + forensicDetail + '</td>' +
+        '</tr>';
+      }).join("");
+      bindTooltips(tbody);
+    }
+
+    function renderInteractive() {
+      renderCausePills();
+      renderTimeline();
+      renderPlayers();
+      renderDeathLog();
+    }
+
+    initFilters();
+    renderCauseChart();
+    renderDmgTaken();
+    renderUtilTables();
+    renderInsights();
+    renderInteractive();
+  </script>
+</body>
+</html>
