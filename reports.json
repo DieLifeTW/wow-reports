@@ -2,24 +2,77 @@
   "updatedAt": "2027-01-01",
   "raid": [
     {
-      "id": "2026-12-11-kithix-mythic",
+      "id": "2026-12-11-raid-night",
       "date": "2026-12-11",
-      "raid": "克希斯的解放",
-      "boss": "克希斯",
-      "title": "2026-12-11-克希斯的解放-克希斯",
-      "difficulty": "傳奇",
-      "roster": "13 人（2坦 3補 8輸出）",
-      "pulls": "4 場滅團（#20–23）",
-      "summary": "低於 15 人彈性下限；第 1–2 場 59 秒黑暗狂亂滅團，第 3–4 場轟炸甲蟲消化液疊 2 層開場減員；36 秒滅絕每場皆有人漏吃聖光之擁。",
-      "path": "raid/2026-12-11-kithix-mythic.html",
-      "wclUrl": "https://tw.warcraftlogs.com/reports/XRyDcPfQAnC68wjx?boss=3513&difficulty=5&wipes=1",
+      "raid": "劇毒深淵 & 克希斯的解放",
+      "boss": "當日整合（5 組首領）",
+      "title": "2026-12-11-劇毒深淵 & 克希斯的解放",
+      "difficulty": "英雄 4 殺 / 傳奇開荒",
+      "uploader": "HLIN",
+      "roster": "12–13 人（2坦 3補 7–8輸出）",
+      "pulls": "4 擊殺 · 6 滅團（共 10 場）",
+      "kills": [
+        {
+          "boss": "『纏魂者』尼札利",
+          "difficulty": "英雄",
+          "pulls": 1,
+          "tabKey": "nekzali-heroic"
+        },
+        {
+          "boss": "盤蛇祭壇",
+          "difficulty": "英雄",
+          "pulls": 1,
+          "tabKey": "coiled-altar-heroic"
+        },
+        {
+          "boss": "烏拉特克",
+          "difficulty": "英雄",
+          "pulls": 2,
+          "tabKey": "ulatek-heroic"
+        },
+        {
+          "boss": "克希斯",
+          "difficulty": "英雄",
+          "pulls": 2,
+          "tabKey": "kithix-heroic"
+        }
+      ],
+      "wipes": [
+        {
+          "boss": "烏拉特克",
+          "difficulty": "英雄",
+          "count": 1,
+          "tabKey": "ulatek-heroic"
+        },
+        {
+          "boss": "克希斯",
+          "difficulty": "英雄",
+          "count": 1,
+          "tabKey": "kithix-heroic"
+        },
+        {
+          "boss": "克希斯",
+          "difficulty": "傳奇",
+          "count": 4,
+          "tabKey": "kithix-mythic"
+        }
+      ],
+      "summary": "英雄全殺尼札利、盤蛇祭壇、烏拉特克、克希斯，接續 13 人開荒傳奇克希斯 4 場（低於 15 人彈性下限）；點擊進入後可選王並逐場檢視每一場拓荒細節。",
+      "path": "raid/2026-12-11-raid-night.html",
       "wclCode": "XRyDcPfQAnC68wjx",
       "fightIDs": [
+        1,
+        8,
+        9,
+        10,
+        15,
+        16,
         20,
         21,
         22,
         23
-      ]
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/XRyDcPfQAnC68wjx"
     }
   ],
   "mplus": [
