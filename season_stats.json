@@ -1,7 +1,28 @@
 {
-  "updatedAt": "2027-01-01T13:43:21.279Z",
+  "updatedAt": "2027-01-01T13:52:04.927Z",
   "defaultSeason": "midnight-s2",
-  "globalAltGroups": {},
+  "globalAltGroups": {
+    "Bolida": [
+      "紫心月"
+    ],
+    "沉默之殤": [
+      "無盡之殤",
+      "夢靨之殤"
+    ],
+    "寶貝小杏": [
+      "寶貝杏",
+      "寶貝女王"
+    ],
+    "何廢料處理糖": [
+      "長輝"
+    ],
+    "抓狂中的": [
+      "咿福"
+    ],
+    "Becool": [
+      "巨漢先輩"
+    ]
+  },
   "globalRoster": [
     {
       "name": "巨漢先輩",
@@ -133,7 +154,28 @@
         "patch": "12.1",
         "active": true
       },
-      "defaultAltGroups": {},
+      "defaultAltGroups": {
+        "Bolida": [
+          "紫心月"
+        ],
+        "沉默之殤": [
+          "無盡之殤",
+          "夢靨之殤"
+        ],
+        "寶貝小杏": [
+          "寶貝杏",
+          "寶貝女王"
+        ],
+        "何廢料處理糖": [
+          "長輝"
+        ],
+        "抓狂中的": [
+          "咿福"
+        ],
+        "Becool": [
+          "巨漢先輩"
+        ]
+      },
       "raid": {
         "totalNights": 3,
         "totalPulls": 30,
