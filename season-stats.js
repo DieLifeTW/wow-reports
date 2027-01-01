@@ -999,7 +999,7 @@
     }
 
     const state = containerEl._raidState || {
-      collapsed: false,
+      collapsed: true,
       showAltEditor: false,
       selectedPlayer: null
     };
@@ -1258,7 +1258,7 @@
     }
 
     const state = containerEl._mplusState || {
-      collapsed: false,
+      collapsed: true,
       showAltEditor: false,
       selectedPlayer: null
     };
@@ -1432,8 +1432,8 @@
 
     const host = containerEl.querySelector(".portal-sub-host");
     // Preserve inner states across switches
-    host._raidState = containerEl._sharedRaidState || { collapsed: false, showAltEditor: false, selectedPlayer: null };
-    host._mplusState = containerEl._sharedMplusState || { collapsed: false, showAltEditor: false, selectedPlayer: null };
+    host._raidState = containerEl._sharedRaidState || { collapsed: true, showAltEditor: false, selectedPlayer: null };
+    host._mplusState = containerEl._sharedMplusState || { collapsed: true, showAltEditor: false, selectedPlayer: null };
     containerEl._sharedRaidState = host._raidState;
     containerEl._sharedMplusState = host._mplusState;
 
