@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T21:52:00+08:00",
+  "updatedAt": "2027-01-01T23:25:00+08:00",
   "altGroups": {
     "Bolida": [
       "紫心月"
@@ -253,6 +253,90 @@
     }
   ],
   "mplus": [
+    {
+      "id": "2027-01-01-ruby-life-pools-f3",
+      "season": "midnight-s2",
+      "date": "2027-01-01",
+      "dungeon": "晶紅生命之池",
+      "title": "2027-01-01-晶紅生命之池",
+      "keyLevel": "+18",
+      "result": "限時 +1 · 26:09 · 7 死",
+      "duration": "26:09",
+      "deaths": 7,
+      "roster": "萊茵哈特 / 夢靨之殤 / 寶貝小杏 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "夢靨之殤",
+          "class": "DemonHunter"
+        },
+        {
+          "name": "寶貝小杏",
+          "class": "Priest"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（26:09，小怪 100.36%），全隊 7 死（主因：近戰攻擊 4死、冰雹炸彈 1死）；斷法 129 次（高危 寒冰裂片 漏 1），驅散 54 次。",
+      "path": "mplus/2027-01-01-ruby-life-pools-f3.html",
+      "wclCode": "xV2FZMB9AknbCG37",
+      "fightIDs": [
+        3
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/xV2FZMB9AknbCG37?fight=3",
+      "uploader": "DieLife"
+    },
+    {
+      "id": "2027-01-01-altar-of-fangs-f1",
+      "season": "midnight-s2",
+      "date": "2027-01-01",
+      "dungeon": "毒牙祭壇",
+      "title": "2027-01-01-毒牙祭壇",
+      "keyLevel": "+18",
+      "result": "限時 +1 · 28:15 · 3 死",
+      "duration": "28:15",
+      "deaths": 3,
+      "roster": "萊茵哈特 / 夢靨之殤 / 寶貝小杏 / Hlin / 傻黛",
+      "rosterMembers": [
+        {
+          "name": "萊茵哈特",
+          "class": "Paladin"
+        },
+        {
+          "name": "夢靨之殤",
+          "class": "DemonHunter"
+        },
+        {
+          "name": "寶貝小杏",
+          "class": "Priest"
+        },
+        {
+          "name": "Hlin",
+          "class": "Paladin"
+        },
+        {
+          "name": "傻黛",
+          "class": "Shaman"
+        }
+      ],
+      "summary": "限時 +1（28:15，小怪 100.49%），全隊 3 死（主因：近戰攻擊 1死、不穩定的圖騰 1死）；斷法 114 次（高危 毒化 漏 21），驅散 39 次。",
+      "path": "mplus/2027-01-01-altar-of-fangs-f1.html",
+      "wclCode": "xV2FZMB9AknbCG37",
+      "fightIDs": [
+        1
+      ],
+      "wclUrl": "https://tw.warcraftlogs.com/reports/xV2FZMB9AknbCG37?fight=1",
+      "uploader": "DieLife"
+    },
     {
       "id": "2026-12-22-altar-of-fangs-f4",
       "date": "2026-12-22",
