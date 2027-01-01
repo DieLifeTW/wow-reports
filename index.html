@@ -236,7 +236,10 @@
       const panelEl = document.getElementById("season-stats-panel");
       if (!panelEl || !window.WowSeasonStats || !seasonStatsData?.seasons) return;
       const sData = seasonStatsData.seasons[selectedSeason];
-      window.WowSeasonStats.renderPortalSeasonPanel(panelEl, sData, currentTab, "./");
+      window.WowSeasonStats.renderPortalSeasonPanel(panelEl, sData, currentTab, "./", {
+        globalAltGroups: seasonStatsData.globalAltGroups,
+        globalRoster: seasonStatsData.globalRoster
+      });
     }
 
     function render() {

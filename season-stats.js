@@ -152,7 +152,7 @@
     return map;
   }
 
-  function buildRosterCatalog(seasonData, preferMode) {
+  function buildRosterCatalog(seasonData, preferMode, globalRoster) {
     const map = new Map();
     const raidPlayers = seasonData?.raid?.players || [];
     const mpPlayers = seasonData?.mplus?.allPlayers || [];
@@ -168,15 +168,29 @@
             wowClass: p.wowClass || "Unknown",
             primarySpec: p.primarySpec || "",
             raidPulls: 0,
-            mplusRuns: 0
+            mplusRuns: 0,
+            inCurrentSeason: true
           });
         }
+      }
+    }
+    for (const g of (globalRoster || [])) {
+      if (!map.has(g.name)) {
+        map.set(g.name, {
+          name: g.name,
+          wowClass: g.wowClass || "Unknown",
+          primarySpec: g.primarySpec || "",
+          raidPulls: 0,
+          mplusRuns: 0,
+          inCurrentSeason: false
+        });
       }
     }
     for (const p of raidPlayers) {
       const r = map.get(p.name);
       if (r) {
         r.raidPulls = p.pullsAttended || 0;
+        r.inCurrentSeason = true;
         if (r.wowClass === "Unknown" && p.wowClass) r.wowClass = p.wowClass;
       }
     }
@@ -184,11 +198,13 @@
       const r = map.get(p.name);
       if (r) {
         r.mplusRuns = p.runs || 0;
+        r.inCurrentSeason = true;
         if (r.wowClass === "Unknown" && p.wowClass) r.wowClass = p.wowClass;
       }
     }
 
     return [...map.values()].sort((a, b) => {
+      if (a.inCurrentSeason !== b.inCurrentSeason) return a.inCurrentSeason ? -1 : 1;
       if (preferMode === "mplus") {
         return (b.mplusRuns - a.mplusRuns) || (b.raidPulls - a.raidPulls) || a.name.localeCompare(b.name, "zh-Hant");
       }
@@ -749,8 +765,8 @@
       <div class="alt-editor-box mt-4 rounded-xl bg-[#f8faf5] border border-[#cbd5c0] p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <div class="text-xs font-bold text-[#0f3a2a]">⚙️ 本尊／分身合併設定（團隊 &amp; 五人 M+ 同步套用）</div>
-            <div class="text-[11px] text-[#52606d] mt-0.5">合併後會自動整合出團夜數、參與場次、M+ 場次、限時率與 WCL 加權平均；設定自動儲存在您的瀏覽器。</div>
+            <div class="text-xs font-bold text-[#0f3a2a]">⚙️ 本尊／分身合併設定（跨賽季記憶 · 團隊 &amp; 五人 M+ 同步套用）</div>
+            <div class="text-[11px] text-[#52606d] mt-0.5">設定會跨賽季自動記憶在瀏覽器中，未來切換新賽季不需重設；點「複製設定 JSON」貼給我還可寫入全站預設值，讓全團跨賽季共用。</div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" class="alt-copy-json-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white border border-[#cbd5c0] text-[#1f2937] hover:bg-[#eef4e2]">📋 複製設定 JSON</button>
@@ -786,12 +802,12 @@
     `;
   }
 
-  function bindAltEditorEvents(rootEl, seasonData, onChange) {
+  function bindAltEditorEvents(rootEl, defaultAltGroups, onChange) {
     const addBtn = rootEl.querySelector(".alt-add-btn");
     const mainSel = rootEl.querySelector(".alt-main-select");
     const subSel = rootEl.querySelector(".alt-sub-select");
     const fb = rootEl.querySelector(".alt-feedback");
-    const defaultGroups = seasonData?.defaultAltGroups || {};
+    const defaultGroups = defaultAltGroups || {};
 
     if (addBtn && mainSel && subSel) {
       addBtn.addEventListener("click", () => {
@@ -990,8 +1006,9 @@
     containerEl._raidState = state;
 
     const raidData = seasonData.raid;
-    const altGroups = loadAltGroups(seasonData.defaultAltGroups);
-    const catalog = buildRosterCatalog(seasonData, "raid");
+    const defaultGroups = opts?.globalAltGroups || seasonData.defaultAltGroups;
+    const altGroups = loadAltGroups(defaultGroups);
+    const catalog = buildRosterCatalog(seasonData, "raid", opts?.globalRoster);
     const catalogMap = new Map(catalog.map((c) => [c.name, c]));
     const players = computeRaidPlayers(raidData, altGroups, catalogMap);
     const fullCount = players.filter((p) => p.nightsAttended === raidData.totalNights && raidData.totalNights > 0).length;
@@ -1115,7 +1132,7 @@
     });
 
     if (state.showAltEditor) {
-      bindAltEditorEvents(containerEl, seasonData, rerender);
+      bindAltEditorEvents(containerEl, defaultGroups, rerender);
     }
   }
 
@@ -1248,8 +1265,9 @@
     containerEl._mplusState = state;
 
     const mpData = seasonData.mplus;
-    const altGroups = loadAltGroups(seasonData.defaultAltGroups);
-    const catalog = buildRosterCatalog(seasonData, "mplus");
+    const defaultGroups = opts?.globalAltGroups || seasonData.defaultAltGroups;
+    const altGroups = loadAltGroups(defaultGroups);
+    const catalog = buildRosterCatalog(seasonData, "mplus", opts?.globalRoster);
     const catalogMap = new Map(catalog.map((c) => [c.name, c]));
     const { totalUniqueMerged, top15 } = computeMplusTop15(mpData, altGroups, catalogMap);
     const altGroupCount = Object.keys(altGroups).length;
@@ -1376,12 +1394,12 @@
     });
 
     if (state.showAltEditor) {
-      bindAltEditorEvents(containerEl, seasonData, rerender);
+      bindAltEditorEvents(containerEl, defaultGroups, rerender);
     }
   }
 
   // ==================== RENDER: HOME PORTAL COMBINED SWITCHER ====================
-  function renderPortalSeasonPanel(containerEl, seasonData, currentTab, basePath) {
+  function renderPortalSeasonPanel(containerEl, seasonData, currentTab, basePath, opts) {
     if (!containerEl) return;
     if (!seasonData) {
       containerEl.innerHTML = "";
@@ -1389,11 +1407,11 @@
     }
 
     if (currentTab === "raid") {
-      renderRaidSeasonPanel(containerEl, seasonData, basePath);
+      renderRaidSeasonPanel(containerEl, seasonData, basePath, opts);
       return;
     }
     if (currentTab === "mplus") {
-      renderMplusSeasonPanel(containerEl, seasonData, basePath);
+      renderMplusSeasonPanel(containerEl, seasonData, basePath, opts);
       return;
     }
 
@@ -1407,7 +1425,7 @@
           <button type="button" data-sub="raid" class="portal-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${mode === "raid" ? "bg-[#0f3a2a] text-[#a3e635]" : "text-[#52606d] hover:text-[#111827]"}">🏰 本季團隊出席率</button>
           <button type="button" data-sub="mplus" class="portal-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${mode === "mplus" ? "bg-[#0f3a2a] text-[#a3e635]" : "text-[#52606d] hover:text-[#111827]"}">🗝️ 本季 M+ 前 15 夥伴</button>
         </div>
-        <span class="text-[11px] text-[#52606d]">本尊／分身合併設定會同時套用於團隊與 M+ 統計</span>
+        <span class="text-[11px] text-[#52606d]">本尊／分身合併設定會跨賽季記憶，並同步套用於團隊與 M+</span>
       </div>
       <div class="portal-sub-host"></div>
     `;
@@ -1420,15 +1438,15 @@
     containerEl._sharedMplusState = host._mplusState;
 
     if (mode === "raid") {
-      renderRaidSeasonPanel(host, seasonData, basePath);
+      renderRaidSeasonPanel(host, seasonData, basePath, opts);
     } else {
-      renderMplusSeasonPanel(host, seasonData, basePath);
+      renderMplusSeasonPanel(host, seasonData, basePath, opts);
     }
 
     containerEl.querySelectorAll(".portal-sub-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         containerEl._allSubMode = btn.dataset.sub;
-        renderPortalSeasonPanel(containerEl, seasonData, "all", basePath);
+        renderPortalSeasonPanel(containerEl, seasonData, "all", basePath, opts);
       });
     });
   }

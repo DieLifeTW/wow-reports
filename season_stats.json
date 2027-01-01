@@ -1,6 +1,129 @@
 {
-  "updatedAt": "2027-01-01T13:38:05.176Z",
+  "updatedAt": "2027-01-01T13:43:21.279Z",
   "defaultSeason": "midnight-s2",
+  "globalAltGroups": {},
+  "globalRoster": [
+    {
+      "name": "巨漢先輩",
+      "wowClass": "Warrior",
+      "primarySpec": "防護戰士"
+    },
+    {
+      "name": "冰藍",
+      "wowClass": "Paladin",
+      "primarySpec": "懲戒聖騎士"
+    },
+    {
+      "name": "何廢料處理糖",
+      "wowClass": "Warlock",
+      "primarySpec": "惡魔學識術士"
+    },
+    {
+      "name": "抓狂中的",
+      "wowClass": "Shaman",
+      "primarySpec": "元素薩滿"
+    },
+    {
+      "name": "沉默之殤",
+      "wowClass": "Shaman",
+      "primarySpec": "增強薩滿"
+    },
+    {
+      "name": "長輝",
+      "wowClass": "Paladin",
+      "primarySpec": "懲戒聖騎士"
+    },
+    {
+      "name": "咿福",
+      "wowClass": "Mage",
+      "primarySpec": "秘法法師"
+    },
+    {
+      "name": "洗勒哈囉",
+      "wowClass": "Paladin",
+      "primarySpec": "懲戒聖騎士"
+    },
+    {
+      "name": "雪舞夜",
+      "wowClass": "Priest",
+      "primarySpec": "神聖牧師"
+    },
+    {
+      "name": "婷艷",
+      "wowClass": "Mage",
+      "primarySpec": "冰霜法師"
+    },
+    {
+      "name": "寒冰霸權",
+      "wowClass": "Mage",
+      "primarySpec": "秘法法師"
+    },
+    {
+      "name": "無盡之殤",
+      "wowClass": "Monk",
+      "primarySpec": "釀酒武僧"
+    },
+    {
+      "name": "紫心月",
+      "wowClass": "Warrior",
+      "primarySpec": "武器戰士"
+    },
+    {
+      "name": "萊茵哈特",
+      "wowClass": "Paladin",
+      "primarySpec": "懲戒聖騎士"
+    },
+    {
+      "name": "傻黛",
+      "wowClass": "Shaman",
+      "primarySpec": "恢復薩滿"
+    },
+    {
+      "name": "夢靨之殤",
+      "wowClass": "DemonHunter",
+      "primarySpec": "災虐惡魔獵人"
+    },
+    {
+      "name": "慢慢升",
+      "wowClass": "Paladin",
+      "primarySpec": "懲戒聖騎士"
+    },
+    {
+      "name": "酸抽痛大正光",
+      "wowClass": "Druid",
+      "primarySpec": "平衡德魯伊"
+    },
+    {
+      "name": "寶貝女王",
+      "wowClass": "Warlock",
+      "primarySpec": "惡魔學識術士"
+    },
+    {
+      "name": "寶貝小杏",
+      "wowClass": "Priest",
+      "primarySpec": "神聖牧師"
+    },
+    {
+      "name": "寶貝杏",
+      "wowClass": "Evoker",
+      "primarySpec": "護存喚能師"
+    },
+    {
+      "name": "Becool",
+      "wowClass": "DeathKnight",
+      "primarySpec": "血魄死亡騎士"
+    },
+    {
+      "name": "Bolida",
+      "wowClass": "Mage",
+      "primarySpec": "冰霜法師"
+    },
+    {
+      "name": "Hlin",
+      "wowClass": "Paladin",
+      "primarySpec": "防護聖騎士"
+    }
+  ],
   "seasons": {
     "midnight-s2": {
       "meta": {

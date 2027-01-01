@@ -138,7 +138,10 @@
       document.getElementById("cnt").textContent = items.length;
       const panelEl = document.getElementById("season-stats-panel");
       if (panelEl && window.WowSeasonStats && seasonStatsData?.seasons) {
-        window.WowSeasonStats.renderRaidSeasonPanel(panelEl, seasonStatsData.seasons[selectedSeason], "../");
+        window.WowSeasonStats.renderRaidSeasonPanel(panelEl, seasonStatsData.seasons[selectedSeason], "../", {
+          globalAltGroups: seasonStatsData.globalAltGroups,
+          globalRoster: seasonStatsData.globalRoster
+        });
       }
       render();
     }
