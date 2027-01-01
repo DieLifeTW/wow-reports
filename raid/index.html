@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>團隊戰報目錄｜魔獸戰鬥分析</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { background-color: #eef4e2; color: #1f2937; }
@@ -20,10 +23,11 @@
   <header class="hero-band">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-8">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-4">
-        <div class="flex items-center gap-2 hero-muted">
+        <div class="flex flex-wrap items-center gap-2 hero-muted">
           <a href="../" class="hover:text-white underline">← 總目錄</a>
           <span>/</span>
           <span class="text-[#a3e635] font-semibold">團隊戰報</span>
+          <select id="season-select" aria-label="選擇賽季" class="ml-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#0b2b1f] text-[#d9f99d] border border-[#a3e635]/50 focus:outline-none focus:border-[#a3e635] cursor-pointer"></select>
         </div>
         <a href="../mplus/" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium">切換至五人 M+ 目錄 →</a>
       </div>
@@ -49,14 +53,21 @@
   </header>
 
   <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 flex-1">
+    <div id="season-stats-panel" class="mb-6"></div>
     <div id="list" class="space-y-4"></div>
   </main>
 
   <script src="../calendar-view.js"></script>
+  <script src="../season-stats.js"></script>
   <script>
+    let rawItems = [];
     let items = [];
+    let seasonStatsData = null;
+    let selectedSeason = "";
     let query = "";
-    const urlView = new URLSearchParams(window.location.search).get("view");
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlView = urlParams.get("view");
+    const urlSeason = urlParams.get("season");
     let viewMode = urlView === "calendar" || urlView === "list"
       ? urlView
       : (localStorage.getItem("wow_reports_view_mode") || "list");
@@ -120,6 +131,18 @@
       });
     }
 
+    function applySeason() {
+      items = rawItems
+        .filter((x) => !selectedSeason || (x.season || "midnight-s2") === selectedSeason)
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      document.getElementById("cnt").textContent = items.length;
+      const panelEl = document.getElementById("season-stats-panel");
+      if (panelEl && window.WowSeasonStats && seasonStatsData?.seasons) {
+        window.WowSeasonStats.renderRaidSeasonPanel(panelEl, seasonStatsData.seasons[selectedSeason], "../");
+      }
+      render();
+    }
+
     function render() {
       const el = document.getElementById("list");
       const q = query.trim().toLowerCase();
@@ -129,7 +152,7 @@
           ...(Array.isArray(i.kills) ? i.kills.map((k) => `${k.boss} ${k.difficulty || ""}`) : []),
           ...(Array.isArray(i.wipes) ? i.wipes.map((w) => `${w.boss} ${w.difficulty || ""}`) : [])
         ].join(" ");
-        return `${i.title} ${i.date} ${i.raid || ""} ${i.boss || ""} ${bossNames} ${i.difficulty || ""} ${i.uploader || ""} ${i.summary || ""}`.toLowerCase().includes(q);
+        return `${i.title} ${i.date} ${i.raid || ""} ${i.boss || ""} ${bossNames} ${i.difficulty || ""} ${i.summary || ""}`.toLowerCase().includes(q);
       });
       if (viewMode === "calendar") {
         calendarCtrl.render(el, filtered);
@@ -153,18 +176,39 @@
     });
     syncViewButtons();
 
+    document.getElementById("season-select").addEventListener("change", (e) => {
+      selectedSeason = e.target.value;
+      try { localStorage.setItem("wow_reports_season", selectedSeason); } catch {}
+      applySeason();
+    });
+
     document.getElementById("search-input").addEventListener("input", (e) => {
       query = e.target.value;
       render();
     });
 
-    fetch(`../reports.json?v=${Date.now()}`)
-      .then((r) => r.json())
-      .then((data) => {
-        items = (data.raid || []).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-        document.getElementById("cnt").textContent = items.length;
-        render();
-      });
+    const bust = Date.now();
+    Promise.all([
+      fetch(`../reports.json?v=${bust}`).then((r) => r.json()),
+      fetch(`../season_stats.json?v=${bust}`).then((r) => r.ok ? r.json() : null).catch(() => null)
+    ]).then(([data, stats]) => {
+      seasonStatsData = stats;
+      const seasonsMeta = Array.isArray(data.seasons) && data.seasons.length
+        ? data.seasons
+        : [{ id: "midnight-s2", label: "至暗之夜 第二賽季", patch: "12.1", active: true }];
+      const savedSeason = localStorage.getItem("wow_reports_season");
+      const validIds = new Set(seasonsMeta.map((s) => s.id));
+      const defaultId = (seasonsMeta.find((s) => s.active) || seasonsMeta[0]).id;
+      selectedSeason = validIds.has(urlSeason) ? urlSeason : (validIds.has(savedSeason) ? savedSeason : defaultId);
+
+      const selEl = document.getElementById("season-select");
+      selEl.innerHTML = seasonsMeta
+        .map((s) => `<option value="${s.id}" ${s.id === selectedSeason ? "selected" : ""}>🏆 ${s.label}${s.patch ? ` (${s.patch})` : ""}</option>`)
+        .join("");
+
+      rawItems = data.raid || [];
+      applySeason();
+    });
   </script>
 </body>
 </html>
